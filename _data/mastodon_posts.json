@@ -1,5 +1,515 @@
 [
     {
+        "id": "117836136136317128",
+        "created_at": "2026-12-23T14:39:05.300Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117836136136317128",
+        "url": "https://mastodon.social/@mikymaione/117836136136317128",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p>Ho ottenuto l&#39;archetipo: L&#39;Oracolo!</p><p><a href=\"https://mastodon.social/@mikymaione/wrapstodon/2026/8feed650760a69ca\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.social/@mikymaione/wr</span><span class=\"invisible\">apstodon/2026/8feed650760a69ca</span></a></p><p><a href=\"https://mastodon.social/tags/Wrapstodon2026\" class=\"mention hashtag\" rel=\"tag\">#<span>Wrapstodon2026</span></a></p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 154,
+            "following_count": 603,
+            "statuses_count": 860,
+            "last_status_at": "2026-12-23",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [],
+        "mentions": [],
+        "tags": [
+            {
+                "name": "wrapstodon2026",
+                "url": "https://mastodon.social/tags/wrapstodon2026"
+            }
+        ],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": null,
+        "card": null,
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
+        "id": "117836130297281776",
+        "created_at": "2026-12-23T14:37:36.160Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117836130297281776",
+        "url": "https://mastodon.social/@mikymaione/117836130297281776",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p class=\"quote-inline\">RE: <a href=\"https://mastodon.uno/@fediworks/117777823266158935\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">mastodon.uno/@fediworks/117777</span><span class=\"invisible\">823266158935</span></a></p><p>uau!</p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 154,
+            "following_count": 603,
+            "statuses_count": 860,
+            "last_status_at": "2026-12-23",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [],
+        "mentions": [],
+        "tags": [],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": {
+            "state": "accepted",
+            "quoted_status": {
+                "id": "117777823360371975",
+                "created_at": "2026-12-13T07:29:21.000Z",
+                "in_reply_to_id": "117777821616745473",
+                "in_reply_to_account_id": "704155",
+                "sensitive": false,
+                "spoiler_text": "",
+                "visibility": "unlisted",
+                "language": "it",
+                "uri": "https://mastodon.uno/ap/users/117775064148973681/statuses/117777823266158935",
+                "url": "https://mastodon.uno/@fediworks/117777823266158935",
+                "replies_count": 0,
+                "reblogs_count": 2,
+                "favourites_count": 5,
+                "quotes_count": 1,
+                "edited_at": null,
+                "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@astronomia\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>astronomia</span></a></span> Ecco i tuoi <a href=\"https://mastodon.uno/tags/Fediworks\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>Fediworks</span></a> 2026! I fuochi più luminosi del tuo anno:</p><p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@ribby\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>ribby</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@gianpietro\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>gianpietro</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@starman\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>starman</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@andreabettini\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>andreabettini</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://poliversity.it/@macfranc\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>macfranc</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@mikymaione\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>mikymaione</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@mora\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>mora</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@succ\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>succ</span></a></span><br><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@Umbertogaetani\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>Umbertogaetani</span></a></span></p><p>2 account esclusi per nobot o per le impostazioni di scopribilità.</p>",
+                "reblog": null,
+                "account": {
+                    "id": "117775411452114146",
+                    "username": "fediworks",
+                    "acct": "fediworks@mastodon.uno",
+                    "display_name": "Fediworks",
+                    "locked": false,
+                    "bot": true,
+                    "discoverable": true,
+                    "indexable": true,
+                    "group": false,
+                    "created_at": "2026-12-12T00:00:00.000Z",
+                    "note": "<p>Bot di Capodanno: menzionami in un post nuovo e ti rispondo con i fuochi d'artificio degli account con cui hai interagito di più quest'anno.</p><p><a href=\"https://mastodon.uno/tags/silenzioso\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>silenzioso</span></a>: non avviso gli altri<br><a href=\"https://mastodon.uno/tags/cancella\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>cancella</span></a> in risposta: elimino l'immagine<br><a href=\"https://mastodon.uno/tags/nobot\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>nobot</span></a> nella tua bio: non ti includo mai</p><p>EN: New Year's bot. Mention me in a new post to get your fireworks. Use <a href=\"https://mastodon.uno/tags/quiet\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>quiet</span></a> to avoid notifying others, <a href=\"https://mastodon.uno/tags/delete\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>delete</span></a> in reply to remove the image, <a href=\"https://mastodon.uno/tags/nobot\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>nobot</span></a> in your bio to opt out.</p><p>Inspired by FediTree. One request per day.</p>",
+                    "url": "https://mastodon.uno/@fediworks",
+                    "uri": "https://mastodon.uno/ap/users/117775064148973681",
+                    "avatar": "https://files.mastodon.social/cache/accounts/avatars/117/775/411/452/114/146/original/9a754727a65c1144.png",
+                    "avatar_static": "https://files.mastodon.social/cache/accounts/avatars/117/775/411/452/114/146/original/9a754727a65c1144.png",
+                    "avatar_description": "Illustrazione di un fuoco d'artificio con raggi dorati, rossi, verdi e viola, sopra i tetti di una città di notte.",
+                    "header": "https://files.mastodon.social/cache/accounts/headers/117/775/411/452/114/146/original/c4a25d2ee2038504.png",
+                    "header_static": "https://files.mastodon.social/cache/accounts/headers/117/775/411/452/114/146/original/c4a25d2ee2038504.png",
+                    "header_description": "Illustrazione di sette fuochi d'artificio colorati nel cielo stellato, sopra una città di notte con le finestre illuminate.",
+                    "followers_count": 30,
+                    "following_count": 0,
+                    "statuses_count": 80,
+                    "last_status_at": "2026-12-23",
+                    "hide_collections": false,
+                    "show_media": true,
+                    "show_media_replies": true,
+                    "show_featured": true,
+                    "feature_approval": {
+                        "automatic": [
+                            "public"
+                        ],
+                        "manual": [],
+                        "current_user": "denied"
+                    },
+                    "emojis": [],
+                    "fields": [
+                        {
+                            "name": "Gestito da",
+                            "value": "<span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.uno/@emanuelegori\" class=\"u-url mention\" rel=\"nofollow noopener\" target=\"_blank\">@<span>emanuelegori</span></a></span>",
+                            "verified_at": null
+                        },
+                        {
+                            "name": "Privacy",
+                            "value": "<a href=\"https://git.emanuelegori.uno/emanuelegori/fediworks/src/branch/main/README.it-IT.md#privacy\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">git.emanuelegori.uno/emanueleg</span><span class=\"invisible\">ori/fediworks/src/branch/main/README.it-IT.md#privacy</span></a>",
+                            "verified_at": null
+                        },
+                        {
+                            "name": "Codice (AGPL-3.0)",
+                            "value": "<a href=\"https://git.emanuelegori.uno/emanuelegori/fediworks\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">git.emanuelegori.uno/emanueleg</span><span class=\"invisible\">ori/fediworks</span></a>",
+                            "verified_at": null
+                        },
+                        {
+                            "name": "Stato",
+                            "value": "<a href=\"https://s.emanuelegori.uno/status/servizi\" rel=\"nofollow noopener\" translate=\"no\" target=\"_blank\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">s.emanuelegori.uno/status/serv</span><span class=\"invisible\">izi</span></a>",
+                            "verified_at": null
+                        }
+                    ]
+                },
+                "media_attachments": [
+                    {
+                        "id": "117777823310511016",
+                        "type": "image",
+                        "url": "https://files.mastodon.social/cache/media_attachments/files/117/777/823/310/511/016/original/03872a3f231473ea.png",
+                        "preview_url": "https://files.mastodon.social/cache/media_attachments/files/117/777/823/310/511/016/small/03872a3f231473ea.png",
+                        "remote_url": "https://cdn.masto.host/mastodonuno/media_attachments/files/117/777/823/233/648/739/original/2b95bc9604a2a01e.png",
+                        "preview_remote_url": null,
+                        "text_url": null,
+                        "meta": {
+                            "original": {
+                                "width": 1200,
+                                "height": 675,
+                                "size": "1200x675",
+                                "aspect": 1.7777777777777777
+                            },
+                            "small": {
+                                "width": 640,
+                                "height": 360,
+                                "size": "640x360",
+                                "aspect": 1.7777777777777777
+                            }
+                        },
+                        "description": "Un cielo notturno sopra i tetti di una città, con i fuochi d'artificio del 2026. I razzi partono dall'avatar di astronomia@mastodon.uno, in basso al centro. Al centro di ogni esplosione c'è un avatar: più interazioni, più grande e più in alto è l'esplosione.\n\nAccount nelle esplosioni, da chi ha più interazioni a chi ne ha meno:\n1. ribby@mastodon.uno\n2. gianpietro@mastodon.uno\n3. starman@mastodon.uno\n4. andreabettini@mastodon.uno\n5. macfranc@poliversity.it\n6. mikymaione@mastodon.social\n7. mora@mastodon.uno\n8. succ@mastodon.uno\n9. umbertogaetani@mastodon.uno",
+                        "blurhash": "UC8q1]oKM|R*t6oLWVbI0KkCoLt7RRkDt7n$"
+                    }
+                ],
+                "mentions": [
+                    {
+                        "id": "704155",
+                        "username": "astronomia",
+                        "url": "https://mastodon.uno/@astronomia",
+                        "acct": "astronomia@mastodon.uno"
+                    },
+                    {
+                        "id": "108447528709710894",
+                        "username": "ribby",
+                        "url": "https://mastodon.uno/@ribby",
+                        "acct": "ribby@mastodon.uno"
+                    },
+                    {
+                        "id": "109372824222568885",
+                        "username": "gianpietro",
+                        "url": "https://mastodon.uno/@gianpietro",
+                        "acct": "gianpietro@mastodon.uno"
+                    },
+                    {
+                        "id": "109376336356766869",
+                        "username": "starman",
+                        "url": "https://mastodon.uno/@starman",
+                        "acct": "starman@mastodon.uno"
+                    },
+                    {
+                        "id": "109513961706045032",
+                        "username": "andreabettini",
+                        "url": "https://mastodon.uno/@andreabettini",
+                        "acct": "andreabettini@mastodon.uno"
+                    },
+                    {
+                        "id": "109316053117086210",
+                        "username": "macfranc",
+                        "url": "https://poliversity.it/@macfranc",
+                        "acct": "macfranc@poliversity.it"
+                    },
+                    {
+                        "id": "111868368356423372",
+                        "username": "mikymaione",
+                        "url": "https://mastodon.social/@mikymaione",
+                        "acct": "mikymaione"
+                    },
+                    {
+                        "id": "108138310140454730",
+                        "username": "mora",
+                        "url": "https://mastodon.uno/@mora",
+                        "acct": "mora@mastodon.uno"
+                    },
+                    {
+                        "id": "113561655973010162",
+                        "username": "succ",
+                        "url": "https://mastodon.uno/@succ",
+                        "acct": "succ@mastodon.uno"
+                    },
+                    {
+                        "id": "109365631872742305",
+                        "username": "Umbertogaetani",
+                        "url": "https://mastodon.uno/@Umbertogaetani",
+                        "acct": "Umbertogaetani@mastodon.uno"
+                    }
+                ],
+                "tags": [
+                    {
+                        "name": "fediworks",
+                        "url": "https://mastodon.social/tags/fediworks"
+                    }
+                ],
+                "emojis": [],
+                "tagged_collections": [],
+                "quote": null,
+                "card": null,
+                "poll": null,
+                "quote_approval": {
+                    "automatic": [
+                        "public"
+                    ],
+                    "manual": [],
+                    "current_user": "denied"
+                }
+            }
+        },
+        "card": null,
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
+        "id": "117836126043264969",
+        "created_at": "2026-12-23T14:36:31.247Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117836126043264969",
+        "url": "https://mastodon.social/@mikymaione/117836126043264969",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p>E si conclude così l’ultimo giorno di lavoro prima delle vacanze natalizie: chiedendo a Microsoft Copilot chi vince tra Windows Server e Debian. Risultato? Persino l’IA di Redmond, per i server, sceglie Debian 13.</p><p>Leggero, stabile, gratuito e ideale per le app .NET moderne senza dipendenze Windows. Quando è la stessa Microsoft a consigliarti Linux, direi che si può chiudere il terminale in pace.</p><p>Buone feste e buon anno a tutti!</p><p><a href=\"https://mastodon.social/tags/Debian\" class=\"mention hashtag\" rel=\"tag\">#<span>Debian</span></a> <a href=\"https://mastodon.social/tags/Linux\" class=\"mention hashtag\" rel=\"tag\">#<span>Linux</span></a> <a href=\"https://mastodon.social/tags/WindowsServer\" class=\"mention hashtag\" rel=\"tag\">#<span>WindowsServer</span></a> <a href=\"https://mastodon.social/tags/DotNet\" class=\"mention hashtag\" rel=\"tag\">#<span>DotNet</span></a> <a href=\"https://mastodon.social/tags/SysAdmin\" class=\"mention hashtag\" rel=\"tag\">#<span>SysAdmin</span></a></p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 154,
+            "following_count": 603,
+            "statuses_count": 860,
+            "last_status_at": "2026-12-23",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [
+            {
+                "id": "117836116553765535",
+                "type": "image",
+                "url": "https://files.mastodon.social/media_attachments/files/117/836/116/553/765/535/original/c987aa016d63f46b.png",
+                "preview_url": "https://files.mastodon.social/media_attachments/files/117/836/116/553/765/535/small/c987aa016d63f46b.png",
+                "remote_url": null,
+                "preview_remote_url": null,
+                "text_url": null,
+                "meta": {
+                    "original": {
+                        "width": 833,
+                        "height": 361,
+                        "size": "833x361",
+                        "aspect": 2.3074792243767313
+                    },
+                    "small": {
+                        "width": 729,
+                        "height": 316,
+                        "size": "729x316",
+                        "aspect": 2.3069620253164556
+                    },
+                    "focus": {
+                        "x": 0.0,
+                        "y": 0.0
+                    }
+                },
+                "description": "Screenshot di una chat con Microsoft Copilot. Alla domanda su quale sistema operativo sia migliore, Copilot risponde che per i server sceglierebbe Debian 13 rispetto a Windows Server, citando leggerezza, stabilità, zero costi e un miglior equilibrio per le applicazioni .NET moderne.",
+                "blurhash": "U9SF;Lxu-;%M?b%Mxuay~qt7ayt7RjRjxuof"
+            }
+        ],
+        "mentions": [],
+        "tags": [
+            {
+                "name": "debian",
+                "url": "https://mastodon.social/tags/debian"
+            },
+            {
+                "name": "linux",
+                "url": "https://mastodon.social/tags/linux"
+            },
+            {
+                "name": "windowsserver",
+                "url": "https://mastodon.social/tags/windowsserver"
+            },
+            {
+                "name": "dotnet",
+                "url": "https://mastodon.social/tags/dotnet"
+            },
+            {
+                "name": "sysadmin",
+                "url": "https://mastodon.social/tags/sysadmin"
+            }
+        ],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": null,
+        "card": null,
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
         "id": "117745460307328959",
         "created_at": "2026-12-07T14:19:01.915Z",
         "in_reply_to_id": null,
