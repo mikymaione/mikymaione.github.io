@@ -24,7 +24,7 @@ Fondamenti di probabilità e di statistica descrittiva,"Massimo Bergamini, Anna 
 Algoritmi spiegati in modo facile: Guida illustrata per programmatori curiosi,Aditya Y. Bhargava,Bhargava
 Java & multimedia,Massimiliano Bigatti,Bigatti
 Building AI-Powered Apps with Angular,"Giorgio Boa, Fabio Biondi",Boa
-Dr. Jekyll and Mr. Hyde,"Rosemary Border, Robert Louis Stevenson",Border
+Dr. Jekyll and Mr. Hyde,"Robert Louis Stevenson",Stevenson
 Understanding the Linux Kernel,"Daniel P. Bovet, Marco Cesati",Bovet
 Fahrenheit 451,Ray Bradbury,Bradbury
 Agnes Grey,Anne Brontë,Brontë Anne
@@ -32,7 +32,7 @@ Jane Eyre,Charlotte Brontë,Brontë Charlotte
 Cime tempestose,Emily Brontë,Brontë Emily
 Il codice da Vinci,Dan Brown,Brown
 Donne,Charles Bukowski,Bukowski
-Il maestro e Margherita,Michail Afanas'evič Bulgakov,Bulgakov
+Il maestro e Margherita,Michail Afanas’evič Bulgakov,Bulgakov
 VB.Net,Luigi Buono,Buono
 Dagli abissi del tempo,Edgar Rice Burroughs,Burroughs
 Genti dimenticate dal tempo,Edgar Rice Burroughs,Burroughs
@@ -44,14 +44,12 @@ Il visconte dimezzato,Italo Calvino,Calvino
 Se una notte d’inverno un viaggiatore,Italo Calvino,Calvino
 I principi sistemici della vita. Idee sulla natura e sull’ecologia umana,Fritjof Capra,Capra
 Don Chisciotte della Mancia,Miguel de Cervantes,Cervantes
-Poemi dalla negritudine,"Aimé Césaire, Damas Leon-Gontran, Diop Birago, Jean Joseph Rabearivelo, Léopold Sédar Senghor",Césaire
 Level Design for Games: creating compelling game experiences,Phil Co,Co
 Cuore di tenebra,Joseph Conrad,Conrad
 La linea d’ombra,Joseph Conrad,Conrad
 Nostromo,Joseph Conrad,Conrad
 The last of the mohicans,James Fenimore Cooper,Cooper
 Introduzione agli algoritmi e strutture dati,"Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",Cormen
-"Core Java, Volume II – Advanced Features",Gary Cornell,Cornell
 Viaggio di un naturalista intorno al mondo,Charles Darwin,Darwin
 "Non ora, non qui",Erri De Luca,De Luca
 Robinson Crusoe,Daniel Defoe,Defoe
@@ -72,11 +70,11 @@ The Sign of the Four: A Sherlock Holmes Mystery,Arthur Conan Doyle,Doyle
 Il significato della relatività,Albert Einstein,Einstein
 Se ti abbraccio non aver paura. Il viaggio di Franco e Andrea,Fulvio Ervas,Ervas
 Algebra e matematica discreta,Alberto Facchini,Facchini
-"Irriducibile. La coscienza, la vita. i computer e la nostra natura",Federico Faggin,Faggin
+"Irriducibile. La coscienza, la vita, i computer e la nostra natura",Federico Faggin,Faggin
 Un delitto fatto in casa,Gianni Farinetti,Farinetti
 Ajax. Guida per lo sviluppatore,"Joe Fawcett, Nicholas C. Zakas, Jeremy McPeak",Fawcett
 La trilogia dei colori,Maxence Fermine,Fermine
-Microsoft Access 2007: per organizzare informazioni in tebelle e database,Marco Ferrero,Ferrero
+Microsoft Access 2007: per organizzare informazioni in tabelle e database,Marco Ferrero,Ferrero
 Tenera è la notte,Francis Scott Fitzgerald,Fitzgerald
 Madame Bovary,Gustave Flaubert,Flaubert
 Computer Vision: A Modern Approach,"David A. Forsyth, Jean Ponce",Forsyth
@@ -96,7 +94,8 @@ Tess of the d’Urbervilles,Thomas Hardy,Hardy
 Il grande disegno,Stephen Hawking,Hawking
 Il vecchio e il mare,Ernest Hemingway,Hemingway
 Alan Turing. Storia di un enigma,Andrew Hodges,Hodges
-Core Java Volume I – Fundamentals,"Cay S. Horstmann, Gary Cornell",Horstmann
+"Core Java, Volume I – Fundamentals (9th Edition)","Cay S. Horstmann, Gary Cornell",Horstmann
+"Core Java, Volume II – Advanced Features (9th Edition)","Cay S. Horstmann, Gary Cornell",Horstmann
 Mille splendidi soli,Khaled Hosseini,Hosseini
 Dianetics: The Modern Science of Mental Health,Lafayette Ronald Hubbard,Hubbard
 I miserabili,Victor Hugo,Hugo
@@ -115,7 +114,7 @@ AI Agent in pratica. Creare assistenti intelligenti e su misura per ogni attivit
 Chiara,Antonella Lattanzi,Lattanzi
 Il buio oltre la siepe,Harper Lee,Lee Harper
 "Va’, metti una sentinella",Harper Lee,Lee Harper
-AI 2041. Scenari dal futuro dell'intelligenza artificiale,"Kai-Fu Lee, Chen Qiufan",Lee Kai-Fu
+AI 2041. Scenari dal futuro dell’intelligenza artificiale,"Kai-Fu Lee, Chen Qiufan",Lee Kai-Fu
 Cristo si è fermato a Eboli,Carlo Levi,Levi Carlo
 I sommersi e i salvati,Primo Michele Levi,Levi Michele
 Il sistema periodico,Primo Michele Levi,Levi Michele
@@ -156,7 +155,7 @@ Gli angeli non sono tutti bianchi,Francesco Nicolino,Nicolino
 Così parlò Zarathustra,Friedrich Wilhelm Nietzsche,Nietzsche
 "The MVVM Pattern in .NET MAUI: The Definitive Guide to Essential Patterns, Best Practices, and Techniques for Cross-platform App Development",Pieter Nijs,Nijs
 1984,George Orwell,Orwell
-La strada che porta alla realtà. Le leggi fondamentali dell'universo,Roger Penrose,Penrose
+La strada che porta alla realtà. Le leggi fondamentali dell’universo,Roger Penrose,Penrose
 Il fu Mattia Pascal,Luigi Pirandello,Pirandello
 "Uno, nessuno e centomila",Luigi Pirandello,Pirandello
 3D Studio Max 3 Guida avanzata,Rob Polevoi,Polevoi
@@ -195,7 +194,7 @@ Delphi Cookbook,Daniele Teti,Teti
 Anna Karenina,Lev Nikolayevich Tolstoy,Tolstoy
 Guerra e pace,Lev Nikolayevich Tolstoy,Tolstoy
 Il gattopardo,Giuseppe Tomasi di Lampedusa,Tomasi
-L’arte della guerra,Sun Tzu,Tzu
+L’arte della guerra,Sun Tzu,Sun Tzu
 L’amico ritrovato,Fred Uhlman,Uhlman
 "Niente resurrezioni, per favore",Fred Uhlman,Uhlman
 Un’anima non vile,Fred Uhlman,Uhlman
@@ -214,15 +213,15 @@ The Picture of Dorian Gray,Oscar Wilde,Wilde
 L’inverno di Frankie Machine,Don Winslow,Winslow
 Algoritmi + strutture dati = programmi,Niklaus Wirth,Wirth
 Al Faro,Virginia Woolf,Woolf
-La misteriosa morte della compagna Guan,Qiú Xiǎolóng,Xiǎolóng
-Visto per Shangai,Qiú Xiǎolóng,Xiǎolóng
+La misteriosa morte della compagna Guan,Qiú Xiǎolóng,Qiú Xiǎolóng
+Visto per Shangai,Qiú Xiǎolóng,Qiú Xiǎolóng
 Presagio triste,Banana Yoshimoto,Yoshimoto
 "Verso l’infinito ma con calma. Un dialogo su matematica, insiemi e numeri",Roberto Zanasi,Zanasi
 Kobane Calling Oggi,Zerocalcare,Zerocalcare
 L’elenco telefonico degli accolli,Zerocalcare,Zerocalcare
 La Scuola di Pizze in Faccia del professor Calcare,Zerocalcare,Zerocalcare
 Macerie prime,Zerocalcare,Zerocalcare
-Macerie Prime – Sei Mesi Dopo,Zerocalcare,Zerocalcare
+Macerie prime – Sei Mesi Dopo,Zerocalcare,Zerocalcare
 Nel nido dei serpenti,Zerocalcare,Zerocalcare
 Niente di nuovo sul fronte di Rebibbia,Zerocalcare,Zerocalcare
 No Sleep Till Shengal,Zerocalcare,Zerocalcare
