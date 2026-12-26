@@ -10,18 +10,22 @@ project_name: Zork - The Christmas Protocol
        ZORK - IL PROTOCOLLO DI NATALE
        Stile coerente con TheQuestForThePearlOfGaeta.html (#F79E10, #464453)
        ===================================================================== */
+    /* =====================================================================
+       ZORK - IL PROTOCOLLO DI NATALE
+       Tema unico basato su F79E10.css (non modificare F79E10.css)
+       ===================================================================== */
     #zork-root {
-        --zk-bg: #11100e;
-        --zk-surface: #191714;
-        --zk-surface-2: #221f1a;
-        --zk-text: #f3e6cf;
-        --zk-muted: #b5a489;
         --zk-accent: #F79E10;
-        --zk-accent-ink: #11100e;
+        --zk-accent-ink: black;
+        --zk-bg: white;
+        --zk-surface: #f2f2f2;
+        --zk-surface-2: #e6e6e6;
+        --zk-text: black;
+        --zk-muted: #464453;
         --zk-border: #464453;
-        --zk-danger: #d9534f;
-        --zk-ok: #6bd98e;
-        --zk-scanline-opacity: 0.06;
+        --zk-danger: #b52b27;
+        --zk-ok: #1f7a42;
+        --zk-scanline-opacity: 0.03;
 
         font-family: 'Roboto Mono', monospace;
         color: var(--zk-text);
@@ -31,30 +35,34 @@ project_name: Zork - The Christmas Protocol
         overflow: hidden;
         position: relative;
         margin: 1em 0 1.5em;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
-    #zork-root[data-theme="green"] {
-        --zk-bg: #071109;
-        --zk-surface: #0b190e;
-        --zk-surface-2: #112415;
-        --zk-text: #c9ffd8;
-        --zk-muted: #6cb882;
-        --zk-accent: #3dff74;
-        --zk-accent-ink: #071109;
-        --zk-border: #2a5937;
+    @media (prefers-color-scheme: light) {
+        #zork-root {
+            --zk-bg: white;
+            --zk-surface: #f2f2f2;
+            --zk-surface-2: #e6e6e6;
+            --zk-text: black;
+            --zk-muted: #464453;
+            --zk-border: #464453;
+            --zk-danger: #b52b27;
+            --zk-ok: #1f7a42;
+            --zk-scanline-opacity: 0.03;
+        }
     }
 
-    #zork-root[data-theme="light"] {
-        --zk-bg: #f6f1e7;
-        --zk-surface: #ebe2d2;
-        --zk-surface-2: #e0d4bf;
-        --zk-text: #1c1917;
-        --zk-muted: #5c5347;
-        --zk-accent: #b45309;
-        --zk-accent-ink: #ffffff;
-        --zk-border: #9e9180;
-        --zk-scanline-opacity: 0.025;
+    @media (prefers-color-scheme: dark) {
+        #zork-root {
+            --zk-bg: #333;
+            --zk-surface: #3d3d3d;
+            --zk-surface-2: #2b2b2b;
+            --zk-text: #FFF;
+            --zk-muted: #F2F2F2;
+            --zk-border: rgba(242, 242, 242, 0.35);
+            --zk-danger: #ff7b72;
+            --zk-ok: #6bd98e;
+            --zk-scanline-opacity: 0.06;
+        }
     }
 
     /* Schermo intero / Espandi terminale */
@@ -142,8 +150,9 @@ project_name: Zork - The Christmas Protocol
     }
 
     .zk-btn:hover {
+        background: var(--zk-accent);
+        color: var(--zk-accent-ink);
         border-color: var(--zk-accent);
-        color: var(--zk-accent);
     }
 
     .zk-btn.active {
@@ -293,6 +302,12 @@ project_name: Zork - The Christmas Protocol
         cursor: default;
     }
 
+    .zk-key:hover:not(:disabled) {
+        background: var(--zk-accent);
+        color: var(--zk-accent-ink);
+        border-color: var(--zk-accent);
+    }
+
     .zk-key-sep {
         width: 1px;
         height: 18px;
@@ -378,7 +393,7 @@ project_name: Zork - The Christmas Protocol
     <p class="giustificato" id="zk-page-subtitle">Inizializzazione terminale narrativo...</p>
 </div>
 
-<div id="zork-root" data-theme="amber" class="zk-scanlines">
+<div id="zork-root" class="zk-scanlines">
     <!-- Barra superiore fissa -->
     <div class="zk-topbar">
         <div class="zk-stats">
@@ -394,10 +409,6 @@ project_name: Zork - The Christmas Protocol
             <button type="button" class="zk-btn" id="zk-btn-solution" title="Apri la soluzione completa">Soluzione</button>
             <button type="button" class="zk-btn" id="zk-btn-save" title="Salva partita">Salva</button>
             <button type="button" class="zk-btn" id="zk-btn-restart" title="Riavvia partita">Riavvia</button>
-            <button type="button" class="zk-btn active" id="zk-btn-audio" title="Attiva/Disattiva audio">Audio: ON</button>
-            <button type="button" class="zk-btn" id="zk-btn-instant" title="Testo istantaneo">Istantaneo</button>
-            <button type="button" class="zk-btn active" id="zk-btn-crt" title="Scanline CRT">CRT</button>
-            <button type="button" class="zk-btn" id="zk-btn-theme" title="Cambia tema">Tema: Ambra</button>
             <button type="button" class="zk-btn" id="zk-btn-expand" title="Espandi / Schermo intero">Espandi</button>
         </div>
     </div>
@@ -482,19 +493,14 @@ project_name: Zork - The Christmas Protocol
         }
 
         // =====================================================================
-        // PREFERENZE UI (tema, CRT, testo istantaneo, audio)
+        // PREFERENZE UI (CRT, testo istantaneo, audio)
         // =====================================================================
-        const THEMES = [
-            { id: "amber", label: "Ambra" },
-            { id: "green", label: "Verde" },
-            { id: "light", label: "Chiaro" }
-        ];
-
-        let prefs = { theme: "amber", crt: true, instant: false };
+        let prefs = { crt: true, instant: false };
         try {
             const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
             if (savedPrefs && typeof savedPrefs === "object") {
-                prefs = Object.assign(prefs, savedPrefs);
+                if (typeof savedPrefs.crt === "boolean") prefs.crt = savedPrefs.crt;
+                if (typeof savedPrefs.instant === "boolean") prefs.instant = savedPrefs.instant;
             }
         } catch (_) { }
 
@@ -506,14 +512,7 @@ project_name: Zork - The Christmas Protocol
         }
 
         function applyPrefs() {
-            rootEl.setAttribute("data-theme", prefs.theme);
             rootEl.classList.toggle("zk-scanlines", !!prefs.crt);
-            const themeObj = THEMES.find(t => t.id === prefs.theme) || THEMES[0];
-            document.getElementById("zk-btn-theme").textContent = "Tema: " + themeObj.label;
-            document.getElementById("zk-btn-crt").classList.toggle("active", !!prefs.crt);
-            document.getElementById("zk-btn-instant").classList.toggle("active", !!prefs.instant);
-            document.getElementById("zk-btn-audio").textContent = "Audio: " + (audioEnabled ? "ON" : "OFF");
-            document.getElementById("zk-btn-audio").classList.toggle("active", audioEnabled);
         }
 
         // =====================================================================
@@ -1727,27 +1726,6 @@ project_name: Zork - The Christmas Protocol
                 saveGame(true);
                 moveToRoom(state.currentRoom, true);
             }
-        };
-        document.getElementById("zk-btn-audio").onclick = () => {
-            audioEnabled = !audioEnabled;
-            if (audioEnabled) playSound("take");
-            applyPrefs();
-        };
-        document.getElementById("zk-btn-instant").onclick = () => {
-            prefs.instant = !prefs.instant;
-            savePrefs();
-            applyPrefs();
-        };
-        document.getElementById("zk-btn-crt").onclick = () => {
-            prefs.crt = !prefs.crt;
-            savePrefs();
-            applyPrefs();
-        };
-        document.getElementById("zk-btn-theme").onclick = () => {
-            const idx = THEMES.findIndex(t => t.id === prefs.theme);
-            prefs.theme = THEMES[(idx + 1) % THEMES.length].id;
-            savePrefs();
-            applyPrefs();
         };
         document.getElementById("zk-btn-expand").onclick = () => {
             const expanded = rootEl.classList.toggle("zk-expanded");
