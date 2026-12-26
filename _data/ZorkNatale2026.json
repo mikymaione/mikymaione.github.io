@@ -1,0 +1,3717 @@
+{
+  "meta": {
+    "title": "Zork - Il Protocollo di Natale",
+    "subtitle": "Un'avventura testuale interattiva in stile Zork per Natale 2026. Vesti i panni di Manu, Chierica Nana di Livello 2, e conquista i due Mandati di Apertura.",
+    "maxScore": 1000,
+    "startRoom": "salotto_somma",
+    "lettera_finale": [
+      "Buon primo Natale insieme, Emanuela!",
+      "Se sei arrivata fin qui significa che hai ufficialmente sconfitto il mio codice buggato, la burocrazia infernale, un gatto francese insopportabile, un orso doganiere e persino il Grue di Natale.",
+      "Non avevo bisogno di nascondere i loghi sulle buste: lo sapevamo entrambi che l'importante non era fingere una sorpresa impossibile, ma passare un Natale leggero, pieno di risate e un po' tutto nostro.",
+      "Ora puoi finalmente rompere il secondo sigillo nella realtà. Grazie per la pazienza, per la complicità e per rendere ogni giorno molto più luminoso di qualsiasi torcia al fosforo."
+    ],
+    "voucher_extra": [
+      {
+        "titolo": "Giro in Moto Senza Pioggia (garantito, si spera)",
+        "descrizione": "Prossima uscita con destinazione a tua scelta e sosta caffè obbligatoria."
+      },
+      {
+        "titolo": "Cena con Olio e Sale",
+        "descrizione": "Un pasto completo rigorosamente privo di riso in bianco e ravanelli tristi."
+      },
+      {
+        "titolo": "Jolly Anti-Fuffa",
+        "descrizione": "Valido per saltare qualsiasi spiegazione tecnica troppo lunga con un solo sguardo."
+      }
+    ],
+    "crediti": "Ringraziamenti speciali a: Zork per l'ispirazione immortale, la mitica Fiat 500 1.2 Pop del 2012, la lattuga iceberg senza sale, i 200 g di riso con legumi, il panettone eroicamente sopravvissuto, i 56 tatuaggi, Grisù la stampante ad aghi posseduta e soprattutto Manu, Suprema Chierica della Seta e dello Sguardo Letale."
+  },
+  "rooms": {
+    "salotto_somma": {
+      "act": "Prologo",
+      "title": "Salotto di Somma Vesuviana",
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Benvenuta nel Salotto di Somma Vesuviana, dove l'albero di Natale scintilla come un router impazzito nella notte delle feste. Tu sei Emanuela, detta Manu, Chierica Nana di Livello 2, armata del tuo fidato martello cerimoniale di benedizione e di una sanissima allergia alla fuffa. Sul tavolo, accanto a un panettone già eroicamente intaccato, troneggiano due buste natalizie sigillate con loghi MAC e Yamamay stampati a caratteri cubitali. Il tuo ragazzo — un informatico calvo con 56 tatuaggi — ha lasciato attivo per sbaglio il Protocollo di Natale, bloccando entrambi i sigilli finché non conquisterai i due Mandati di Apertura. Un tappeto dal bordo leggermente sollevato attira la tua attenzione vicino alla porta. A est c'è la cucina; a sud si esce nel cortile.",
+      "desc": "Sei nel Salotto di Somma Vesuviana. L'albero brilla caldo, il panettone ti guarda con aria colpevole e le due buste MAC e Yamamay restano ostinatamente sigillate sul tavolo. Un tappeto sospetto giace sul pavimento vicino all'uscita. Puoi andare a est verso la cucina oppure a sud verso il cortile.",
+      "exits": {
+        "est": "cucina_natale",
+        "sud": "cortile_500"
+      },
+      "scenery": [
+        {
+          "name": "albero di natale",
+          "aliases": [
+            "albero",
+            "pino",
+            "abete",
+            "luci"
+          ],
+          "desc": "Un abete decorato con cura maniacale: sfere lucide, nastri dorati e lucine color ambra che non si fulminano nemmeno a guardarle male. Il profumo di pino è l'unica cosa qui dentro che non è stata ancora debuggata dal tuo ragazzo."
+        },
+        {
+          "name": "panettone",
+          "aliases": [
+            "dolce",
+            "fetta",
+            "pandoro"
+          ],
+          "desc": "Un panettone artigianale già chiaramente intaccato da una mano furtiva. Sul tavolo ci sono solo tre briciole: firma inconfondibile di un Ladro Umano che finge di essere a dieta ferrea."
+        },
+        {
+          "name": "busta mac",
+          "aliases": [
+            "mac",
+            "busta nera",
+            "buste",
+            "sigillo mac"
+          ],
+          "desc": "C'è scritto MAC in carattere 400. Sospetti possa essere un trapano a percussione, ma anche no. Un sigillo di ceralacca digitale impedisce di aprirla da qui: serve il Mandato di Apertura."
+        },
+        {
+          "name": "busta yamamay",
+          "aliases": [
+            "yamamay",
+            "busta bianca",
+            "sigillo yamamay"
+          ],
+          "desc": "C'è scritto Yamamay in font gigante. Probabilmente non contiene una chiave inglese del 13, però chi lo sa: il Protocollo di Natale esige comunque il Mandato di Apertura prima di lasciarti rompere il sigillo."
+        },
+        {
+          "name": "tappeto",
+          "aliases": [
+            "tappeto sospetto",
+            "zerbino"
+          ],
+          "desc": "Un tappeto natalizio con un angolo sollevato in modo così teatrale che sembra gridare 'guardami'. Sotto c'è proprio un foglietto piegato in quattro."
+        },
+        {
+          "name": "martello",
+          "aliases": [
+            "martello cerimoniale",
+            "arma"
+          ],
+          "desc": "Il tuo martello cerimoniale di benedizione: perfetto per benedire statue, risolvere divergenze diplomatiche e minacciare gli script PHP scritti alle due di notte."
+        }
+      ],
+      "items": [
+        "foglietto_istruzioni"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "once": true,
+          "message": "Una voce calda e un po' colpevole risuona dal soffitto: «Ops, Manu, ho lasciato girare il Protocollo di Natale... Giuralo che non mi lanci il martello. Digita 'comandi' se ti serve un promemoria.»",
+          "effects": {
+            "setFlag": "prologo_iniziato"
+          }
+        },
+        {
+          "verb": "esamina",
+          "target": "tappeto",
+          "aliases": [
+            "tappeto sospetto",
+            "zerbino",
+            "angolo tappeto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "tappeto_alzato"
+            ]
+          },
+          "message": "Sollevi l'angolo teatrale del tappeto e, sorpresa delle sorprese, sotto c'è un foglietto di istruzioni piegato in quattro!",
+          "effects": {
+            "setFlag": "tappeto_alzato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "apri",
+          "target": "tappeto",
+          "aliases": [
+            "tappeto sospetto",
+            "zerbino",
+            "angolo tappeto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "tappeto_alzato"
+            ]
+          },
+          "message": "Sollevi l'angolo teatrale del tappeto e, sorpresa delle sorprese, sotto c'è un foglietto di istruzioni piegato in quattro!",
+          "effects": {
+            "setFlag": "tappeto_alzato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "spingi",
+          "target": "tappeto",
+          "aliases": [
+            "tappeto sospetto",
+            "zerbino",
+            "angolo tappeto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "tappeto_alzato"
+            ]
+          },
+          "message": "Sollevi l'angolo teatrale del tappeto e, sorpresa delle sorprese, sotto c'è un foglietto di istruzioni piegato in quattro!",
+          "effects": {
+            "setFlag": "tappeto_alzato",
+            "playSound": "take"
+          }
+        }
+      ],
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "tappeto_alzato"
+            ]
+          },
+          "text": "Sei nel Salotto di Somma Vesuviana. L'albero brilla caldo, il panettone ti guarda con aria colpevole e le due buste MAC e Yamamay restano sigillate sul tavolo. Il tappeto è sollevato vicino all'uscita. Puoi andare a est verso la cucina oppure a sud verso il cortile."
+        }
+      ]
+    },
+    "cucina_natale": {
+      "act": "Prologo",
+      "title": "Cucina delle Feste",
+      "coords": {
+        "x": 1,
+        "y": 0
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "La Cucina delle Feste profuma di caffè, cannella e sopravvivenza natalizia. Sul tavolo ci sono i segni della battaglia culinaria e vicino al piano cottura c'è un cassetto della cucina leggermente incastrato, come se nascondesse qualcosa. Una calza natalizia appesa alla maniglia del forno ha una gobba sospettosamente rotonda, mentre il frigorifero ronza tranquillo nell'angolo. L'unica uscita è a ovest, verso il salotto.",
+      "desc": "Sei nella Cucina delle Feste, tra profumo di cannella, avanzi festivi e il ronzio sereno del frigorifero. C'è un cassetto della cucina, una calza natalizia e il ritorno a ovest verso il salotto.",
+      "exits": {
+        "ovest": "salotto_somma"
+      },
+      "scenery": [
+        {
+          "name": "frigorifero",
+          "aliases": [
+            "frigo",
+            "sportello frigo"
+          ],
+          "desc": "Apri il frigo e ti ritrovi davanti a una scena agghiacciante: una vaschetta di lattuga iceberg, ravanelli tristissimi e 200 g di riso con legumi priva di qualsiasi traccia di olio o sale. Chiaramente roba del Ladro Umano che nuota sei volte a settimana."
+        },
+        {
+          "name": "calza natalizia",
+          "aliases": [
+            "calza",
+            "calzetto"
+          ],
+          "desc": "Una calza rossa con i bordi bianchi appesa alla maniglia del forno. In fondo senti chiaramente un dischetto metallico avvolto nella carta dorata."
+        },
+        {
+          "name": "cassetto cucina",
+          "aliases": [
+            "cassetto",
+            "cassetto della cucina"
+          ],
+          "desc": "Il cassetto è leggermente bloccato da un'astina di legno. Forse basta spingerlo o aprirlo con decisione per sbloccarlo."
+        }
+      ],
+      "items": [
+        "fiammiferi",
+        "moneta_cioccolata"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "apri",
+          "target": "cassetto",
+          "aliases": [
+            "cassetto cucina",
+            "cassetto della cucina"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cassetto_aperto"
+            ]
+          },
+          "message": "Con un colpetto deciso da Chierica Nana sblocchi il cassetto della cucina! All'interno trovi una robusta scatola di fiammiferi.",
+          "effects": {
+            "setFlag": "cassetto_aperto",
+            "addScore": 15,
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "spingi",
+          "target": "cassetto",
+          "aliases": [
+            "cassetto cucina",
+            "cassetto della cucina"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cassetto_aperto"
+            ]
+          },
+          "message": "Con un colpetto deciso da Chierica Nana sblocchi il cassetto della cucina! All'interno trovi una robusta scatola di fiammiferi.",
+          "effects": {
+            "setFlag": "cassetto_aperto",
+            "addScore": 15,
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "cassetto",
+          "aliases": [
+            "cassetto cucina",
+            "cassetto della cucina"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cassetto_aperto"
+            ]
+          },
+          "message": "Con un colpetto deciso da Chierica Nana sblocchi il cassetto della cucina! All'interno trovi una robusta scatola di fiammiferi.",
+          "effects": {
+            "setFlag": "cassetto_aperto",
+            "addScore": 15,
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "esamina",
+          "target": "calza",
+          "aliases": [
+            "calza natalizia",
+            "calzetto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "calza_controllata"
+            ]
+          },
+          "message": "Infili la mano nella calza natalizia appesa al forno e sul fondo senti qualcosa di rotondo: ne estrai una moneta di cioccolata avvolta in carta dorata!",
+          "effects": {
+            "setFlag": "calza_controllata",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "apri",
+          "target": "calza",
+          "aliases": [
+            "calza natalizia",
+            "calzetto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "calza_controllata"
+            ]
+          },
+          "message": "Infili la mano nella calza natalizia appesa al forno e sul fondo senti qualcosa di rotondo: ne estrai una moneta di cioccolata avvolta in carta dorata!",
+          "effects": {
+            "setFlag": "calza_controllata",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "spingi",
+          "target": "calza",
+          "aliases": [
+            "calza natalizia",
+            "calzetto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "calza_controllata"
+            ]
+          },
+          "message": "Infili la mano nella calza natalizia appesa al forno e sul fondo senti qualcosa di rotondo: ne estrai una moneta di cioccolata avvolta in carta dorata!",
+          "effects": {
+            "setFlag": "calza_controllata",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "calza",
+          "aliases": [
+            "calza natalizia",
+            "calzetto"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "calza_controllata"
+            ]
+          },
+          "message": "Infili la mano nella calza natalizia appesa al forno e sul fondo senti qualcosa di rotondo: ne estrai una moneta di cioccolata avvolta in carta dorata!",
+          "effects": {
+            "setFlag": "calza_controllata",
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "cortile_500": {
+      "act": "Prologo",
+      "title": "Cortile della Fiat 500",
+      "coords": {
+        "x": 0,
+        "y": -1
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "L'aria fresca della notte di Natale ti accoglie nel cortile illuminato da un filo di lucine calde. Parcheggiata proprio al centro c'è la mitica Fiat 500 1.2 Pop del 2012, lucida quanto basta e fiera di ogni singolo chilometro. Lo sportello lato guida è socchiuso e il cruscotto fa capolino come un forziere d'epoca. Il parasole sembra stranamente gonfio, mentre il bagagliaio aperto emana un leggero bagliore azzurrognolo, come se nascondesse un portale dimensionale. A nord si rientra nel salotto.",
+      "desc": "Sei nel Cortile della Fiat 500 1.2 Pop del 2012, sotto le lucine natalizie. Il bagagliaio aperto vibra piano come un portale in attesa di attivazione. A nord rientri in salotto.",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "portale_attivo"
+            ]
+          },
+          "text": "Sei nel Cortile della Fiat 500 1.2 Pop del 2012. Il bagagliaio aperto ora risplende di una luce calda e stabile: il portale verso Gaeta-di-Pixel è attivo! Puoi scrivere 'entra' o 'giu' per partire."
+        }
+      ],
+      "exits": {
+        "nord": "salotto_somma",
+        "entra": {
+          "to": "bivio_perla",
+          "lockedFlag": "portale_attivo",
+          "lockedMsg": "Il bagagliaio è aperto ma il portale sonnecchia. Ti servono la chiave del portale e la torcia al fosforo accesa per attivarlo."
+        },
+        "giu": {
+          "to": "bivio_perla",
+          "lockedFlag": "portale_attivo",
+          "lockedMsg": "Scendi verso il bagagliaio, ma il portale è ancora spento. Attivalo con la chiave del portale e la torcia accesa."
+        }
+      },
+      "scenery": [
+        {
+          "name": "fiat 500",
+          "aliases": [
+            "500",
+            "auto",
+            "macchina",
+            "pop"
+          ],
+          "desc": "Una Fiat 500 1.2 Pop del 2012 tenuta con affetto eroico. Non ha il turbo, ma ha più personalità di metà delle astronavi della galassia."
+        },
+        {
+          "name": "cruscotto",
+          "aliases": [
+            "sportello",
+            "plancia"
+          ],
+          "desc": "Dentro lo sportello del cruscotto ci sono appunti volanti, un cavo USB sopravvissuto al 2018, il diario del Ladro e una robusta torcia al fosforo."
+        },
+        {
+          "name": "parasole",
+          "aliases": [
+            "aletta",
+            "aletta parasole"
+          ],
+          "desc": "Abbassi il parasole e scorgi incastrata una chiave scintillante: la chiave del portale!"
+        },
+        {
+          "name": "bagagliaio",
+          "aliases": [
+            "portale",
+            "baule"
+          ],
+          "desc": "Il bagagliaio della 500 sembra molto più profondo del dovuto: al posto della ruota di scorta turbina una spirale di pixel natalizi."
+        }
+      ],
+      "items": [
+        "diario_ladro",
+        "torcia_fosforo",
+        "chiave_portale"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "usa",
+          "target": "chiave_portale",
+          "aliases": [
+            "chiave",
+            "chiave portale",
+            "portale"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "chiave_portale",
+              "torcia_fosforo"
+            ],
+            "flags": [
+              "torcia_accesa"
+            ]
+          },
+          "message": "Inserisci la chiave del portale nella serratura invisibile del bagagliaio mentre la torcia al fosforo proietta una scia luminosa tra i pixel. Un ronzio festoso riempie il cortile: il passaggio verso Gaeta-di-Pixel è aperto! Scrivi 'entra' o 'giu' per attraversarlo.",
+          "effects": {
+            "setFlag": "portale_attivo",
+            "addScore": 25,
+            "playSound": "checkpoint",
+            "checkpoint": "cp_prologo"
+          }
+        },
+        {
+          "verb": "esamina",
+          "target": "cruscotto",
+          "aliases": [
+            "sportello",
+            "plancia",
+            "sportello lato guida"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cruscotto_aperto"
+            ]
+          },
+          "message": "Apri lo sportello del cruscotto della mitica Fiat 500: tra un cavo USB del 2018 e briciole sospette spuntano il diario del ladro e una torcia al fosforo!",
+          "effects": {
+            "setFlag": "cruscotto_aperto",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "esamina",
+          "target": "parasole",
+          "aliases": [
+            "aletta",
+            "aletta parasole"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "parasole_abbassato"
+            ]
+          },
+          "message": "Abbassi il parasole gonfio della 500 e cade tintinnando sul sedile la chiave del portale!",
+          "effects": {
+            "setFlag": "parasole_abbassato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "apri",
+          "target": "cruscotto",
+          "aliases": [
+            "sportello",
+            "plancia",
+            "sportello lato guida"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cruscotto_aperto"
+            ]
+          },
+          "message": "Apri lo sportello del cruscotto della mitica Fiat 500: tra un cavo USB del 2018 e briciole sospette spuntano il diario del ladro e una torcia al fosforo!",
+          "effects": {
+            "setFlag": "cruscotto_aperto",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "apri",
+          "target": "parasole",
+          "aliases": [
+            "aletta",
+            "aletta parasole"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "parasole_abbassato"
+            ]
+          },
+          "message": "Abbassi il parasole gonfio della 500 e cade tintinnando sul sedile la chiave del portale!",
+          "effects": {
+            "setFlag": "parasole_abbassato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "spingi",
+          "target": "cruscotto",
+          "aliases": [
+            "sportello",
+            "plancia",
+            "sportello lato guida"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cruscotto_aperto"
+            ]
+          },
+          "message": "Apri lo sportello del cruscotto della mitica Fiat 500: tra un cavo USB del 2018 e briciole sospette spuntano il diario del ladro e una torcia al fosforo!",
+          "effects": {
+            "setFlag": "cruscotto_aperto",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "spingi",
+          "target": "parasole",
+          "aliases": [
+            "aletta",
+            "aletta parasole"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "parasole_abbassato"
+            ]
+          },
+          "message": "Abbassi il parasole gonfio della 500 e cade tintinnando sul sedile la chiave del portale!",
+          "effects": {
+            "setFlag": "parasole_abbassato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "cruscotto",
+          "aliases": [
+            "sportello",
+            "plancia",
+            "sportello lato guida"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "cruscotto_aperto"
+            ]
+          },
+          "message": "Apri lo sportello del cruscotto della mitica Fiat 500: tra un cavo USB del 2018 e briciole sospette spuntano il diario del ladro e una torcia al fosforo!",
+          "effects": {
+            "setFlag": "cruscotto_aperto",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "parasole",
+          "aliases": [
+            "aletta",
+            "aletta parasole"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "parasole_abbassato"
+            ]
+          },
+          "message": "Abbassi il parasole gonfio della 500 e cade tintinnando sul sedile la chiave del portale!",
+          "effects": {
+            "setFlag": "parasole_abbassato",
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "bivio_perla": {
+      "act": "Atto I",
+      "title": "Bivio della Perla di Gaeta",
+      "coords": {
+        "x": 0,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Emergi dal portale su un promontorio notturno dal sapore fantasy che ricorda terribilmente Gaeta, con tanto di luna rotonda e onde pixelate all'orizzonte. Una vecchia targa di legno inchiodata a un palo recita: «La Perla di Gaeta — Già recuperata a novembre! Buona caccia alle buste di Natale.» Il vento porta profumo di salsedine e di caffè bollente. Da questo crocevia partono sentieri in ogni direzione: a nord si sale al Belvedere di Monte Orlando, a ovest si scende verso la Montagna Spaccata, a sud ti aspetta la Taverna del Filosofo e a est la Banchina dei Gatti.",
+      "desc": "Sei al Bivio della Perla di Gaeta. La vecchia targa saluta il tuo ritorno con ironia. Uscite: nord (Belvedere), ovest (Montagna Spaccata), sud (Taverna del Filosofo), est (Banchina dei Gatti).",
+      "exits": {
+        "nord": "belvedere_monte_orlando",
+        "ovest": "sentiero_montagna_spaccata",
+        "sud": "taverna_filosofo",
+        "est": "banchina_gatti"
+      },
+      "scenery": [
+        {
+          "name": "targa di legno",
+          "aliases": [
+            "targa",
+            "cartello",
+            "palo"
+          ],
+          "desc": "La targa dice: «La Perla di Gaeta — Già recuperata a novembre! Buona caccia alle buste di Natale.» Sotto, a penna blu, qualcuno ha aggiunto: 'P.S. ricordati la torcia'."
+        },
+        {
+          "name": "mare",
+          "aliases": [
+            "onde",
+            "orizzonte",
+            "luna"
+          ],
+          "desc": "Un mare blu notte composto da pixel morbidi che riflettono le lucine natalizie come lucciole digitali."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": []
+    },
+    "belvedere_monte_orlando": {
+      "act": "Atto I",
+      "title": "Belvedere di Monte Orlando",
+      "coords": {
+        "x": 0,
+        "y": 3
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Il vento salmastro ti scompiglia i capelli mentre ammiri la costa pixelata di Gaeta sotto un cielo strapieno di stelle nitide. Su un piedistallo di pietra bianca sorge una piccola statua raffigurante una Chierica Nana dal piglio deciso, identica a te quando qualcuno prova a raccontarti bugie tecniche. Ai suoi piedi qualcuno ha lasciato un mazzetto di erba gatta secca, dall'aroma inconfondibile. Il sentiero torna a sud verso il bivio.",
+      "desc": "Sei sul Belvedere di Monte Orlando. Le stelle brillano nitide, il vento odora di mare e la statua della Chierica Nana veglia silenziosa. Si torna a sud.",
+      "exits": {
+        "sud": "bivio_perla"
+      },
+      "scenery": [
+        {
+          "name": "statua della chierica",
+          "aliases": [
+            "statua",
+            "chierica",
+            "piedistallo"
+          ],
+          "desc": "Una statua fiera e minuta, con tanto di martello cerimoniale scolpito. Sul basamento c'è inciso: 'Una vera Chierica benedice ciò che merita rispetto'."
+        },
+        {
+          "name": "stelle",
+          "aliases": [
+            "cielo",
+            "vista",
+            "panorama"
+          ],
+          "desc": "Una costellazione sembra proprio disegnare una piccola Fiat 500 in orbita bassa. Probabilmente è solo la stanchezza natalizia."
+        }
+      ],
+      "items": [
+        "erba_gatta_secca"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "benedici",
+          "target": "statua",
+          "aliases": [
+            "statua della chierica",
+            "chierica"
+          ],
+          "once": true,
+          "message": "Sollevi il martello cerimoniale e pronunci una benedizione asciutta ma potentissima, rigorosamente priva di fuffa. La statua emette un bagliore caldo d'ambra e una voce approva dal cielo: 'Benedizione approvata!'.",
+          "effects": {
+            "setFlag": "statua_benedetta",
+            "addScore": 50,
+            "playSound": "checkpoint",
+            "achievement": "Benedizione di Monte Orlando"
+          }
+        }
+      ]
+    },
+    "sentiero_montagna_spaccata": {
+      "act": "Atto I",
+      "title": "Sentiero della Montagna Spaccata",
+      "coords": {
+        "x": -1,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Una fenditura imponente nella roccia si apre davanti a te, tagliata come un file JSON formattato a mano. Sulla parete una vecchia iscrizione semi-cancellata avvisa che tre parole sacre serviranno alla dogana per proseguire. Una ripida scala scolpita nella pietra scende verso il basso, dove regna un buio denso e sospetto che sa di carta da regalo strappata. A est puoi rientrare al bivio; in basso (`giu`) si scende nella cripta buia.",
+      "desc": "Sei sul Sentiero della Montagna Spaccata. La scala scende verso il buio (`giu`) mentre a est torni al bivio.",
+      "exits": {
+        "est": "bivio_perla",
+        "giu": "cripta_buia"
+      },
+      "scenery": [
+        {
+          "name": "iscrizione",
+          "aliases": [
+            "parete",
+            "scritta",
+            "roccia"
+          ],
+          "desc": "L'iscrizione semi-cancellata dice: 'Nella cripta sottostante riposano le tre parole che aprono il confine dell'Orso. Non scendere mai senza luce, o farai amicizia col Grue di Natale.'"
+        },
+        {
+          "name": "scala",
+          "aliases": [
+            "gradini",
+            "scalini"
+          ],
+          "desc": "Gradini consumati dal tempo che spariscono nel buio pesto."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": []
+    },
+    "cripta_buia": {
+      "act": "Atto I",
+      "title": "Cripta della Montagna Spaccata",
+      "coords": {
+        "x": -1,
+        "y": 1
+      },
+      "dark": true,
+      "hasImage": false,
+      "descDark": "È buio pesto. Così buio che persino i pixel sembrano aver spento il monitor. Da qualche parte tra gli echi senti lo scricchiolio inquietante di carta da regalo e un ringhio basso: il Grue di Natale non ama gli ospiti senza torcia!",
+      "desc": "La tua torcia al fosforo ilumina una cripta fresca e asciutta, finalmente libera dalle grinfie del Grue di Natale. Sulla parete principale si staglia un affresco antico con tre parole russe e la loro traduzione. A terra luccicano un tappo di ottone e un frammento di vetro pulito. L'unica uscita è risalire (`su`) verso il sentiero.",
+      "exits": {
+        "su": "sentiero_montagna_spaccata"
+      },
+      "scenery": [
+        {
+          "name": "affresco antico",
+          "aliases": [
+            "affresco",
+            "muro",
+            "parete",
+            "parole russe"
+          ],
+          "desc": "Sull'affresco, dipinto in oro sbiadito, leggi chiaramente le tre parole sacre per la dogana:\n• дверь (dver') = porta\n• свет (svet) = luce\n• ключ (ključ) = chiave"
+        }
+      ],
+      "items": [
+        "tappo_ottone",
+        "frammento_vetro"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "taverna_filosofo": {
+      "act": "Atto I",
+      "title": "Taverna del Filosofo",
+      "coords": {
+        "x": 0,
+        "y": 1
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Appena varchi la soglia ti avvolge un abbraccio di caffè appena macinato, cannella e legno caldo. La Taverna del Filosofo è il rifugio ideale per chi deve rimettere in ordine le idee dopo un viaggio in un bagagliaio dimensionale. Dietro il bancone lucida una tazzina il Barista Filosofo, un tipo dall'aria sorniona che sembra sapere fin troppo sul tuo ragazzo e sulle sue abitudini alimentari discutibili. Una porta a nord riporta al bivio.",
+      "desc": "Sei nella Taverna del Filosofo, calda e profumata di caffè. Il Barista Filosofo ti osserva con un sorriso complice dietro il bancone. L'uscita è a nord.",
+      "exits": {
+        "nord": "bivio_perla"
+      },
+      "scenery": [
+        {
+          "name": "bancone",
+          "aliases": [
+            "tavolo",
+            "tazzine",
+            "caffettiera"
+          ],
+          "desc": "Un bancone di noce lucido dove troneggia una moka storica grande quanto un estintore."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "barista_filosofo"
+      ],
+      "triggers": [
+        {
+          "verb": "dai",
+          "target": "moneta",
+          "aliases": [
+            "moneta cioccolata",
+            "moneta di cioccolata",
+            "cioccolata"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "moneta_cioccolata"
+            ]
+          },
+          "message": "Porgi la moneta di cioccolata al Barista Filosofo. Lui la esamina con rispetto solenne: «Questa sì che è valuta forte! Tieni: una pozione di caffeina pura, un pezzo di camembert pregiato e una stele bilingue per sopravvivere a gatti francesi e orsi doganieri.»",
+          "effects": {
+            "removeItem": "moneta_cioccolata",
+            "addItem": [
+              "pozione_caffeina",
+              "pezzo_camembert",
+              "stele_bilingue"
+            ],
+            "setFlag": "barista_pagato",
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "banchina_gatti": {
+      "act": "Atto I",
+      "title": "Banchina dei Gatti",
+      "coords": {
+        "x": 1,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "La Banchina dei Gatti si allunga sul mare pixelato tra bitte di ferro, lampioni bassi e un'eleganza decisamente felina. Seduto su una bitta come se fosse il trono di Versailles c'è Monsieur Moustache, un gatto nero grasso e arrogantissimo con i baffi da diplomatico. Sotto una delle sue zampe paffute luccica qualcosa in ottone, chiaramente fuori portata finché non gli vai a genio. A ovest torni al bivio; a est prosegue il molo verso la dogana dell'orso.",
+      "desc": "Sei sulla Banchina dei Gatti. Monsieur Moustache ti fissa dall'alto della sua bitta con aria di sufficienza parigina. Puoi andare a ovest verso il bivio oppure a est verso la dogana.",
+      "exits": {
+        "ovest": "bivio_perla",
+        "est": "dogana_orso"
+      },
+      "scenery": [
+        {
+          "name": "bitta",
+          "aliases": [
+            "molo",
+            "lampioni"
+          ],
+          "desc": "Una robusta bitta di ormeggio ormai dichiarata proprietà privata di Monsieur Moustache."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "monsieur_moustache"
+      ],
+      "triggers": [
+        {
+          "verb": "dai",
+          "target": "camembert",
+          "aliases": [
+            "pezzo camembert",
+            "formaggio",
+            "pezzo di camembert"
+          ],
+          "conditions": {
+            "hasItems": [
+              "pezzo_camembert"
+            ],
+            "notFlags": [
+              "gatto_complimentato"
+            ]
+          },
+          "message": "Monsieur Moustache socchiude gli occhi offeso: «Comment oses-tu?! Sans compliment d'abord?» (Traduzione: prima parlagli e fagli un complimento formale!)"
+        },
+        {
+          "verb": "dai",
+          "target": "camembert",
+          "aliases": [
+            "pezzo camembert",
+            "formaggio",
+            "pezzo di camembert"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "pezzo_camembert"
+            ],
+            "flags": [
+              "gatto_complimentato"
+            ]
+          },
+          "message": "Offri il pezzo di camembert a Monsieur Moustache. Lui socchiude gli occhi estasiato: «Magnifique! Enfin une personne de goût!» (Traduzione: finalmente una che capisce di formaggi). Soddisfatto, lascia rotolare ai tuoi piedi un elegante monocolo d'ottone!",
+          "effects": {
+            "removeItem": "pezzo_camembert",
+            "addItem": "monocolo_ottone",
+            "setFlag": "gatto_soddisfatto",
+            "addScore": 30,
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "dogana_orso": {
+      "act": "Atto I",
+      "title": "Dogana dell'Orso",
+      "coords": {
+        "x": 2,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Davanti a un pesante portone di legno intarsiato si erge una garitta rossa e oro. A presidiarla c'è Volodja, un gigantesco orso in cappotto da doganiere, berretto dritto e sguardo da chi ha visto troppe scartoffie in questa stagione natalizia. Accanto al portone noti una minuscola serratura segreta dall'aria sospetta, quasi invisibile a occhio nudo. A ovest puoi tornare alla banchina dei gatti; a est si trova il passaggio verso l'Atrio di Velluto (Atto II), attualmente bloccato.",
+      "desc": "Sei alla Dogana dell'Orso. Volodja attende con pazienza sovietica e ironia asciutta. Il portone a est verso l'Atrio di Velluto è ancora chiuso; a ovest torni alla Banchina dei Gatti.",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "dogana_superata"
+            ]
+          },
+          "text": "Sei alla Dogana dell'Orso. Volodja ti fa un cenno d'approvazione: il portone a est verso l'Atrio di Velluto è sbloccato! (Qui si conclude l'Atto I.)"
+        }
+      ],
+      "exits": {
+        "ovest": "banchina_gatti",
+        "est": {
+          "to": "atrio_velluto",
+          "lockedFlag": "dogana_superata",
+          "lockedMsg": "Volodja alza una zampa enorme: «Net, tovarišč! Prima supera il quiz delle tre parole russe e ispeziona la serratura segreta con la lente giusta!»"
+        }
+      },
+      "scenery": [
+        {
+          "name": "serratura segreta",
+          "aliases": [
+            "serratura",
+            "toppa",
+            "portone"
+          ],
+          "desc": "Una serratura minutissima incisa con rune d'ottone. A occhio nudo non distingui i dettagli: ti servirebbe una lente o un monocolo abbinato a una bella fonte di luce."
+        },
+        {
+          "name": "garitta",
+          "aliases": [
+            "casotto",
+            "cabina"
+          ],
+          "desc": "Una garitta dipinta di rosso natalizio con un termos gigante appoggiato sul davanzale."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "volodja"
+      ],
+      "triggers": [
+        {
+          "verb": "esamina",
+          "target": "serratura",
+          "aliases": [
+            "serratura segreta",
+            "toppa"
+          ],
+          "once": true,
+          "conditions": {
+            "flags": [
+              "lente_pronta"
+            ]
+          },
+          "message": "Punti il monocolo d'ottone insieme alla torcia al fosforo sulla serratura segreta! La luce rivela tre piccoli perni allineati e un clic deciso annuncia lo sblocco del meccanismo! Se hai già superato il quiz di Volodja, scrivi 'apri dogana' per aprire il portone a est!",
+          "effects": {
+            "setFlag": "serratura_ispezionata",
+            "addScore": 25,
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "monocolo",
+          "aliases": [
+            "monocolo ottone",
+            "monocolo d'ottone",
+            "lente",
+            "serratura"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "monocolo_ottone",
+              "torcia_fosforo"
+            ],
+            "flags": [
+              "torcia_accesa"
+            ]
+          },
+          "message": "Combini al volo la luce della torcia al fosforo con il monocolo d'ottone e ispezioni la serratura segreta: i perni si allineano con un clic perfetto! Se hai già superato il quiz di Volodja, scrivi 'apri dogana' per aprire il portone a est!",
+          "effects": {
+            "setFlag": "serratura_ispezionata",
+            "addScore": 25,
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "atrio_velluto": {
+      "act": "Atto II",
+      "title": "Atrio di Velluto Nero Opaco",
+      "coords": {
+        "x": 4,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Oltre la dogana di Volodja si apre uno spettacolo assurdo: una cattedrale gotica interamente rivestita di velluto nero opaco, incrociata con un backstage teatrale e una sala server tenuta insieme da fascette di plastica e preghiere natalizie. Tende pesanti smorzano ogni eco e il pavimento lucido riflette il tuo martello cerimoniale con una solennità quasi comica. Un cartello di regolamento pende vicino all'arco, mentre una lente scura riposa su un leggio d'ottone. Da qui puoi procedere a nord verso il corridoio degli specchi, a est nella sala server, a ovest nell'archivio del pigmento, oppure uscire a sud verso la dogana dell'orso.",
+      "desc": "Sei nell'Atrio di Velluto Nero Opaco, un incrocio tra una cattedrale gotica, un backstage teatrale e un datacenter improvvisato. Uscite: nord (Corridoio degli Specchi), est (Sala Server), ovest (Archivio del Pigmento), sud (Dogana dell'Orso).",
+      "exits": {
+        "nord": "corridoio_specchi",
+        "est": "sala_server",
+        "ovest": "archivio_pigmento",
+        "sud": "dogana_orso"
+      },
+      "scenery": [
+        {
+          "name": "cartello regolamento",
+          "aliases": [
+            "cartello",
+            "regolamento",
+            "avviso"
+          ],
+          "desc": "Su una targhetta dorata c'è scritto con severità assoluta: «Vietato sbavare il trucco prima dell'Atto III. I trasgressori verranno costretti a rileggere le condizioni d'uso di Windows.»"
+        },
+        {
+          "name": "tende nere",
+          "aliases": [
+            "tende",
+            "velluto",
+            "tenda"
+          ],
+          "desc": "Velluto nero opaco così intenso da assorbire la luce e qualsiasi traccia di fuffa."
+        },
+        {
+          "name": "leggio",
+          "aliases": [
+            "leggio d'ottone",
+            "pavimento"
+          ],
+          "desc": "Un leggio teatrale elegante, con una fascia di fascette da elettricista usata come riparazione creativa."
+        }
+      ],
+      "items": [
+        "lente_scura"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "corridoio_specchi": {
+      "act": "Atto II",
+      "title": "Corridoio degli Specchi",
+      "coords": {
+        "x": 4,
+        "y": 3
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Tre specchi giganti con cornice dorata si fronteggiano in questo corridoio teatrale: Specchio 1 («Troppo timido»), Specchio 2 («Effetto panda») e Specchio 3 («Sguardo fatale»). Sul pavimento è incisa una filastrocca che suggerisce quale specchio ruotare prima di puntare la torcia al fosforo verso la nicchia segreta in fondo alla stanza. A sud si torna all'atrio di velluto; a nord una porta d'ebano conduce alla Camera del Truccatore.",
+      "desc": "Sei nel Corridoio degli Specchi, tra tre grandi cornici dorate e la filastrocca sul pavimento. Uscite: sud (Atrio di Velluto), nord (Camera del Truccatore).",
+      "exits": {
+        "sud": "atrio_velluto",
+        "nord": {
+          "to": "camera_truccatore",
+          "lockedFlag": "chiave_ebano_trovata",
+          "lockedMsg": "La porta verso la Camera del Truccatore è chiusa da una sottile serratura d'ebano. Forse la chiave si nasconde nella nicchia segreta dietro gli specchi."
+        }
+      },
+      "scenery": [
+        {
+          "name": "specchio 1",
+          "aliases": [
+            "specchio uno",
+            "troppo timido",
+            "specchio_1"
+          ],
+          "desc": "Targa dorata: «Troppo timido». Ti rifletti leggermente storta, come prima del primo caffè del mattino."
+        },
+        {
+          "name": "specchio 2",
+          "aliases": [
+            "specchio due",
+            "effetto panda",
+            "specchio_2"
+          ],
+          "desc": "Targa dorata: «Effetto panda». Questo specchio ha chiaramente il compito di ricordarti perché esiste il trucco ben fatto."
+        },
+        {
+          "name": "specchio 3",
+          "aliases": [
+            "specchio tre",
+            "sguardo fatale",
+            "specchio_3"
+          ],
+          "desc": "Targa dorata: «Sguardo fatale». È inclinato quasi perfettamente verso la nicchia segreta in fondo al corridoio!"
+        },
+        {
+          "name": "filastrocca",
+          "aliases": [
+            "pavimento",
+            "scritta",
+            "incisione"
+          ],
+          "desc": "«Non essere timida, evita il panda da divano: ruota lo specchio dello sguardo fatale e punta la luce con la mano!»"
+        },
+        {
+          "name": "nicchia segreta",
+          "aliases": [
+            "nicchia",
+            "fessura"
+          ],
+          "desc": "Una piccola nicchia d'ebano scavata nella parete opposta allo Specchio 3. Qualcosa luccica dentro."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "spingi",
+          "target": "specchio 1",
+          "aliases": [
+            "ruota specchio 1",
+            "specchio uno",
+            "troppo timido"
+          ],
+          "message": "Ruoti lo Specchio 1 («Troppo timido»), ma il raggio rimbalza sul muro con aria imbarazzata. Sembra proprio te prima del caffè."
+        },
+        {
+          "verb": "spingi",
+          "target": "specchio 2",
+          "aliases": [
+            "ruota specchio 2",
+            "specchio due",
+            "effetto panda"
+          ],
+          "message": "Ruoti lo Specchio 2 («Effetto panda»). Il riflesso ti regala due occhiaie drammatiche da melodramma ottocentesco. Non è quello giusto!"
+        },
+        {
+          "verb": "spingi",
+          "target": "specchio 3",
+          "aliases": [
+            "ruota specchio 3",
+            "specchio tre",
+            "sguardo fatale",
+            "specchio"
+          ],
+          "once": true,
+          "message": "Ruoti con precisione millimetrica lo Specchio 3 («Sguardo fatale»)! Ora è perfettamente allineato verso la nicchia segreta: basta usare la torcia al fosforo accesa per attivare il raggio.",
+          "effects": {
+            "setFlag": "specchio_allineato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "torcia",
+          "aliases": [
+            "torcia al fosforo",
+            "torcia fosforo",
+            "luce"
+          ],
+          "once": true,
+          "conditions": {
+            "flags": [
+              "specchio_allineato",
+              "torcia_accesa"
+            ],
+            "notFlags": [
+              "chiave_ebano_trovata"
+            ]
+          },
+          "message": "Punti la torcia al fosforo contro lo Specchio 3! Un fascio caldo d'ambra rimbalza dritto nella nicchia segreta e fa scattare un piccolo sportello: ottieni la chiave d'ebano!",
+          "effects": {
+            "addItem": "chiave_ebano",
+            "setFlag": "chiave_ebano_trovata",
+            "addScore": 40,
+            "playSound": "checkpoint"
+          }
+        }
+      ]
+    },
+    "sala_server": {
+      "act": "Atto II",
+      "title": "Sala Server di Natale",
+      "coords": {
+        "x": 5,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Benvenuta nel regno del ronzio perpetuo: file di rack server vibrano come elicotteri in decollo, tenuti insieme da fascette colorate e ottimismo natalizio. Su un terminale lampeggia un log di sistema pieno di bug assurdi e backup dell'ultimo minuto. Nell'angolo, nascosto in modo assolutamente penoso dietro un ficus di plastica, spunta qualcuno di molto familiare: calvo, maglietta da cui sbucano 56 tatuaggi e sguardo da colpevole colto in flagrante. È Il Ladro Umano! A ovest torni all'atrio di velluto.",
+      "desc": "Sei nella Sala Server, tra rack ronzanti e log di sistema improbabili. Il Ladro Umano fa finta di essere invisibile dietro un ficus di plastica. Uscita a ovest.",
+      "exits": {
+        "ovest": "atrio_velluto"
+      },
+      "scenery": [
+        {
+          "name": "log di sistema",
+          "aliases": [
+            "log",
+            "terminale",
+            "monitor",
+            "server"
+          ],
+          "desc": "Il log scorre veloce:\n[WARN] VPN caduta per il freddo natalizio.\n[INFO] Backup salvato sul portachiavi di riserva.\n[ERROR] Il Ladro Umano ha tentato di committare un riso senza sale.\n[TIP] Parla con il Ladro Umano e sfidalo a duello verbale!"
+        },
+        {
+          "name": "ficus di plastica",
+          "aliases": [
+            "ficus",
+            "pianta"
+          ],
+          "desc": "Un ficus di plastica alto un metro e venti. Copre a malapena un gomito tatuato."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "ladro_umano"
+      ],
+      "triggers": []
+    },
+    "archivio_pigmento": {
+      "act": "Atto II",
+      "title": "Archivio del Pigmento",
+      "coords": {
+        "x": 3,
+        "y": 2
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Scaffali alti fino al soffitto traboccano di polveri minerali, vasetti sigillati e boccette dall'aria vagamente sospetta. Un tasto dosatore d'ottone troneggia sul banco centrale, pronto a filtrare le etichette truffaldine: «Fard di Farina», «Grasso per Catena Moto» e «Toner HP esaurito» ti guardano con sfacciataggine. Da qualche parte tra questi scaffali riposa il vero pigmento ossidiana, ma a occhio nudo è facile sbagliare. L'uscita è a est verso l'atrio di velluto.",
+      "desc": "Sei nell'Archivio del Pigmento, circondata da scaffali di polveri e falsi clamorosi. C'è un tasto dosatore sul banco. Si esce a est.",
+      "exits": {
+        "est": "atrio_velluto"
+      },
+      "scenery": [
+        {
+          "name": "scaffali",
+          "aliases": [
+            "polveri",
+            "boccette",
+            "vasetti",
+            "falsi"
+          ],
+          "desc": "Leggi etichette improbabili: «Fard di Farina (per panettoni pallidi)», «Grasso per Catena Moto (tenuta estrema)», «Toner HP esaurito (prega e scuoti)». Serve una lente scura e il tasto dosatore per isolare quello vero."
+        },
+        {
+          "name": "tasto dosatore",
+          "aliases": [
+            "tasto",
+            "dosatore",
+            "pulsante"
+          ],
+          "desc": "Un grosso tasto meccanico con la scritta: «Premi/usa con lente scura per estrarre il Pigmento Ossidiana puro»."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "spingi",
+          "target": "tasto",
+          "aliases": [
+            "tasto dosatore",
+            "dosatore",
+            "pulsante"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "lente_scura"
+            ],
+            "notFlags": [
+              "pigmento_trovato"
+            ]
+          },
+          "message": "Punti la lente scura verso gli scaffali e premi il tasto dosatore! I falsi («Fard di Farina», «Grasso per Catena Moto», «Toner HP esaurito») restano indietro mentre uno scomparto segreto rilascia il purissimo pigmento ossidiana!",
+          "effects": {
+            "addItem": "pigmento_ossidiana",
+            "setFlag": "pigmento_trovato",
+            "addScore": 40,
+            "playSound": "checkpoint"
+          }
+        },
+        {
+          "verb": "usa",
+          "target": "lente",
+          "aliases": [
+            "lente scura",
+            "dosatore",
+            "tasto dosatore"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "lente_scura"
+            ],
+            "notFlags": [
+              "pigmento_trovato"
+            ]
+          },
+          "message": "Con la lente scura individui immediatamente il bagliore nero opaco del vero pigmento ossidiana e lo estrai con il dosatore!",
+          "effects": {
+            "addItem": "pigmento_ossidiana",
+            "setFlag": "pigmento_trovato",
+            "addScore": 40,
+            "playSound": "checkpoint"
+          }
+        }
+      ]
+    },
+    "camera_truccatore": {
+      "act": "Atto II",
+      "title": "Camera del Truccatore",
+      "coords": {
+        "x": 4,
+        "y": 4
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "La Camera del Truccatore è calda e silenziosa come un camerino prima della prima teatrale. Un manichino elegante regge il diario del truccatore, fitto di note ironiche e brillanti sul potere di uno sguardo deciso. Su un tavolo d'ebano ci sono gli incavi perfetti per forgiare lo Scettro delle Ciglia combinando la spazzolina d'ebano con il pigmento ossidiana. A sud torni al corridoio degli specchi; a nord ti attende l'Altare delle Ciglia.",
+      "desc": "Sei nella Camera del Truccatore, tra il manichino teatrale e il banco di forgiatura. Uscite: sud (Corridoio degli Specchi), nord (Altare delle Ciglia).",
+      "exits": {
+        "sud": "corridoio_specchi",
+        "nord": "altare_ciglia"
+      },
+      "scenery": [
+        {
+          "name": "manichino",
+          "aliases": [
+            "manichino teatrale",
+            "banco",
+            "tavolo"
+          ],
+          "desc": "Un manichino di legno lucido con una targhetta: «Tre parole guidano la Cittadella: velluto, ossidiana, sguardo. Combina spazzolina_ebano e pigmento_ossidiana per forgiare lo scettro_ciglia.»"
+        }
+      ],
+      "items": [
+        "diario_truccatore"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "altare_ciglia": {
+      "act": "Atto II",
+      "title": "Altare delle Ciglia",
+      "coords": {
+        "x": 4,
+        "y": 5
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Eccoti sull'Altare delle Ciglia, cuore solenne della Cittadella di Nero Opaco. Un fascio di luce ambra piove dal soffitto illuminando il grande sigillo MAC sospeso sopra un cuscino di velluto nero. Basta un ultimo gesto deciso: usa lo scettro delle ciglia sul sigillo e poi benedicilo con il tuo martello cerimoniale per spezzare il Primo Sigillo! A sud torni alla Camera del Truccatore; a nord il passaggio verso il Salone dei Fiocchi (Atto III) attende di aprirsi.",
+      "desc": "Sei sull'Altare delle Ciglia davanti al maestoso sigillo MAC. Uscite: sud (Camera del Truccatore), nord (Salone dei Fiocchi — Atto III).",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "sigillo_mac_rotto"
+            ]
+          },
+          "text": "Sei sull'Altare delle Ciglia. Il Primo Sigillo è stato spezzato con gloria e il passaggio a nord verso il Salone dei Fiocchi (Atto III) è pronto!"
+        }
+      ],
+      "exits": {
+        "sud": "camera_truccatore",
+        "nord": {
+          "to": "salone_fiocchi",
+          "lockedFlag": "atto2_completato",
+          "lockedMsg": "Il passaggio verso il Salone dei Fiocchi è ancora sigillato: usa lo scettro_ciglia sul sigillo_mac e poi benedicilo!"
+        }
+      },
+      "scenery": [
+        {
+          "name": "sigillo mac",
+          "aliases": [
+            "sigillo",
+            "mac",
+            "primo sigillo"
+          ],
+          "desc": "Il Primo Sigillo del Protocollo di Natale, nero opaco e ornato di scritte dorate. Attende di essere toccato dallo scettro delle ciglia e benedetto."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "usa",
+          "target": "scettro",
+          "aliases": [
+            "scettro ciglia",
+            "scettro_ciglia",
+            "scettro delle ciglia"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "scettro_ciglia"
+            ],
+            "notFlags": [
+              "sigillo_mac_toccato"
+            ]
+          },
+          "message": "Sfiori il sigillo MAC con lo scettro delle ciglia! Una scia di luce ambra lo avvolge: ora non resta che scrivere 'benedici sigillo' per spezzarlo!",
+          "effects": {
+            "setFlag": "sigillo_mac_toccato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "benedici",
+          "target": "sigillo",
+          "aliases": [
+            "sigillo mac",
+            "mac",
+            "primo sigillo"
+          ],
+          "once": true,
+          "conditions": {
+            "flags": [
+              "sigillo_mac_toccato"
+            ],
+            "notFlags": [
+              "sigillo_mac_rotto"
+            ]
+          },
+          "message": "Alzi il martello cerimoniale di benedizione e colpisci l'aria davanti al sigillo MAC con precisione da Chierica Nana di Livello 2. CRACK! Il Primo Sigillo si dissolve in una pioggia di stelle dorate!",
+          "effects": {
+            "setFlag": "sigillo_mac_rotto",
+            "addScore": 60,
+            "playSound": "checkpoint",
+            "checkpoint": "checkpoint_mac",
+            "achievement": "Primo Sigillo Spezzato"
+          }
+        }
+      ]
+    },
+    "salone_fiocchi": {
+      "act": "Atto III",
+      "title": "Salone dei Fiocchi",
+      "coords": {
+        "x": 4,
+        "y": 6
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Superato l'Altare delle Ciglia entri in un salone sconfinato dove piove carta velina rossa e fiocchi di raso grandi come cuscini. Sul pavimento riposa un provvidenziale gomitolo di filo rosso, perfetto per non perdersi nel famigerato Labirinto di Seta a est. Una targa dorata accanto al nastro teso verso nord annuncia che per lo Sportello Burocrazia serve il Nulla Osta per Apertura Indumento. A ovest si avverte un calore secco provenire dal Forno delle Scatole; a sud torni all'Altare delle Ciglia.",
+      "desc": "Sei nel Salone dei Fiocchi, tra fiocchi di raso e carta velina. Uscite: est (Labirinto di Seta), ovest (Forno delle Scatole), nord (Sportello Burocrazia), sud (Altare delle Ciglia).",
+      "exits": {
+        "sud": "altare_ciglia",
+        "est": "seta_1",
+        "ovest": "forno_scatole",
+        "nord": "sportello_burocrazia"
+      },
+      "scenery": [
+        {
+          "name": "targa modulo",
+          "aliases": [
+            "targa",
+            "modulo",
+            "cartello"
+          ],
+          "desc": "La targa dorata recita: «Avviso agli aventi diritto: lo Sportello 4B richiede il Nulla Osta per Apertura Indumento, debitamente firmato e timbrato con il Sigillo della Chierica.»"
+        },
+        {
+          "name": "fiocchi rossi",
+          "aliases": [
+            "fiocchi",
+            "carta velina",
+            "raso"
+          ],
+          "desc": "Fiocchi di ogni dimensione e consistenza. Chiunque abbia provato a rifarli dopo averli scartati sa che questa è vera magia nera."
+        }
+      ],
+      "items": [
+        "gomitolo_filo_rosso"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "seta_1": {
+      "act": "Atto III",
+      "title": "Labirinto di Seta — Ingresso",
+      "coords": {
+        "x": 5,
+        "y": 6
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Tende di seta cremisi fluttuano intorno a te come sipari impazziti. Ogni volta che batti ciglio sembrano cambiare angolo di qualche grado: un omaggio spudorato al labirinto di Zork, ma molto più morbido al tatto. Puoi tornare a ovest al Salone dei Fiocchi oppure addentrarti a est nel cuore del labirinto.",
+      "desc": "Sei all'ingresso del Labirinto di Seta. Le tende cremisi frusciano sornione. Uscite: ovest (Salone dei Fiocchi), est (Labirinto).",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "filo_steso"
+            ]
+          },
+          "text": "Sei all'ingresso del Labirinto di Seta. Il tuo filo rosso teso sul pavimento brilla come un faro affidabile: impossibile perdersi! Uscite: ovest (Salone dei Fiocchi), est (Labirinto)."
+        }
+      ],
+      "exits": {
+        "ovest": "salone_fiocchi",
+        "est": "seta_2"
+      },
+      "scenery": [
+        {
+          "name": "tende di seta",
+          "aliases": [
+            "tende",
+            "seta",
+            "sipario"
+          ],
+          "desc": "Seta liscissima e dispettosa: senza un filo rosso legato come riferimento, ti rimanda sempre all'ingresso."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": []
+    },
+    "seta_2": {
+      "act": "Atto III",
+      "title": "Labirinto di Seta — Crocevia dei Nastri",
+      "coords": {
+        "x": 6,
+        "y": 6
+      },
+      "dark": false,
+      "hasImage": false,
+      "desc": "Una distesa di tende cremisi identiche, tutte leggermente diverse. Un vento invisibile sposta i drappi con aria innocente. Uscite: ovest, nord.",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "filo_steso"
+            ]
+          },
+          "text": "Il tuo filo rosso serpeggia deciso verso nord: le tende non possono più ingannarti! Uscite: ovest, nord."
+        }
+      ],
+      "exits": {
+        "ovest": "seta_1",
+        "nord": "seta_3"
+      },
+      "scenery": [
+        {
+          "name": "drappi",
+          "aliases": [
+            "tende",
+            "seta"
+          ],
+          "desc": "Sembra che le tende stiano sghignazzando alle tue spalle."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "conditions": {
+            "notFlags": [
+              "filo_steso"
+            ]
+          },
+          "message": "Un soffio di raso ti ruota di centottanta gradi: «Hop! Troppo facile senza un filo di Arianna!» Ti ritrovi rispedita all'ingresso.",
+          "effects": {
+            "moveTo": "seta_1"
+          }
+        }
+      ]
+    },
+    "seta_3": {
+      "act": "Atto III",
+      "title": "Labirinto di Seta — Galleria di Raso",
+      "coords": {
+        "x": 6,
+        "y": 7
+      },
+      "dark": false,
+      "hasImage": false,
+      "desc": "Qui le tende profumano di bucato appena steso e ambizione sartoriale. Uscite: sud, ovest.",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "filo_steso"
+            ]
+          },
+          "text": "Seguendo il filo rosso lungo il pavimento scorgi l'uscita verso ovest, direzione Magazzino delle Etichette! Uscite: sud, ovest."
+        }
+      ],
+      "exits": {
+        "sud": "seta_2",
+        "ovest": "seta_4"
+      },
+      "scenery": [
+        {
+          "name": "tende",
+          "aliases": [
+            "raso",
+            "seta"
+          ],
+          "desc": "Seta pregiata, ma con un pessimo senso dell'umorismo."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "conditions": {
+            "notFlags": [
+              "filo_steso"
+            ]
+          },
+          "message": "Le tende di raso ti fanno uno sgambetto elegante e ti riportano all'ingresso del labirinto!",
+          "effects": {
+            "moveTo": "seta_1"
+          }
+        }
+      ]
+    },
+    "seta_4": {
+      "act": "Atto III",
+      "title": "Labirinto di Seta — Soglia del Magazzino",
+      "coords": {
+        "x": 5,
+        "y": 7
+      },
+      "dark": false,
+      "hasImage": false,
+      "desc": "Intravvedi finalmente uno scaffale in legno oltre l'ultima tenda. Uscite: est, nord.",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "filo_steso"
+            ]
+          },
+          "text": "Il tuo filo rosso arriva trionfante fino alla soglia del Magazzino delle Etichette a nord! Uscite: est, nord."
+        }
+      ],
+      "exits": {
+        "est": "seta_3",
+        "nord": "magazzino_etichette"
+      },
+      "scenery": [
+        {
+          "name": "ultima tenda",
+          "aliases": [
+            "tenda",
+            "seta"
+          ],
+          "desc": "Si apre dolcemente verso il Magazzino delle Etichette."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "conditions": {
+            "notFlags": [
+              "filo_steso"
+            ]
+          },
+          "message": "Proprio a un passo dalla meta, una raffica di tulle ti rispedisce all'inizio!",
+          "effects": {
+            "moveTo": "seta_1"
+          }
+        }
+      ]
+    },
+    "magazzino_etichette": {
+      "act": "Atto III",
+      "title": "Magazzino delle Etichette",
+      "coords": {
+        "x": 5,
+        "y": 8
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Benvenuta nel Magazzino delle Etichette, dove giacciono montagne di etichette pruriginose che nessun essere umano è mai riuscito a tagliare senza fare un buco. Un cartellino gigante blocca una cassa chiusa che custodisce le preziose forbici da sarto d'argento. Proprio lì accanto riposano una pinza molletta e un documento molto sospetto intitolato «bozza_regali_scartati». A sud rientri nel labirinto; a ovest una scorciatoia conduce allo Sportello Burocrazia.",
+      "desc": "Sei nel Magazzino delle Etichette, tra pile di cartellini pruriginosi, la cassa sigillata e la scorciatoia a ovest per lo Sportello Burocrazia.",
+      "exits": {
+        "sud": "seta_4",
+        "ovest": "sportello_burocrazia"
+      },
+      "scenery": [
+        {
+          "name": "cartellino gigante",
+          "aliases": [
+            "cartellino",
+            "etichetta",
+            "cassa"
+          ],
+          "desc": "Un'etichetta di plastica dura grande quanto un tagliere: blocca la cassa delle forbici da sarto d'argento. Puoi rimuoverla con la pinza molletta oppure benedicendola!"
+        }
+      ],
+      "items": [
+        "pinza_molletta",
+        "bozza_regali_scartati"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "usa",
+          "target": "pinza",
+          "aliases": [
+            "pinza molletta",
+            "molletta",
+            "pinza_molletta"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "pinza_molletta"
+            ],
+            "notFlags": [
+              "forbici_ottenute"
+            ]
+          },
+          "message": "Afferri il cartellino gigante con la pinza molletta e lo stacchi con uno schiocco soddisfacente! La cassa si apre e recuperi le forbici da sarto d'argento!",
+          "effects": {
+            "addItem": "forbici_sarto_argento",
+            "setFlag": "forbici_ottenute",
+            "addScore": 40,
+            "playSound": "checkpoint"
+          }
+        },
+        {
+          "verb": "benedici",
+          "target": "etichetta",
+          "aliases": [
+            "cartellino",
+            "cartellino gigante",
+            "cassa"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "forbici_ottenute"
+            ]
+          },
+          "message": "Colpisci l'aura burocratica dell'etichetta con una benedizione da Chierica Nana! Il cartellino gigante si arrende e libera le forbici da sarto d'argento!",
+          "effects": {
+            "addItem": "forbici_sarto_argento",
+            "setFlag": "forbici_ottenute",
+            "addScore": 40,
+            "playSound": "checkpoint"
+          }
+        }
+      ]
+    },
+    "forno_scatole": {
+      "act": "Atto III",
+      "title": "Forno delle Scatole",
+      "coords": {
+        "x": 3,
+        "y": 6
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Questo locale caldo e crepitante è il cimitero ufficiale delle buste strappate male, dei nastri masticati e dei tentativi di pacchetto fatti con troppo ottimismo. Sul tavolo di servizio luccica un calamaio di inchiostro scarlatto accanto a un timbro vuoto inciso con una bilancia e un boccale nanico. L'unica uscita è a est, verso il Salone dei Fiocchi.",
+      "desc": "Sei nel Forno delle Scatole, tra braci allegre e resti di carta regalo. Uscita a est verso il Salone dei Fiocchi.",
+      "exits": {
+        "est": "salone_fiocchi"
+      },
+      "scenery": [
+        {
+          "name": "forno",
+          "aliases": [
+            "fiamma",
+            "braci",
+            "scatole"
+          ],
+          "desc": "Un forno simbolico che scalda l'ambiente bruciando solo i brutti pacchetti natalizi e le scuse dei ritardatari."
+        }
+      ],
+      "items": [
+        "inchiostro_scarlatto",
+        "timbro_vuoto"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "sportello_burocrazia": {
+      "act": "Atto III",
+      "title": "Sportello 4B — Protocollo Vestibilità",
+      "coords": {
+        "x": 4,
+        "y": 7
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Eccoti allo Sportello 4B («Protocollo Vestibilità»), dove la burocrazia italiana incontra lo snobismo parigino. Un nastro rosso sbarra l'accesso al bancone: servono le forbici da sarto d'argento per tagliarlo. Dietro il vetro borbotta Grisù delle Taglie, una vecchia stampante ad aghi posseduta che sputa scontrini storti, affiancato dall'Elfo Revisore, pedante e impeccabile. A sud torni al Salone dei Fiocchi; a nord (o `su`) il passaggio porta al Corridoio dei Nastri una volta ottenuto il nulla osta.",
+      "desc": "Sei allo Sportello 4B. Grisù delle Taglie e l'Elfo Revisore attendono il Modulo Z-69 firmato e timbrato. Uscite: sud (Salone dei Fiocchi), nord/su (Corridoio dei Nastri).",
+      "exits": {
+        "sud": "salone_fiocchi",
+        "nord": {
+          "to": "corridoio_nastri",
+          "lockedFlag": "nulla_osta_ottenuto",
+          "lockedMsg": "L'Elfo Revisore batte la penna sul vetro: «Mon dieu! Senza Modulo Z-69 firmato, timbrato e consegnato a Grisù non si passa!»"
+        },
+        "su": {
+          "to": "corridoio_nastri",
+          "lockedFlag": "nulla_osta_ottenuto",
+          "lockedMsg": "La scaletta verso il Corridoio dei Nastri è bloccata dal protocollo burocratico."
+        }
+      },
+      "scenery": [
+        {
+          "name": "nastro rosso",
+          "aliases": [
+            "nastro",
+            "barriera",
+            "sportello"
+          ],
+          "desc": "Un nastro cerimoniale tesissimo che impedisce di parlare comodamente con l'Elfo Revisore. Un paio di forbici d'argento lo farebbero fuori in un attimo."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "elfo_revisore",
+        "grisu_taglie"
+      ],
+      "triggers": [
+        {
+          "verb": "taglia",
+          "target": "nastro",
+          "aliases": [
+            "nastro rosso",
+            "forbici",
+            "barriera"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "forbici_sarto_argento"
+            ],
+            "notFlags": [
+              "nastro_tagliato"
+            ]
+          },
+          "message": "SNIP! Con le forbici da sarto d'argento recidi il nastro rosso in un solo colpo netto. L'Elfo Revisore sussulta ma annuisce: «Très efficace! Ora puoi parlarmi per il Modulo Z-69.»",
+          "effects": {
+            "setFlag": "nastro_tagliato",
+            "addScore": 30,
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "firma",
+          "target": "modulo",
+          "aliases": [
+            "modulo z 69",
+            "modulo z-69",
+            "z69",
+            "z-69"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "modulo_z69"
+            ],
+            "notFlags": [
+              "modulo_firmato"
+            ]
+          },
+          "message": "Firmi il Modulo Z-69 con calligrafia fiera e zero esitazioni. Ora non resta che timbrarlo con il timbro consacrato della Chierica!",
+          "effects": {
+            "setFlag": "modulo_firmato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "timbra",
+          "target": "modulo",
+          "aliases": [
+            "modulo z 69",
+            "modulo z-69",
+            "z69",
+            "z-69"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "modulo_z69",
+              "timbro_chierica"
+            ],
+            "flags": [
+              "modulo_firmato"
+            ],
+            "notFlags": [
+              "modulo_timbrato"
+            ]
+          },
+          "message": "Batti il timbro della Chierica sul Modulo Z-69! Un'impronta scarlatta di bilancia e boccale nanico brilla sulla carta: ora consegnalo a Grisù delle Taglie (`dai modulo` o `parla grisu`)!",
+          "effects": {
+            "setFlag": "modulo_timbrato",
+            "playSound": "take"
+          }
+        },
+        {
+          "verb": "dai",
+          "target": "modulo",
+          "aliases": [
+            "modulo z 69",
+            "modulo z-69",
+            "grisu"
+          ],
+          "once": true,
+          "conditions": {
+            "flags": [
+              "modulo_firmato",
+              "modulo_timbrato"
+            ],
+            "notFlags": [
+              "nulla_osta_ottenuto"
+            ]
+          },
+          "message": "Grisù delle Taglie risucchia il Modulo Z-69 con un rumore da caffettiera posseduta, sputa uno scontrino storto lungo un metro e proclama: «PROTOCOLLO APPROVATO! PASSAGGIO A NORD SBLOCCATO!»",
+          "effects": {
+            "removeItem": "modulo_z69",
+            "setFlag": "nulla_osta_ottenuto",
+            "addScore": 70,
+            "playSound": "checkpoint",
+            "achievement": "Sopravvissuta allo Sportello 4B"
+          }
+        }
+      ]
+    },
+    "corridoio_nastri": {
+      "act": "Atto III",
+      "title": "Corridoio dei Nastri",
+      "coords": {
+        "x": 4,
+        "y": 8
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Una galleria silenziosa e solenne, interamente drappeggiata di nastri rossi e dorati che scendono dal soffitto. Sul leggio al centro giace la pergamena delle tre verità, fondamentale per affrontare il gran finale. A sud torni allo Sportello 4B; a nord si apre la soglia del Ponte della Moto (Atto IV).",
+      "desc": "Sei nel Corridoio dei Nastri. L'aria sa di finale imminente. Uscite: sud (Sportello 4B), nord (Ponte della Moto — Atto IV).",
+      "exits": {
+        "sud": "sportello_burocrazia",
+        "nord": {
+          "to": "ponte_moto",
+          "lockedFlag": "nulla_osta_ottenuto",
+          "lockedMsg": "Prima ottieni il Nulla Osta allo Sportello 4B!"
+        }
+      },
+      "scenery": [
+        {
+          "name": "nastri rossi",
+          "aliases": [
+            "nastri",
+            "galleria"
+          ],
+          "desc": "Nastri morbidi che guidano lo sguardo verso il gran finale dell'avventura."
+        }
+      ],
+      "items": [
+        "pergamena_tre_verita"
+      ],
+      "npcs": [],
+      "triggers": []
+    },
+    "ponte_moto": {
+      "act": "Atto IV",
+      "title": "Ponte della Moto",
+      "coords": {
+        "x": 4,
+        "y": 9
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "L'aria limpida della notte di Natale accarezza questo ponte sospeso tra i pixel e il cielo. Parcheggiata al freddo c'è la silhouette familiare di una moto enduro con due caschi legati sopra e un piccolo biglietto appoggiato sulla sella: «Per il prossimo giro, magari senza pioggia stavolta». Accanto ai caschi luccica un amuleto da strada, un piccolo portafortuna pieno d'affetto. A ovest si apre una piccola alcova, l'Archivio dei Ricordi Corti; a nord ti attende l'imbocco scuro della Caverna del Grue.",
+      "desc": "Sei sul Ponte della Moto, con la silhouette dell'enduro e i due caschi legati sopra. Uscite: sud (Corridoio dei Nastri), ovest (Archivio dei Ricordi Corti), nord (Caverna del Grue).",
+      "exits": {
+        "sud": "corridoio_nastri",
+        "ovest": "archivio_ricordi_corti",
+        "nord": "caverna_grue"
+      },
+      "scenery": [
+        {
+          "name": "moto enduro",
+          "aliases": [
+            "moto",
+            "enduro",
+            "caschi",
+            "biglietto"
+          ],
+          "desc": "Una moto enduro infreddolita ma pronta a ripartire. I due caschi sono legati fianco a fianco e il biglietto recita semplicemente: «Per il prossimo giro, magari senza pioggia stavolta»."
+        }
+      ],
+      "items": [
+        "amuleto_strada"
+      ],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "prendi",
+          "target": "amuleto",
+          "aliases": [
+            "amuleto strada",
+            "amuleto_strada",
+            "portafortuna"
+          ],
+          "once": true,
+          "conditions": {
+            "notFlags": [
+              "amuleto_preso"
+            ]
+          },
+          "message": "Raccogli l'amuleto da strada e lo stringi un istante: è un ricordo semplice e prezioso per i prossimi chilometri insieme.",
+          "effects": {
+            "addItem": "amuleto_strada",
+            "setFlag": "amuleto_preso",
+            "addScore": 25,
+            "playSound": "take"
+          }
+        }
+      ]
+    },
+    "archivio_ricordi_corti": {
+      "act": "Atto IV",
+      "title": "Archivio dei Ricordi Corti",
+      "coords": {
+        "x": 3,
+        "y": 9
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Una piccola alcova accogliente illuminata da tre piedistalli di luce calda. Il primo riassume Gaeta-di-Pixel tra gatti francesi e orsi doganieri; il secondo racconta la Cittadella di Nero Opaco e lo specchietto conquistato; il terzo sorride ripensando al Labirinto di Seta e al Modulo Z-69. Insieme incidono nella tua memoria le tre parole del rito finale: LUCE, VERITÀ, BENEDIZIONE. Si esce a est verso il Ponte della Moto.",
+      "desc": "Sei nell'Archivio dei Ricordi Corti, tra i tre piedistalli luminosi che ricordano LUCE, VERITÀ e BENEDIZIONE. Uscita a est.",
+      "exits": {
+        "est": "ponte_moto"
+      },
+      "scenery": [
+        {
+          "name": "piedistalli",
+          "aliases": [
+            "piedistallo",
+            "ricordi",
+            "tre parole",
+            "luce",
+            "verita",
+            "benedizione"
+          ],
+          "desc": "I tre piedistalli brillano all'unisono mostrando le tappe del tuo viaggio e ricordandoti le tre parole del rito finale contro il Grue di Natale: LUCE, VERITÀ, BENEDIZIONE."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "once": true,
+          "message": "I tre piedistalli si accendono al tuo ingresso, registrando nel tuo diario le tre parole sacre del rito finale: LUCE, VERITÀ, BENEDIZIONE.",
+          "effects": {
+            "setFlag": "tre_parole_note",
+            "addScore": 25,
+            "playSound": "checkpoint"
+          }
+        }
+      ]
+    },
+    "caverna_grue": {
+      "act": "Atto IV",
+      "title": "Caverna del Grue di Natale",
+      "coords": {
+        "x": 4,
+        "y": 10
+      },
+      "dark": true,
+      "hasImage": false,
+      "descDark": "È buio pesto! Un'ombra gigantesca con un fiocco storto in testa ridacchia tra i pacchetti strappati. È il Grue di Natale! Ti serve la luce riflessa dello specchietto MAC insieme alla torcia al fosforo!",
+      "desc": "Alla luce della torcia distingui la silhouette buffa e enorme del Grue di Natale, con un gigantesco fiocco rosso storto in testa. Uscite: sud (Ponte della Moto), su (Tettoia delle Stelle — si apre sconfiggendolo).",
+      "descVariants": [
+        {
+          "conditions": {
+            "flags": [
+              "grue_sconfitto"
+            ]
+          },
+          "text": "Della tana del Grue restano solo coriandoli dorati e un silenzio sereno. Il passaggio verso l'alto (`su`) conduce alla Tettoia delle Stelle!"
+        }
+      ],
+      "exits": {
+        "sud": "ponte_moto",
+        "su": {
+          "to": "tettoia_stelle",
+          "lockedFlag": "grue_sconfitto",
+          "lockedMsg": "Il Grue di Natale blocca la salita verso la Tettoia delle Stelle! Completa le 3 fasi: Luce (specchietto + torcia), Onestà (parla grue) e Benedizione (benedici grue)."
+        }
+      },
+      "scenery": [
+        {
+          "name": "fiocco storto",
+          "aliases": [
+            "fiocco",
+            "coriandoli"
+          ],
+          "desc": "Il fiocco gigante del Grue è così storto che persino Grisù delle Taglie lo troverebbe inaccettabile."
+        }
+      ],
+      "items": [],
+      "npcs": [
+        "grue_natale"
+      ],
+      "triggers": [
+        {
+          "verb": "usa",
+          "target": "specchietto",
+          "aliases": [
+            "specchietto mac",
+            "specchietto_mac",
+            "luce",
+            "torcia"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "specchietto_mac",
+              "torcia_fosforo"
+            ],
+            "flags": [
+              "torcia_accesa"
+            ],
+            "notFlags": [
+              "grue_fase1"
+            ]
+          },
+          "message": "FASE 1 — LUCE! Rifletti la luce piena della torcia al fosforo nello specchietto MAC! Il fascio colpisce in pieno il Grue di Natale che arretra coprendosi gli occhi: «AHIA! QUEL MASCARA È TROPPO LETALE!» Ora parlaci (`parla grue`)!",
+          "effects": {
+            "setFlag": "grue_fase1",
+            "addScore": 50,
+            "playSound": "checkpoint"
+          }
+        },
+        {
+          "verb": "benedici",
+          "target": "grue",
+          "aliases": [
+            "grue di natale",
+            "ombra",
+            "mantra"
+          ],
+          "once": true,
+          "conditions": {
+            "flags": [
+              "grue_fase1",
+              "grue_fase2"
+            ],
+            "notFlags": [
+              "grue_sconfitto"
+            ]
+          },
+          "message": "FASE 3 — BENEDIZIONE! Pronunci con calma solenne le tre parole — LUCE, VERITÀ, BENEDIZIONE — e sollevi il martello cerimoniale! Il Grue di Natale esplode in una pioggia innocua di coriandoli dorati lasciando cadere il sigillo di pizzo (+10 Carisma)!",
+          "effects": {
+            "addItem": "sigillo_pizzo",
+            "setFlag": "grue_sconfitto",
+            "addScore": 50,
+            "playSound": "victory",
+            "achievement": "Sconfiggitrice del Grue di Natale"
+          }
+        }
+      ]
+    },
+    "tettoia_stelle": {
+      "act": "Atto IV",
+      "title": "Tettoia delle Stelle",
+      "coords": {
+        "x": 4,
+        "y": 11
+      },
+      "dark": false,
+      "hasImage": false,
+      "descFirst": "Emergi su una terrazza invernale silenziosa e meravigliosa. Sotto di te si stendono il mare scuro e le luci calde di Napoli e del Vesuvio in lontananza, accarezzate dalla brezza di dicembre. Su un leggio illuminato dall'alto riposa il Sigillo Finale Yamamay, in attesa del sigillo di pizzo per compiersi. L'uscita a scendere (`giu`) torna alla caverna ormai vuota.",
+      "desc": "Sei sulla Tettoia delle Stelle, davanti alle luci di Napoli e del Vesuvio e al leggio del Sigillo Finale Yamamay.",
+      "exits": {
+        "giu": "caverna_grue"
+      },
+      "scenery": [
+        {
+          "name": "panorama",
+          "aliases": [
+            "napoli",
+            "vesuvio",
+            "mare",
+            "luci",
+            "stelle"
+          ],
+          "desc": "Le luci di Napoli e del Vesuvio brillano calme e vicine: il posto perfetto per chiudere un'avventura di Natale."
+        },
+        {
+          "name": "sigillo finale yamamay",
+          "aliases": [
+            "sigillo yamamay",
+            "sigillo finale",
+            "leggio",
+            "yamamay"
+          ],
+          "desc": "Un leggio sobrio e luminoso che ospita l'ultimo sigillo del Protocollo di Natale. Usa qui il sigillo di pizzo (`usa sigillo_pizzo`)!"
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "verb": "usa",
+          "target": "sigillo",
+          "aliases": [
+            "sigillo pizzo",
+            "sigillo_pizzo",
+            "pizzo"
+          ],
+          "once": true,
+          "conditions": {
+            "hasItems": [
+              "sigillo_pizzo"
+            ],
+            "notFlags": [
+              "yamamay_sbloccato"
+            ]
+          },
+          "message": "Appoggi il sigillo di pizzo sul leggio del Sigillo Finale Yamamay! Una luce ambra avvolge tutta la terrazza mentre piccoli fuochi d'artificio vintage esplodono in cielo...",
+          "effects": {
+            "setFlag": "yamamay_sbloccato",
+            "addScore": 50,
+            "playSound": "victory",
+            "checkpoint": "checkpoint_yamamay"
+          }
+        }
+      ]
+    },
+    "isolotto_haki": {
+      "act": "Segreto",
+      "title": "Isolotto dell'Haki (Stanza Segreta)",
+      "coords": {
+        "x": 6,
+        "y": 11
+      },
+      "dark": false,
+      "hasImage": false,
+      "desc": "Hai trovato la stanza segreta! Un minuscolo isolotto circondato dal mare calmo sotto le stelle, con un cappello di paglia appoggiato su uno scoglio levigato. Un cartello di legno recita: «Un vero Re dei Pirati non apre i regali senza prima aver sconfitto il protocollo!» Puoi tornare indietro (`ovest`) alla Tettoia delle Stelle.",
+      "exits": {
+        "ovest": "tettoia_stelle"
+      },
+      "scenery": [
+        {
+          "name": "cappello di paglia",
+          "aliases": [
+            "cappello",
+            "scoglio"
+          ],
+          "desc": "Un cappello di paglia consumato dal sole e dal vento marino. Emana un'aura di libertà e avventura."
+        }
+      ],
+      "items": [],
+      "npcs": [],
+      "triggers": [
+        {
+          "event": "onEnter",
+          "once": true,
+          "message": "Complimenti per lo spirito da esploratrice! Hai sbloccato l'Easter Egg segreto.",
+          "effects": {
+            "achievement": "Re dei Pirati di Natale"
+          }
+        }
+      ]
+    }
+  },
+  "items": {
+    "foglietto_istruzioni": {
+      "name": "foglietto di istruzioni",
+      "aliases": [
+        "foglietto",
+        "istruzioni",
+        "nota",
+        "carta"
+      ],
+      "desc": "Un foglietto piegato in quattro trovato sotto il tappeto del salotto.",
+      "takeable": true,
+      "readableText": "PROTOCOLLO DI NATALE — NOTA DEL REO CONFESSO:\n«Ciao Manu! Per aprire le buste MAC e Yamamay ti servono due Mandati di Apertura. Fatti un giro in cucina (est), poi esci in cortile (sud) verso la 500 e non dimenticare una luce prima di ficcarti in posti bui. Ti voglio bene!»",
+      "hiddenUnlessFlag": "tappeto_alzato"
+    },
+    "fiammiferi": {
+      "name": "scatola di fiammiferi",
+      "aliases": [
+        "fiammiferi",
+        "fiammifero",
+        "cerini",
+        "scatola"
+      ],
+      "desc": "Una robusta scatola di fiammiferi lunghi da cucina. Utili per accendere cose o minacciare candele spente.",
+      "takeable": true,
+      "hiddenUnlessFlag": "cassetto_aperto"
+    },
+    "moneta_cioccolata": {
+      "name": "moneta di cioccolata",
+      "aliases": [
+        "moneta",
+        "cioccolata",
+        "moneta d oro",
+        "moneta dorata"
+      ],
+      "desc": "Una moneta di cioccolata avvolta in carta dorata. Ha tutta l'aria di essere la valuta ufficiale di qualche locanda fantastica.",
+      "takeable": true,
+      "hiddenUnlessFlag": "calza_controllata"
+    },
+    "diario_ladro": {
+      "name": "diario del ladro",
+      "aliases": [
+        "diario",
+        "appunti",
+        "quaderno",
+        "taccuino"
+      ],
+      "desc": "Un taccuino fitto di appunti di programmazione e scarabocchi di tatuaggi.",
+      "takeable": true,
+      "readableText": "APPUNTI DEL LADRO UMANO:\n- Bug #412: perché il frigo contiene solo riso senza sale?\n- Password del portale della 500: girare la chiave con la torcia al fosforo accesa.\n- Nota importante: se Manu mi lancia il martello, fingere di essere un soprammobile.",
+      "hiddenUnlessFlag": "cruscotto_aperto"
+    },
+    "torcia_fosforo": {
+      "name": "torcia al fosforo",
+      "aliases": [
+        "torcia",
+        "lampada",
+        "luce",
+        "torcia fosforo"
+      ],
+      "desc": "Una robusta torcia al fosforo di colore ambra. Ha una linguetta protettiva sul vano batterie che va tolta (o accesa coi fiammiferi).",
+      "takeable": true,
+      "usable": true,
+      "providesLight": true,
+      "litFlag": "torcia_accesa",
+      "hiddenUnlessFlag": "cruscotto_aperto"
+    },
+    "chiave_portale": {
+      "name": "chiave del portale",
+      "aliases": [
+        "chiave",
+        "chiave portale"
+      ],
+      "desc": "Una chiave luccicante trovata sotto il parasole della Fiat 500. Vibra leggermente quando la avvicini al bagagliaio.",
+      "takeable": true,
+      "usable": true,
+      "hiddenUnlessFlag": "parasole_abbassato"
+    },
+    "erba_gatta_secca": {
+      "name": "erba gatta secca",
+      "aliases": [
+        "erba gatta",
+        "erba",
+        "mazzetto"
+      ],
+      "desc": "Un mazzetto profumatissimo di erba gatta secca. A un gatto snob potrebbe fare un certo effetto.",
+      "takeable": true
+    },
+    "tappo_ottone": {
+      "name": "tappo di ottone",
+      "aliases": [
+        "tappo",
+        "ottone"
+      ],
+      "desc": "Un piccolo tappo lucido in ottone, forse avanzato da qualche vecchio strumento nautico.",
+      "takeable": true
+    },
+    "frammento_vetro": {
+      "name": "frammento di vetro",
+      "aliases": [
+        "frammento",
+        "vetro"
+      ],
+      "desc": "Un pezzo di vetro limpido e arrotondato dal mare.",
+      "takeable": true
+    },
+    "pozione_caffeina": {
+      "name": "pozione di caffeina",
+      "aliases": [
+        "pozione",
+        "caffe",
+        "caffeina",
+        "tazzina"
+      ],
+      "desc": "Una fiala bollente che sa di espresso napoletano concentrato. Promette lucidità istantanea (+50 punti se usata!).",
+      "takeable": true,
+      "usable": true
+    },
+    "pezzo_camembert": {
+      "name": "pezzo di camembert",
+      "aliases": [
+        "camembert",
+        "formaggio",
+        "pezzo formaggio"
+      ],
+      "desc": "Un triangolino di camembert morbido e profumatissimo: farebbe cadere ai piedi qualsiasi gatto francese.",
+      "takeable": true
+    },
+    "stele_bilingue": {
+      "name": "stele bilingue",
+      "aliases": [
+        "stele",
+        "glossario",
+        "dizionario",
+        "tavoletta"
+      ],
+      "desc": "Una piccola tavoletta incisa con traduzioni essenziali per sopravvivere alle dogane multiculturali.",
+      "takeable": true,
+      "readableText": "STELE BILINGUE:\n• дверь (dver') = porta\n• свет (svet) = luce\n• ключ (ključ) = chiave\n• Magnifique! = Ottimo lavoro, servimi altro formaggio."
+    },
+    "monocolo_ottone": {
+      "name": "monocolo d'ottone",
+      "aliases": [
+        "monocolo",
+        "lente",
+        "monocolo ottone"
+      ],
+      "desc": "Un elegante monocolo d'ottone appartenuto a Monsieur Moustache. Combinato con la torcia permette di ispezionare serrature minuscole.",
+      "takeable": true,
+      "usable": true
+    },
+    "lente_scura": {
+      "name": "lente scura",
+      "aliases": [
+        "lente",
+        "filtro",
+        "lente_scura"
+      ],
+      "desc": "Una lente scura calibrata per distinguere il vero nero opaco dai falsi clamorosi.",
+      "takeable": true,
+      "usable": true
+    },
+    "chiave_ebano": {
+      "name": "chiave d'ebano",
+      "aliases": [
+        "chiave ebano",
+        "chiave_ebano",
+        "chiave nera"
+      ],
+      "desc": "Una chiave leggera ed elegante intagliata nell'ebano, liberata dalla nicchia segreta degli specchi.",
+      "takeable": true
+    },
+    "spazzolina_ebano": {
+      "name": "spazzolina d'ebano",
+      "aliases": [
+        "spazzolina",
+        "spazzolina ebano",
+        "spazzolina_ebano"
+      ],
+      "desc": "La leggendaria spazzolina d'ebano consegnata dal Ladro Umano dopo un sonoro tiro salvezza fallito.",
+      "takeable": true
+    },
+    "pigmento_ossidiana": {
+      "name": "pigmento ossidiana",
+      "aliases": [
+        "pigmento",
+        "ossidiana",
+        "pigmento_ossidiana"
+      ],
+      "desc": "Polvere minerale purissima color nero opaco assoluto. Nessuna traccia di farina o toner esaurito!",
+      "takeable": true
+    },
+    "diario_truccatore": {
+      "name": "diario del truccatore",
+      "aliases": [
+        "diario",
+        "diario truccatore",
+        "diario_truccatore"
+      ],
+      "desc": "Un piccolo quaderno rilegato in velluto nero.",
+      "takeable": true,
+      "readableText": "«Uno sguardo ben definito vale più di tre martelli nanici. Tre parole tengono in piedi la Cittadella: velluto, ossidiana, sguardo. Combina la spazzolina d'ebano con il pigmento ossidiana per forgiare lo Scettro delle Ciglia.»"
+    },
+    "scettro_ciglia": {
+      "name": "scettro delle ciglia",
+      "aliases": [
+        "scettro",
+        "scettro ciglia",
+        "scettro_ciglia"
+      ],
+      "desc": "Un elegante scettro nero opaco e oro ambra forgiato combinando spazzolina d'ebano e pigmento ossidiana.",
+      "takeable": true,
+      "usable": true
+    },
+    "specchietto_mac": {
+      "name": "specchietto MAC",
+      "aliases": [
+        "specchietto",
+        "specchietto mac",
+        "specchietto_mac"
+      ],
+      "desc": "Un trofeo preziosissimo ottenuto aprendo la prima busta! Si dice che il suo riflesso sarà decisivo contro il boss finale dell'Atto IV.",
+      "takeable": true,
+      "usable": true
+    },
+    "gomitolo_filo_rosso": {
+      "name": "gomitolo di filo rosso",
+      "aliases": [
+        "gomitolo",
+        "filo",
+        "filo rosso",
+        "gomitolo_filo_rosso"
+      ],
+      "desc": "Un gomitolo generoso di filo rosso brillante: ideale per non perdersi nel Labirinto di Seta.",
+      "takeable": true,
+      "usable": true
+    },
+    "pinza_molletta": {
+      "name": "pinza molletta",
+      "aliases": [
+        "pinza",
+        "molletta",
+        "pinza_molletta"
+      ],
+      "desc": "Una pinza molletta robusta, perfetta per staccare etichette pruriginose senza rimetterci la pazienza.",
+      "takeable": true,
+      "usable": true
+    },
+    "forbici_sarto_argento": {
+      "name": "forbici da sarto d'argento",
+      "aliases": [
+        "forbici",
+        "forbici argento",
+        "forbici_sarto_argento"
+      ],
+      "desc": "Forbici affilatissime e raffinate, in grado di tagliare qualsiasi nastro burocratico.",
+      "takeable": true,
+      "usable": true
+    },
+    "bozza_regali_scartati": {
+      "name": "bozza regali scartati",
+      "aliases": [
+        "bozza",
+        "lista",
+        "regali scartati",
+        "bozza_regali_scartati"
+      ],
+      "desc": "Un foglio accartocciato con la lista assurda dei regali scartati dal Ladro Umano.",
+      "takeable": true,
+      "readableText": "BOZZA REGALI SCARTATI PRIMA DI YAMAMAY:\n- 24 barattoli di ceci (ma senza olio né sale)\n- Muta da palombaro taglia XL\n- Cavo Ethernet Cat.8 da 50 metri\n- Scheda madre usata con due condensatori nostalgici\n- Calzino singolo grigio «perché poi l'altro spunta»"
+    },
+    "inchiostro_scarlatto": {
+      "name": "inchiostro scarlatto",
+      "aliases": [
+        "inchiostro",
+        "calamaio",
+        "inchiostro_scarlatto"
+      ],
+      "desc": "Una boccetta di inchiostro rosso profondo, perfetto per intingere un timbro nanico.",
+      "takeable": true,
+      "usable": true
+    },
+    "timbro_vuoto": {
+      "name": "timbro vuoto",
+      "aliases": [
+        "timbro",
+        "timbro vuoto",
+        "timbro_vuoto"
+      ],
+      "desc": "Un pesante timbro di ottone inciso con una bilancia e un boccale nanico. Va bagnato nell'inchiostro scarlatto e benedetto.",
+      "takeable": true,
+      "usable": true
+    },
+    "timbro_chierica": {
+      "name": "timbro della Chierica",
+      "aliases": [
+        "timbro chierica",
+        "timbro_chierica",
+        "timbro consacrato"
+      ],
+      "desc": "Il timbro ufficiale della Chierica Nana, intriso di inchiostro scarlatto e appena benedetto!",
+      "takeable": true,
+      "usable": true
+    },
+    "modulo_z69": {
+      "name": "Modulo Z-69",
+      "aliases": [
+        "modulo",
+        "z69",
+        "z-69",
+        "modulo_z69"
+      ],
+      "desc": "Il temutissimo Modulo Z-69. Richiede firma autografa (`firma modulo`) e timbro della Chierica (`timbra modulo`).",
+      "takeable": true,
+      "readableText": "MODULO Z-69 — NULLA OSTA PER APERTURA INDUMENTO.\nSpazi da compilare: [firma modulo] e [timbra modulo]. Poi consegnare a Grisù delle Taglie."
+    },
+    "pergamena_tre_verita": {
+      "name": "pergamena delle tre verità",
+      "aliases": [
+        "pergamena",
+        "verita",
+        "pergamena_tre_verita"
+      ],
+      "desc": "Una pergamena arrotolata con cura e fermata da un nastro dorato.",
+      "takeable": true,
+      "readableText": "LE TRE VERITÀ:\nIl Grue di Natale non si batte con la forza bruta, ma con:\n1) Luce Piena\n2) Onestà Disarmante\n3) Benedizione"
+    },
+    "amuleto_strada": {
+      "name": "amuleto da strada",
+      "aliases": [
+        "amuleto",
+        "portafortuna",
+        "amuleto_strada"
+      ],
+      "desc": "Un piccolo portafortuna raccolto accanto alla moto enduro sul Ponte della Moto.",
+      "takeable": true,
+      "hideWhenFlag": "amuleto_preso"
+    },
+    "sigillo_pizzo": {
+      "name": "sigillo di pizzo",
+      "aliases": [
+        "sigillo",
+        "pizzo",
+        "sigillo_pizzo"
+      ],
+      "desc": "Un delicato sigillo di pizzo lasciato dal Grue di Natale sconfitto (+10 Carisma). Sblocca il Sigillo Finale Yamamay!",
+      "takeable": true,
+      "usable": true
+    }
+  },
+  "npcs": {
+    "barista_filosofo": {
+      "name": "Barista Filosofo",
+      "aliases": [
+        "barista",
+        "filosofo",
+        "oste"
+      ],
+      "desc": "Un barista calmo e saggio che lucida la stessa tazzina da tre ere geologiche.",
+      "greeting": "Benvenuta nella Taverna del Filosofo! Qui il caffè è sempre caldo e il sale esiste davvero.",
+      "dialogues": {
+        "start": {
+          "text": "Hai l'aria di chi insegue due buste natalizie. Dimmi, che ti racconta quel ragazzo tuo?",
+          "choices": [
+            {
+              "label": "È un uomo che nuota sei volte a settimana e mangia riso senza sale.",
+              "reply": "Ah, la tragedia del riso in bianco! Un vero crimine contro il palato, quasi quanto i suoi commenti nel codice. Comunque, se hai una moneta di cioccolata ('dai moneta'), ti preparo una pozione di caffeina come si deve!",
+              "next": "fine"
+            },
+            {
+              "label": "Come si sopravvive al buio e agli orsi doganieri?",
+              "reply": "Con una bella torcia accesa, un po' di pazienza e la stele bilingue che tengo qui dietro. Portami una moneta di cioccolata e ti attrezzo per l'Atto I.",
+              "next": "fine"
+            }
+          ]
+        },
+        "fine": {
+          "text": "Ricorda: il vero segreto della vita è un buon caffè e zero fuffa.",
+          "choices": []
+        }
+      }
+    },
+    "monsieur_moustache": {
+      "name": "Monsieur Moustache",
+      "aliases": [
+        "monsieur",
+        "moustache",
+        "gatto",
+        "gatto nero"
+      ],
+      "desc": "Un gatto nero grasso e arrogantissimo che indossa la propria pancia come un mantello reale.",
+      "greeting": "Bonjour, petite humaine. Sais-tu à qui tu parles? (Sottotitolo: inchinati, plebea.)",
+      "dialogues": {
+        "start": {
+          "text": "Mmm... un humain devant moi. Parle, mais fais-le avec classe. (Sottotitolo: dimmi qualcosa di carino o sparisci.)",
+          "choices": [
+            {
+              "label": "Oh nobilissimo Monsieur Moustache, i vostri baffi eclissano persino la luna di Gaeta!",
+              "reply": "Oh là là! Enfin quelqu'un qui sait parler! (Sottotitolo: adora essere adulato.) Maintenant, mon cœur réclame un petit morceau de camembert...",
+              "effects": {
+                "setFlag": "gatto_complimentato"
+              }
+            },
+            {
+              "label": "Ehi ciccio, mollami quel monocolo.",
+              "reply": "Sacré bleu! Quelle vulgarité! (Sottotitolo: ti guarda come se fossi riso scondito.) Prova con più rispetto!"
+            },
+            {
+              "label": "Complimenti per la linea, fai anche tu riso e ravanelli?",
+              "reply": "Jamais de la vie! (Sottotitolo: rabbrividisce d'orrore.) Io esigo camembert!"
+            }
+          ]
+        }
+      }
+    },
+    "volodja": {
+      "name": "Volodja",
+      "aliases": [
+        "orso",
+        "doganiere",
+        "guardia"
+      ],
+      "desc": "Un gigantesco orso in cappotto da doganiere con un berretto impeccabile e lo sguardo di chi sa tutto.",
+      "greeting": "Zdravstvuj, Chierica. Qui non passa nemmeno una renna senza rispondere alle mie tre domande.",
+      "dialogues": {
+        "start": {
+          "text": "Zdravstvuj, Chierica! Pronta per il controllo di frontiera?",
+          "choices": [
+            {
+              "label": "Sì, iniziamo il quiz delle tre parole russe!",
+              "conditions": {
+                "notFlags": [
+                  "quiz_orso_superato"
+                ]
+              },
+              "reply": "Otlično! Domanda 1: cosa significa «дверь» (dver')?",
+              "next": "q1"
+            },
+            {
+              "label": "Ho già superato il quiz!",
+              "conditions": {
+                "flags": [
+                  "quiz_orso_superato"
+                ],
+                "notFlags": [
+                  "dogana_superata"
+                ]
+              },
+              "reply": "Da! L'orale è passato. Ora ispeziona la serratura segreta con monocolo e torcia e poi scrivi 'apri dogana'!"
+            },
+            {
+              "label": "Tutto fatto, grazie Volodja!",
+              "conditions": {
+                "flags": [
+                  "dogana_superata"
+                ]
+              },
+              "reply": "Buon viaggio verso la Cittadella di Nero Opaco, tovarišč!"
+            }
+          ]
+        },
+        "q1": {
+          "text": "Domanda 1: cosa significa «дверь» (dver')?",
+          "choices": [
+            {
+              "label": "Porta",
+              "reply": "Da! Bene, passiamo alla seconda.",
+              "next": "q2"
+            },
+            {
+              "label": "Luce",
+              "reply": "Net! Riprova, tovarišč."
+            },
+            {
+              "label": "Panettone",
+              "reply": "Ha! Buono ma sbagliato. Riprova."
+            }
+          ]
+        },
+        "q2": {
+          "text": "Domanda 2: cosa significa «свет» (svet)?",
+          "choices": [
+            {
+              "label": "Chiave",
+              "reply": "Net! Non ci siamo."
+            },
+            {
+              "label": "Luce",
+              "reply": "Otlično! Ultima domanda.",
+              "next": "q3"
+            },
+            {
+              "label": "Neve",
+              "reply": "No, anche se è Natale."
+            }
+          ]
+        },
+        "q3": {
+          "text": "Domanda 3: cosa significa «ключ» (ključ)?",
+          "choices": [
+            {
+              "label": "Chiave",
+              "conditions": {
+                "notFlags": [
+                  "quiz_orso_superato"
+                ]
+              },
+              "reply": "Brava! Hai superato l'esame orale. Ora ispeziona la serratura segreta con il monocolo e la torcia, poi digita 'apri dogana'!",
+              "effects": {
+                "setFlag": "quiz_orso_superato",
+                "addScore": 35,
+                "playSound": "checkpoint"
+              }
+            },
+            {
+              "label": "Porta",
+              "reply": "Quella era la prima! Riprova."
+            },
+            {
+              "label": "Cappotto",
+              "reply": "Net, ripassa la stele o l'affresco."
+            }
+          ]
+        }
+      }
+    },
+    "ladro_umano": {
+      "name": "Il Ladro Umano",
+      "aliases": [
+        "ladro",
+        "ladro umano",
+        "ragazzo",
+        "miky"
+      ],
+      "desc": "     .-'''-.\n    /  o o  \\\n   (    ^    )  <- calvo, fiero e colpevole\n    \\  \\_/  /\n  __/`-----'\\__\n / [56 TATTOO] \\\nNascosto malissimo dietro un ficus di plastica. Ti sorride con aria da chi ha lasciato troppi bug aperti.",
+      "greeting": "Ehi! Non mi vedi, sono dietro il ficus! ...Va bene, mi hai visto. Pronta per il Duello d'Insulti Affettuosi?",
+      "dialogues": {
+        "start": {
+          "text": "Ehi, sono dietro il ficus! Che vuoi fare?",
+          "choices": [
+            {
+              "label": "Ti sfido al Duello d'Insulti Affettuosi!",
+              "conditions": {
+                "notFlags": [
+                  "ladro_sconfitto"
+                ]
+              },
+              "reply": "Sia! Ecco il Round 1...",
+              "next": "r1"
+            },
+            {
+              "label": "Come vanno i 56 tatuaggi dopo la sconfitta?",
+              "conditions": {
+                "flags": [
+                  "ladro_sconfitto"
+                ]
+              },
+              "reply": "Tiro salvezza già fallito! La spazzolina d'ebano ce l'hai già, ora vai a forgiare lo Scettro delle Ciglia!"
+            }
+          ]
+        },
+        "r2": {
+          "text": "ROUND 2/3 — Ho 200 g di riso con legumi e una vaschetta di lattuga senza olio né sale. Puro spirito spartano!",
+          "choices": [
+            {
+              "label": "Altro che spartano, il tuo frigo piange di solitudine gastronomica!",
+              "reply": "Oof! Questa ha fatto male fino ai 56 tatuaggi! Round 3!",
+              "next": "r3"
+            },
+            {
+              "label": "Beh, almeno è leggero.",
+              "reply": "Ehi, mi stai difendendo? Riprova il Round 2!"
+            },
+            {
+              "label": "I ravanelli non sono così male.",
+              "reply": "Non ci credi nemmeno tu! Riprova il Round 2."
+            }
+          ]
+        },
+        "r3": {
+          "text": "ROUND 3/3 — Invece di incartare i regali normalmente ho scritto un'avventura testuale in JSON!",
+          "choices": [
+            {
+              "label": "Sì, e adesso sei qui nascosto dietro un ficus di plastica a sperare che non ti tiri il martello!",
+              "reply": "HAHAHA! Tiro salvezza fallito, te lo giuro! Eccoti la spazzolina d'ebano, te la sei stra-meritata!",
+              "effects": {
+                "addItem": "spazzolina_ebano",
+                "setFlag": "ladro_sconfitto",
+                "addScore": 60,
+                "playSound": "checkpoint",
+                "achievement": "Regina del Duello Verbale"
+              },
+              "conditions": {
+                "notFlags": [
+                  "ladro_sconfitto"
+                ]
+              }
+            },
+            {
+              "label": "Almeno funziona su GitHub Pages.",
+              "reply": "Vero, ma serve una stoccata più affettuosa! Riprova il Round 3."
+            },
+            {
+              "label": "Un po' di nastro adesivo bastava comunque.",
+              "reply": "Quasi, ma puoi chiuderla con più stile! Riprova il Round 3."
+            }
+          ]
+        },
+        "r1": {
+          "text": "ROUND 1/3 — Io giro in moto anche con pioggia, vento e bufera! Che mi rispondi, Chierica?",
+          "choices": [
+            {
+              "label": "Sì, e poi rientri gocciolando in salotto mentre chiedi dov'è la tua coperta!",
+              "reply": "Ahi! Colpo critico! Ok, passiamo al Round 2...",
+              "next": "r2"
+            },
+            {
+              "label": "Fai bene, così risparmi la benzina della 500.",
+              "reply": "Ha! Troppo gentile, così non vale! Riprova il Round 1."
+            },
+            {
+              "label": "Io almeno non mi spavento del vento di Gaeta.",
+              "reply": "Carino, ma puoi fare molto di più! Riprova il Round 1."
+            }
+          ]
+        }
+      }
+    },
+    "elfo_revisore": {
+      "name": "Elfo Revisore",
+      "aliases": [
+        "elfo",
+        "revisore",
+        "elfo revisore"
+      ],
+      "desc": "Un elfo pignolissimo con occhiali a mezzaluna che mescola burocratese italiano e francesismi teatrali.",
+      "greeting": "Bonjour! È qui per il Modulo Z-69? Spero abbia già tagliato quel nastro, c'est essentiel.",
+      "dialogues": {
+        "start": {
+          "text": "Bonjour! È qui per il Modulo Z-69?",
+          "choices": [
+            {
+              "label": "Sì, ho tagliato il nastro e sono consapevole che dentro la busta ci sia intimo Yamamay.",
+              "conditions": {
+                "flags": [
+                  "nastro_tagliato"
+                ],
+                "notFlags": [
+                  "modulo_ricevuto"
+                ]
+              },
+              "reply": "Parfait! Ecco il Modulo Z-69. Lo firmi (`firma modulo`), lo timbri con il timbro consacrato (`timbra modulo`) e lo consegni a Grisù delle Taglie!",
+              "effects": {
+                "addItem": "modulo_z69",
+                "setFlag": "modulo_ricevuto",
+                "addScore": 30,
+                "playSound": "take"
+              }
+            },
+            {
+              "label": "Mi serve il Modulo Z-69!",
+              "conditions": {
+                "notFlags": [
+                  "nastro_tagliato"
+                ]
+              },
+              "reply": "Mon dieu! Prima tagli il nastro rosso con le forbici da sarto d'argento (`taglia nastro`)! C'est la règle!"
+            },
+            {
+              "label": "Speravo fosse una scheda madre usata.",
+              "conditions": {
+                "flags": [
+                  "nastro_tagliato"
+                ],
+                "notFlags": [
+                  "modulo_ricevuto"
+                ]
+              },
+              "reply": "Oh là là, nessuna ironia non autorizzata! Riprovi con serietà burocratica."
+            },
+            {
+              "label": "Grazie, ho già il Modulo Z-69.",
+              "conditions": {
+                "flags": [
+                  "modulo_ricevuto"
+                ]
+              },
+              "reply": "Bien! Lo firmi (`firma modulo`), lo timbri (`timbra modulo`) e lo consegni a Grisù."
+            }
+          ]
+        }
+      }
+    },
+    "grisu_taglie": {
+      "name": "Grisù delle Taglie",
+      "aliases": [
+        "grisu",
+        "stampante",
+        "grisu delle taglie"
+      ],
+      "desc": "Una vecchia stampante ad aghi posseduta da uno spirito natalizio pignolo. Sputa scontrini leggermente storti.",
+      "greeting": "BZZT-KRRR! Inserire Modulo Z-69 firmato e timbrato!",
+      "dialogues": {
+        "start": {
+          "text": "BZZT! Stato coda di stampa: controllo Modulo Z-69.",
+          "choices": [
+            {
+              "label": "Ho il modulo firmato e timbrato! (consegna)",
+              "conditions": {
+                "flags": [
+                  "modulo_firmato",
+                  "modulo_timbrato"
+                ],
+                "notFlags": [
+                  "nulla_osta_ottenuto"
+                ]
+              },
+              "reply": "BZZT-DING! Stampo il Nulla Osta... Passaggio a nord verso il Corridoio dei Nastri sbloccato!",
+              "effects": {
+                "removeItem": "modulo_z69",
+                "setFlag": "nulla_osta_ottenuto",
+                "addScore": 70,
+                "playSound": "checkpoint",
+                "achievement": "Sopravvissuta allo Sportello 4B"
+              }
+            },
+            {
+              "label": "Il Nulla Osta è già stampato!",
+              "conditions": {
+                "flags": [
+                  "nulla_osta_ottenuto"
+                ]
+              },
+              "reply": "KRRR! Passaggio a nord verso il Corridoio dei Nastri già aperto!"
+            },
+            {
+              "label": "Tornerò appena ho tutto.",
+              "reply": "KRRR... Attendere prego."
+            }
+          ]
+        }
+      }
+    },
+    "grue_natale": {
+      "name": "Grue di Natale",
+      "aliases": [
+        "grue",
+        "boss",
+        "ombra",
+        "grue di natale"
+      ],
+      "desc": "Un'ombra gigantesca e buffa con un fiocco gigante storto in testa. Si nutre solo di cinismo e sorprese rovinate.",
+      "greeting": "GRRR! Nessuno apre il secondo regalo finché ci sono io!",
+      "dialogues": {
+        "start": {
+          "text": "GRRR! Nessuno apre il secondo regalo finché ci sono io!",
+          "choices": [
+            {
+              "label": "Provo a ragionarci subito.",
+              "conditions": {
+                "notFlags": [
+                  "grue_fase1"
+                ]
+              },
+              "reply": "Il Grue ride nel buio: prima devi accecarlo con la luce riflessa (`usa specchietto` con la torcia accesa)!"
+            },
+            {
+              "label": "Lo sapevo benissimo cosa c'era dentro da tre metri di distanza, e mi piace lo stesso!",
+              "conditions": {
+                "flags": [
+                  "grue_fase1"
+                ],
+                "notFlags": [
+                  "grue_fase2"
+                ]
+              },
+              "reply": "NOOO! L'ONESTÀ DISARMANTE È IL MIO PUNTO DEBOLE! *puff* Il Grue si sgonfia come un palloncino! Ora dagli il colpo di grazia con 'benedici grue'!",
+              "effects": {
+                "setFlag": "grue_fase2",
+                "addScore": 50,
+                "playSound": "checkpoint"
+              }
+            },
+            {
+              "label": "Non è vero, non avevo notato niente!",
+              "conditions": {
+                "flags": [
+                  "grue_fase1"
+                ],
+                "notFlags": [
+                  "grue_fase2"
+                ]
+              },
+              "reply": "Ha! Si vede che stai bluffando! Riprova con un po' di onestà disarmante."
+            },
+            {
+              "label": "Colpa del font carattere 400!",
+              "conditions": {
+                "flags": [
+                  "grue_fase1"
+                ],
+                "notFlags": [
+                  "grue_fase2"
+                ]
+              },
+              "reply": "Quasi, ma il Grue vuole sentirti ridere della cosa! Riprova."
+            },
+            {
+              "label": "Ormai sei completamente sgonfio!",
+              "conditions": {
+                "flags": [
+                  "grue_fase2"
+                ],
+                "notFlags": [
+                  "grue_sconfitto"
+                ]
+              },
+              "reply": "Sì, non resta che scrivere 'benedici grue'!"
+            },
+            {
+              "label": "Sali verso la Tettoia delle Stelle.",
+              "conditions": {
+                "flags": [
+                  "grue_sconfitto"
+                ]
+              },
+              "reply": "Solo coriandoli dorati ormai."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "recipes": [
+    {
+      "verb": "accendi",
+      "target": "torcia",
+      "aliases": [
+        "torcia al fosforo",
+        "torcia fosforo",
+        "luce"
+      ],
+      "conditions": {
+        "hasItems": [
+          "torcia_fosforo"
+        ],
+        "notFlags": [
+          "torcia_accesa",
+          "torcia_punti_presi"
+        ]
+      },
+      "message": "Togli la linguetta protettiva dal vano batterie (e per sicurezza sfiori la punta con un fiammifero): la torcia al fosforo si accende con una luce ambra spettacolare! Il Grue di Natale può tornare a dormire.",
+      "effects": {
+        "setFlag": [
+          "torcia_accesa",
+          "torcia_punti_presi"
+        ],
+        "addScore": 20,
+        "playSound": "take"
+      }
+    },
+    {
+      "verb": "accendi",
+      "target": "torcia",
+      "aliases": [
+        "torcia al fosforo",
+        "torcia fosforo",
+        "luce"
+      ],
+      "conditions": {
+        "hasItems": [
+          "torcia_fosforo"
+        ],
+        "flags": [
+          "torcia_punti_presi"
+        ],
+        "notFlags": [
+          "torcia_accesa"
+        ]
+      },
+      "message": "Riaccendi la torcia al fosforo: la luce ambra torna a scacciare il buio!",
+      "effects": {
+        "setFlag": "torcia_accesa",
+        "playSound": "take"
+      }
+    },
+    {
+      "itemA": "torcia_fosforo",
+      "itemB": "fiammiferi",
+      "conditions": {
+        "notFlags": [
+          "torcia_accesa",
+          "torcia_punti_presi"
+        ]
+      },
+      "message": "Usi i fiammiferi come leva improvvisata per far scattare la linguetta della torcia al fosforo: luce ambra istantanea!",
+      "effects": {
+        "setFlag": [
+          "torcia_accesa",
+          "torcia_punti_presi"
+        ],
+        "addScore": 20,
+        "playSound": "take"
+      }
+    },
+    {
+      "verb": "spegni",
+      "target": "torcia",
+      "aliases": [
+        "torcia al fosforo",
+        "torcia fosforo",
+        "luce"
+      ],
+      "conditions": {
+        "hasItems": [
+          "torcia_fosforo"
+        ],
+        "flags": [
+          "torcia_accesa"
+        ]
+      },
+      "message": "Spegni la torcia al fosforo. Attenta: al buio il Grue di Natale non si fa pregare.",
+      "effects": {
+        "unsetFlag": "torcia_accesa"
+      }
+    },
+    {
+      "verb": "usa",
+      "target": "pozione",
+      "aliases": [
+        "pozione caffeina",
+        "pozione di caffeina",
+        "caffe"
+      ],
+      "conditions": {
+        "hasItems": [
+          "pozione_caffeina"
+        ],
+        "notFlags": [
+          "caffeina_usata"
+        ]
+      },
+      "message": "Bevi la pozione di caffeina tutta d'un fiato! Un'ondata di energia pura ti attraversa: ora potresti risolvere enigmi, benedire tre statue e scrivere due query SQL prima di colazione.",
+      "effects": {
+        "removeItem": "pozione_caffeina",
+        "setFlag": "caffeina_usata",
+        "addScore": 50,
+        "playSound": "checkpoint",
+        "achievement": "Carica di Caffeina"
+      }
+    },
+    {
+      "itemA": "monocolo_ottone",
+      "itemB": "torcia_fosforo",
+      "conditions": {
+        "flags": [
+          "torcia_accesa"
+        ],
+        "notFlags": [
+          "lente_pronta"
+        ]
+      },
+      "message": "Allinei il monocolo d'ottone davanti al fascio della torcia al fosforo creando una lente d'ispezione degna di un orologiaio!",
+      "effects": {
+        "setFlag": "lente_pronta",
+        "playSound": "take"
+      }
+    },
+    {
+      "verb": "apri",
+      "target": "dogana",
+      "aliases": [
+        "portone",
+        "passaggio"
+      ],
+      "conditions": {
+        "inRoom": "dogana_orso",
+        "flags": [
+          "quiz_orso_superato",
+          "serratura_ispezionata"
+        ],
+        "notFlags": [
+          "dogana_superata"
+        ]
+      },
+      "message": "Con un rumore solenne il grande portone della Dogana dell'Orso si spalanca verso est!",
+      "effects": {
+        "setFlag": "dogana_superata",
+        "checkpoint": "cp_atto1"
+      }
+    },
+    {
+      "itemA": "spazzolina_ebano",
+      "itemB": "pigmento_ossidiana",
+      "conditions": {
+        "notFlags": [
+          "scettro_forgiato"
+        ]
+      },
+      "message": "Unisci la spazzolina d'ebano e il pigmento ossidiana! Una scintilla d'ambra sigilla l'opera: hai forgiato lo Scettro delle Ciglia!",
+      "effects": {
+        "removeItem": [
+          "spazzolina_ebano",
+          "pigmento_ossidiana"
+        ],
+        "addItem": "scettro_ciglia",
+        "setFlag": "scettro_forgiato",
+        "addScore": 50,
+        "playSound": "checkpoint"
+      }
+    },
+    {
+      "verb": "usa",
+      "target": "gomitolo",
+      "aliases": [
+        "gomitolo filo rosso",
+        "filo",
+        "filo rosso"
+      ],
+      "conditions": {
+        "hasItems": [
+          "gomitolo_filo_rosso"
+        ],
+        "notFlags": [
+          "filo_steso"
+        ]
+      },
+      "message": "Leghi saldamente un capo del filo rosso e srotoli il gomitolo lungo il pavimento: ora il Labirinto di Seta non può più ingannarti!",
+      "effects": {
+        "setFlag": "filo_steso",
+        "addScore": 30,
+        "playSound": "take"
+      }
+    },
+    {
+      "verb": "lega",
+      "target": "filo",
+      "aliases": [
+        "gomitolo",
+        "filo rosso",
+        "gomitolo filo rosso"
+      ],
+      "conditions": {
+        "hasItems": [
+          "gomitolo_filo_rosso"
+        ],
+        "notFlags": [
+          "filo_steso"
+        ]
+      },
+      "message": "Leghi il filo rosso all'ingresso del labirinto: la via fino al Magazzino delle Etichette è tracciata!",
+      "effects": {
+        "setFlag": "filo_steso",
+        "addScore": 30,
+        "playSound": "take"
+      }
+    },
+    {
+      "itemA": "timbro_vuoto",
+      "itemB": "inchiostro_scarlatto",
+      "conditions": {
+        "notFlags": [
+          "timbro_inchiostrato"
+        ]
+      },
+      "message": "Intingi il timbro vuoto nell'inchiostro scarlatto! Ora non resta che scriverci su una bella benedizione ('benedici timbro') per consacrarlo!",
+      "effects": {
+        "setFlag": "timbro_inchiostrato",
+        "playSound": "take"
+      }
+    },
+    {
+      "verb": "benedici",
+      "target": "timbro",
+      "aliases": [
+        "timbro vuoto",
+        "timbro_vuoto"
+      ],
+      "conditions": {
+        "hasItems": [
+          "timbro_vuoto"
+        ],
+        "flags": [
+          "timbro_inchiostrato"
+        ],
+        "notFlags": [
+          "timbro_consacrato"
+        ]
+      },
+      "message": "Pronunci una benedizione solenne sul timbro bagnato d'inchiostro scarlatto! Una luce ambra lo consacra: ottieni il timbro della Chierica!",
+      "effects": {
+        "removeItem": [
+          "timbro_vuoto",
+          "inchiostro_scarlatto"
+        ],
+        "addItem": "timbro_chierica",
+        "setFlag": "timbro_consacrato",
+        "addScore": 50,
+        "playSound": "checkpoint"
+      }
+    }
+  ],
+  "globalCommands": {
+    "canta": "Canti una melodia di Natale così convinta che per un attimo persino le lucine dell'albero battono il tempo.",
+    "balla": "Fai un elegante giro di valzer tra i pacchetti regalo. +10 punti immaginari per lo stile.",
+    "dormi": "Ehi, non ci provare! Le buste MAC e Yamamay non si apriranno da sole!",
+    "apri busta mac": "Il sigillo digitale lampeggia sarcastico: «Niente scorciatoie! C'è scritto MAC in carattere 400, ma serve il Mandato di Apertura.»",
+    "apri busta yamamay": "Il sigillo della busta Yamamay emette un beep ironico: «Conquista prima i Mandati di Apertura, Chierica!»",
+    "apri buste": "Entrambe le buste ti ignorano con estrema dignità natalizia. Ti servono i due Mandati di Apertura.",
+    "onepiece": {
+      "message": "La volontà della D. risuona tra le stelle di Natale! Si apre una scia verso l'Isolotto dell'Haki...",
+      "effects": {
+        "moveTo": "isolotto_haki"
+      }
+    },
+    "haki": {
+      "message": "Percepisci l'aura segreta di un cappello di paglia all'orizzonte...",
+      "effects": {
+        "moveTo": "isolotto_haki"
+      }
+    },
+    "konami": {
+      "message": "Su, su, giù, giù, sinistra, destra, sinistra, destra, B, A... Codice accettato! Raggiungi l'Isolotto dell'Haki!",
+      "effects": {
+        "achievement": "Codice Konami",
+        "moveTo": "isolotto_haki"
+      }
+    },
+    "mangia etichetta": "Mastichi per mezzo secondo l'idea di mangiare un'etichetta sintetica... e ringrazi il cielo di non essere fatta di riso scondito.",
+    "rompi stampante": "Grisù delle Taglie emette un ringhio a 24 aghi: «Provaci e ti stampo la dichiarazione dei redditi in formato A0!»",
+    "lancia forbici": "Buona regola di vita (e da Chierica): non si corre e non si lanciano forbici in un labirinto di seta!",
+    "corrompi elfo": "L'Elfo Revisore si sistema gli occhiali indignato: «Non accepto bustarelle! Solo Moduli Z-69 firmati e timbrati!»"
+  },
+  "hints": [
+    {
+      "id": "hint_torcia",
+      "unlessFlags": [
+        "torcia_accesa"
+      ],
+      "levels": [
+        "Esplora casa e cortile: controlla il tappeto in salotto, il cassetto e la calza in cucina, e l'auto in cortile.",
+        "In cucina apri il cassetto (fiammiferi) e guarda la calza (moneta). In cortile apri il cruscotto della Fiat 500.",
+        "Scrivi: apri cruscotto, prendi torcia_fosforo, accendi torcia."
+      ]
+    },
+    {
+      "id": "hint_portale",
+      "requireFlags": [
+        "torcia_accesa"
+      ],
+      "unlessFlags": [
+        "portale_attivo"
+      ],
+      "levels": [
+        "Nel cortile della Fiat 500 c'è un modo per attivare il bagagliaio.",
+        "Guarda sotto il parasole per trovare la chiave del portale.",
+        "Prendi la chiave del portale e con la torcia accesa scrivi: usa chiave_portale, poi entra."
+      ]
+    },
+    {
+      "id": "hint_dogana",
+      "requireFlags": [
+        "portale_attivo"
+      ],
+      "unlessFlags": [
+        "quiz_orso_superato"
+      ],
+      "levels": [
+        "A Gaeta-di-Pixel cerca informazioni nella cripta a ovest (con la torcia accesa) o alla taverna a sud.",
+        "Le tre parole russe sono nell'affresco della cripta: дверь (porta), свет (luce), ключ (chiave).",
+        "Vai alla Dogana dell'Orso (a est della Banchina dei Gatti) e scrivi: parla volodja."
+      ]
+    },
+    {
+      "id": "hint_serratura",
+      "requireFlags": [
+        "quiz_orso_superato"
+      ],
+      "unlessFlags": [
+        "serratura_ispezionata"
+      ],
+      "levels": [
+        "Ti serve qualcosa per guardare meglio la serratura segreta alla dogana.",
+        "Monsieur Moustache sulla Banchina dei Gatti adora i complimenti e il camembert (che ottieni dal Barista Filosofo).",
+        "Combina monocolo_ottone con torcia_fosforo, poi esamina la serratura segreta alla Dogana dell'Orso."
+      ]
+    },
+    {
+      "id": "hint_specchi",
+      "requireFlags": [
+        "dogana_superata"
+      ],
+      "unlessFlags": [
+        "chiave_ebano_trovata"
+      ],
+      "levels": [
+        "Nel Corridoio degli Specchi guarda bene le targhe e la filastrocca sul pavimento.",
+        "Lo specchio giusto è lo Specchio 3 («Sguardo fatale»).",
+        "Ruota/spingi specchio 3, poi usa la torcia al fosforo accesa."
+      ]
+    },
+    {
+      "id": "hint_ladro",
+      "requireFlags": [
+        "dogana_superata"
+      ],
+      "unlessFlags": [
+        "ladro_sconfitto"
+      ],
+      "levels": [
+        "Fai un salto nella Sala Server a est dell'Atrio di Velluto.",
+        "Qualcuno si nasconde malissimo dietro un ficus di plastica.",
+        "Parla con Il Ladro Umano e vinci i 3 round del Duello d'Insulti Affettuosi."
+      ]
+    },
+    {
+      "id": "hint_pigmento",
+      "requireFlags": [
+        "dogana_superata"
+      ],
+      "unlessFlags": [
+        "pigmento_trovato"
+      ],
+      "levels": [
+        "Nell'Archivio del Pigmento (ovest) ti serve la lente scura dall'Atrio di Velluto.",
+        "Evita i falsi sugli scaffali usando la lente scura sul banco.",
+        "Prendi lente_scura, vai a ovest e scrivi: spingi tasto (o usa lente)."
+      ]
+    },
+    {
+      "id": "hint_scettro",
+      "requireFlags": [
+        "ladro_sconfitto",
+        "pigmento_trovato"
+      ],
+      "unlessFlags": [
+        "scettro_forgiato"
+      ],
+      "levels": [
+        "Ora hai entrambi i componenti per lo Scettro delle Ciglia.",
+        "Leggi il diario del truccatore nella Camera del Truccatore.",
+        "Scrivi: combina spazzolina_ebano e pigmento_ossidiana."
+      ]
+    },
+    {
+      "id": "hint_altare",
+      "requireFlags": [
+        "scettro_forgiato"
+      ],
+      "unlessFlags": [
+        "sigillo_mac_rotto"
+      ],
+      "levels": [
+        "Vai a nord verso l'Altare delle Ciglia.",
+        "Prima usa lo scettro delle ciglia sul sigillo MAC.",
+        "Poi scrivi: benedici sigillo."
+      ]
+    },
+    {
+      "id": "hint_labirinto",
+      "requireFlags": [
+        "atto2_completato"
+      ],
+      "unlessFlags": [
+        "filo_steso"
+      ],
+      "levels": [
+        "Nel Salone dei Fiocchi c'è qualcosa di molto utile prima di entrare nel Labirinto di Seta.",
+        "Come Teseo, ti serve un filo da seguire.",
+        "Prendi gomitolo_filo_rosso e scrivi: usa gomitolo (o lega filo)."
+      ]
+    },
+    {
+      "id": "hint_forbici",
+      "requireFlags": [
+        "filo_steso"
+      ],
+      "unlessFlags": [
+        "forbici_ottenute"
+      ],
+      "levels": [
+        "Attraversa il labirinto seguendo il filo fino al Magazzino delle Etichette.",
+        "Un cartellino gigante blocca le forbici da sarto d'argento.",
+        "Prendi la pinza_molletta e scrivi: usa pinza (oppure benedici etichetta)."
+      ]
+    },
+    {
+      "id": "hint_timbro",
+      "requireFlags": [
+        "atto2_completato"
+      ],
+      "unlessFlags": [
+        "timbro_consacrato"
+      ],
+      "levels": [
+        "Esplora il Forno delle Scatole a ovest del Salone dei Fiocchi.",
+        "Devi bagnare il timbro vuoto nell'inchiostro scarlatto e poi consacrarlo.",
+        "Scrivi: combina timbro_vuoto e inchiostro_scarlatto, poi benedici timbro."
+      ]
+    },
+    {
+      "id": "hint_modulo",
+      "requireFlags": [
+        "forbici_ottenute",
+        "timbro_consacrato"
+      ],
+      "unlessFlags": [
+        "nulla_osta_ottenuto"
+      ],
+      "levels": [
+        "Torna allo Sportello 4B e taglia il nastro rosso con le forbici.",
+        "Parla con l'Elfo Revisore per ottenere il Modulo Z-69.",
+        "Scrivi: firma modulo, poi timbra modulo, poi dai modulo (o parla grisu)."
+      ]
+    },
+    {
+      "id": "hint_grue_1",
+      "requireFlags": [
+        "nulla_osta_ottenuto"
+      ],
+      "unlessFlags": [
+        "grue_fase1"
+      ],
+      "levels": [
+        "Nella Caverna del Grue serve la massima luce possibile.",
+        "Ricordi lo specchietto MAC ottenuto all'Atto II?",
+        "Con la torcia accesa scrivi: usa specchietto."
+      ]
+    },
+    {
+      "id": "hint_grue_2",
+      "requireFlags": [
+        "grue_fase1"
+      ],
+      "unlessFlags": [
+        "grue_fase2"
+      ],
+      "levels": [
+        "La luce ha accecato il Grue: ora è il momento della seconda verità (Onestà Disarmante).",
+        "Parla con il Grue e rispondi in modo sincero e autoironico.",
+        "Scrivi: parla grue, poi scegli la risposta 1."
+      ]
+    },
+    {
+      "id": "hint_grue_3",
+      "requireFlags": [
+        "grue_fase2"
+      ],
+      "unlessFlags": [
+        "grue_sconfitto"
+      ],
+      "levels": [
+        "Il Grue è sgonfio: manca solo la terza verità del rito finale.",
+        "Sei una Chierica Nana: sai cosa fare!",
+        "Scrivi: benedici grue."
+      ]
+    },
+    {
+      "id": "hint_finale",
+      "requireFlags": [
+        "grue_sconfitto"
+      ],
+      "unlessFlags": [
+        "yamamay_sbloccato"
+      ],
+      "levels": [
+        "Sali verso l'alto dalla Caverna del Grue.",
+        "Sulla Tettoia delle Stelle c'è il leggio finale.",
+        "Scrivi: su, poi usa sigillo_pizzo."
+      ]
+    }
+  ],
+  "checkpoints": {
+    "cp_prologo": {
+      "code": "CP-01",
+      "title": "Fine Prologo — Si parte da Somma!",
+      "ascii": "   ____\n _/____\\_\n(________)\n  O    O",
+      "text": "Hai attivato il portale nel bagagliaio della mitica Fiat 500 1.2 Pop del 2012! L'avventura entra nel vivo: scrivi 'continua' e poi 'entra' per raggiungere Gaeta-di-Pixel.",
+      "effects": {}
+    },
+    "cp_atto1": {
+      "code": "CP-02",
+      "title": "Fine Atto I — La Dogana è Aperta!",
+      "ascii": "   /\\\n  /  \\\n /____\\\n |    |",
+      "text": "Complimenti! Hai superato l'Atto I con Volodja, Monsieur Moustache e il Barista Filosofo. Il passaggio verso l'Atrio di Velluto (Atto II) ti aspetta nel prossimo capitolo!",
+      "effects": {}
+    },
+    "checkpoint_mac": {
+      "code": "CIGLIA-DI-FERRO-NATALE",
+      "title": "MANDATO DI DISIGILLAZIONE N. 01 — AUTORIZZATA",
+      "ascii": "   *  *  *\n    \\ | /\n     \\|/\n     |||\n     |||\n     ==='",
+      "text": "Stop. Allunga la mano nella realtà e apri la busta MAC. Guardalo, provalo se ti va e fai finta di essere sbalorditissima (anche se il logo era alto un metro). Quando sei pronta per conquistare l'altra busta — sì, anche lì lo sappiamo già cosa c'è, ma prima c'è il Labirinto di Seta — digita continua.",
+      "effects": {
+        "addItem": "specchietto_mac",
+        "setFlag": "atto2_completato",
+        "playSound": "victory"
+      }
+    },
+    "checkpoint_yamamay": {
+      "code": "NATALE-2026-COMPLETATO",
+      "title": "MANDATO DI DISIGILLAZIONE N. 02 — BUSTA YAMAMAY SBLOCCATA!",
+      "ascii": "    \\ | /     *     \\ | /\n  --  *  --  /|\\  --  *  --\n    / | \\   / | \\   / | \\\n      SUPREMA CHIERICA!",
+      "text": "Fuochi d'artificio color ambra illuminano la Tettoia delle Stelle! Hai sconfitto il Grue di Natale e conquistato il Mandato di Disigillazione N. 02. Ora puoi aprire la busta Yamamay nella realtà! Digita continua per leggere la lettera finale, i voucher e stampare il tuo certificato.",
+      "effects": {
+        "endGame": true
+      }
+    }
+  }
+}
