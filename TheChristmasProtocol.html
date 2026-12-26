@@ -7,11 +7,7 @@ project_name: The Christmas Protocol
 
 <style>
     /* =====================================================================
-       ZORK - IL PROTOCOLLO DI NATALE
-       Stile coerente con TheQuestForThePearlOfGaeta.html (#F79E10, #464453)
-       ===================================================================== */
-    /* =====================================================================
-       ZORK - IL PROTOCOLLO DI NATALE
+       IL PROTOCOLLO DI NATALE
        Tema unico basato su F79E10.css (non modificare F79E10.css)
        ===================================================================== */
     #zork-root {
@@ -35,6 +31,13 @@ project_name: The Christmas Protocol
         overflow: hidden;
         position: relative;
         margin: 1em 0 1.5em;
+    }
+
+    #zork-root,
+    #zork-root *,
+    #zork-root *::before,
+    #zork-root *::after {
+        box-sizing: border-box;
     }
 
     @media (prefers-color-scheme: light) {
@@ -78,13 +81,25 @@ project_name: The Christmas Protocol
         height: 100dvh;
     }
 
+    #zork-root.zk-expanded #zk-game-screen {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
     #zork-root.zk-expanded .zk-log {
         flex: 1 1 auto;
         height: auto;
         max-height: none;
     }
 
-    /* Scanline CRT leggere e disattivabili */
+    #zork-root.zk-expanded .zk-menu-screen {
+        flex: 1 1 auto;
+        overflow-y: auto;
+    }
+
+    /* Scanline CRT leggere */
     #zork-root.zk-scanlines::after {
         content: "";
         pointer-events: none;
@@ -98,12 +113,191 @@ project_name: The Christmas Protocol
         z-index: 3;
     }
 
-    /* Intestazione esterna in stile pagina */
+    .zk-hidden {
+        display: none !important;
+    }
+
+    /* Intestazione esterna */
     .zk-page-header {
         margin-bottom: 0.75em;
     }
 
-    /* Barra superiore fissa e compatta dentro il gioco */
+    /* =====================================================================
+       MENU INIZIALE (Single / Multiplayer / Room / Scelta personaggio)
+       ===================================================================== */
+    .zk-menu-screen {
+        padding: 24px 20px;
+        background: var(--zk-bg);
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .zk-menu-box {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+        border: 1px solid var(--zk-accent);
+        border-radius: 8px;
+        background: var(--zk-surface);
+        padding: 20px;
+        overflow-wrap: break-word;
+    }
+
+    .zk-menu-title {
+        color: var(--zk-accent);
+        font-weight: bold;
+        font-size: 1.08rem;
+        margin: 0 0 8px;
+        border-bottom: 1px dashed var(--zk-border);
+        padding-bottom: 6px;
+        overflow-wrap: break-word;
+    }
+
+    .zk-menu-desc {
+        font-size: 0.88rem;
+        color: var(--zk-muted);
+        margin: 0 0 14px;
+        line-height: 1.5;
+    }
+
+    .zk-menu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .zk-menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+        gap: 10px;
+    }
+
+    .zk-menu-btn {
+        background: var(--zk-surface-2);
+        color: var(--zk-text);
+        border: 1px solid var(--zk-border);
+        border-radius: 6px;
+        padding: 12px 14px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.9rem;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .zk-menu-btn small {
+        font-weight: normal;
+        font-size: 0.78rem;
+        color: var(--zk-muted);
+    }
+
+    .zk-menu-btn.primary {
+        background: var(--zk-accent);
+        color: var(--zk-accent-ink);
+        border-color: var(--zk-accent);
+        text-align: center;
+        align-items: center;
+    }
+
+    .zk-menu-btn.primary small {
+        color: var(--zk-accent-ink);
+        opacity: 0.85;
+    }
+
+    .zk-menu-btn:hover:not(:disabled) {
+        background: var(--zk-accent);
+        color: var(--zk-accent-ink);
+        border-color: var(--zk-accent);
+    }
+
+    .zk-menu-btn:hover:not(:disabled) small {
+        color: var(--zk-accent-ink);
+    }
+
+    .zk-menu-btn:disabled {
+        opacity: 0.5;
+        cursor: wait;
+    }
+
+    .zk-room-input-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .zk-text-input {
+        flex: 1 1 170px;
+        min-width: 0;
+        background: var(--zk-bg);
+        color: var(--zk-text);
+        border: 1px solid var(--zk-border);
+        border-radius: 4px;
+        padding: 9px 10px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.92rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .zk-room-code-display {
+        font-size: clamp(1.1rem, 5vw, 1.55rem);
+        font-weight: bold;
+        letter-spacing: 0.12em;
+        color: var(--zk-accent);
+        background: var(--zk-bg);
+        border: 1px dashed var(--zk-accent);
+        border-radius: 6px;
+        padding: 12px;
+        text-align: center;
+        margin: 10px 0;
+        user-select: all;
+        overflow-wrap: anywhere;
+    }
+
+    .zk-menu-error {
+        margin-top: 10px;
+        color: var(--zk-danger);
+        font-size: 0.84rem;
+    }
+
+    .zk-menu-status {
+        margin-top: 10px;
+        color: var(--zk-muted);
+        font-size: 0.84rem;
+        font-style: italic;
+    }
+
+    .zk-menu-error:empty,
+    .zk-menu-status:empty {
+        display: none;
+    }
+
+    .zk-menu-divider {
+        margin: 14px 0 10px;
+        border-top: 1px dashed var(--zk-border);
+        padding-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+        .zk-menu-screen {
+            padding: 14px 12px;
+        }
+
+        .zk-menu-box {
+            padding: 14px;
+        }
+    }
+
+    /* =====================================================================
+       BARRA SUPERIORE DI GIOCO
+       ===================================================================== */
     .zk-topbar {
         position: sticky;
         top: 0;
@@ -116,18 +310,46 @@ project_name: The Christmas Protocol
         gap: 8px;
         align-items: center;
         justify-content: space-between;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
     }
 
     .zk-stats {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 14px;
+        gap: 6px 12px;
         align-items: center;
     }
 
     .zk-stat strong {
         color: var(--zk-accent);
+    }
+
+    .zk-mp-bar {
+        background: var(--zk-surface-2);
+        border-bottom: 1px dashed var(--zk-border);
+        padding: 6px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.78rem;
+    }
+
+    .zk-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid var(--zk-border);
+        background: var(--zk-bg);
+        color: var(--zk-text);
+        font-weight: bold;
+    }
+
+    .zk-badge.turn-me {
+        background: var(--zk-accent);
+        color: var(--zk-accent-ink);
+        border-color: var(--zk-accent);
     }
 
     .zk-toolbar {
@@ -144,12 +366,12 @@ project_name: The Christmas Protocol
         border-radius: 4px;
         padding: 4px 8px;
         font-family: 'Roboto Mono', monospace;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
-    .zk-btn:hover {
+    .zk-btn:hover:not(:disabled) {
         background: var(--zk-accent);
         color: var(--zk-accent-ink);
         border-color: var(--zk-accent);
@@ -160,6 +382,11 @@ project_name: The Christmas Protocol
         color: var(--zk-accent-ink);
         border-color: var(--zk-accent);
         font-weight: bold;
+    }
+
+    .zk-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
     }
 
     /* Area log narrativo */
@@ -175,7 +402,7 @@ project_name: The Christmas Protocol
     }
 
     .zk-entry {
-        margin-bottom: 12px;        
+        margin-bottom: 12px;
     }
 
     .zk-entry.zk-cmd {
@@ -194,6 +421,15 @@ project_name: The Christmas Protocol
 
     .zk-entry.zk-ok {
         color: var(--zk-ok);
+    }
+
+    .zk-entry.zk-chat {
+        border-left: 3px solid var(--zk-accent);
+        padding-left: 8px;
+        background: var(--zk-surface);
+        padding-top: 4px;
+        padding-bottom: 4px;
+        border-radius: 0 4px 4px 0;
     }
 
     .zk-room-title {
@@ -269,7 +505,7 @@ project_name: The Christmas Protocol
         padding: 4px 2px;
     }
 
-    /* Tastierina rapida mobile discreta */
+    /* Tastierina rapida mobile */
     .zk-keypad {
         display: flex;
         flex-wrap: wrap;
@@ -315,7 +551,7 @@ project_name: The Christmas Protocol
         margin: 0 3px;
     }
 
-    /* Modali interne (Mappa SVG, Inventario, Indizio) */
+    /* Modali interne (Mappa SVG, Inventario, Room) */
     .zk-modal-backdrop {
         position: absolute;
         inset: 0;
@@ -357,6 +593,7 @@ project_name: The Christmas Protocol
         padding: 14px;
         overflow-y: auto;
         font-size: 0.88rem;
+        overflow-wrap: break-word;
     }
 
     .zk-map-svg {
@@ -389,59 +626,208 @@ project_name: The Christmas Protocol
 </style>
 
 <div class="zk-page-header">
-    <h2 id="zk-page-title">Zork - Il Protocollo di Natale</h2>
+    <h2 id="zk-page-title">Il Protocollo di Natale</h2>
     <p class="giustificato" id="zk-page-subtitle">Inizializzazione terminale narrativo...</p>
 </div>
 
 <div id="zork-root" class="zk-scanlines">
-    <!-- Barra superiore fissa -->
-    <div class="zk-topbar">
-        <div class="zk-stats">
-            <span class="zk-stat">📍 <strong id="zk-hud-room">-</strong></span>
-            <span class="zk-stat">Atto <strong id="zk-hud-act">1</strong></span>
-            <span class="zk-stat">Punti <strong id="zk-hud-score">0/1000</strong></span>
-            <span class="zk-stat">Turni <strong id="zk-hud-turns">0</strong></span>
+    <!-- Schermata Menu: pannelli statici commutati via zk-hidden -->
+    <div id="zk-menu-screen" class="zk-menu-screen">
+        <!-- Errore dati Jekyll -->
+        <div class="zk-menu-box zk-hidden" data-view="jekyll-error">
+            <div class="zk-menu-title">Dati Jekyll non compilati</div>
+            <p class="zk-menu-desc">Apri la pagina tramite <code>bundle exec jekyll serve</code> o GitHub Pages.</p>
         </div>
-        <div class="zk-toolbar">
-            <button type="button" class="zk-btn" id="zk-btn-map" title="Mappa">Mappa</button>
-            <button type="button" class="zk-btn" id="zk-btn-inv" title="Inventario">Inventario</button>
-            <button type="button" class="zk-btn" id="zk-btn-hint" title="Indizio">Indizio</button>
-            <button type="button" class="zk-btn" id="zk-btn-solution" title="Apri la soluzione completa">Soluzione</button>
-            <button type="button" class="zk-btn" id="zk-btn-save" title="Salva partita">Salva</button>
-            <button type="button" class="zk-btn" id="zk-btn-restart" title="Riavvia partita">Riavvia</button>
-            <button type="button" class="zk-btn" id="zk-btn-expand" title="Espandi / Schermo intero">Espandi</button>
+
+        <!-- Errore config Firebase -->
+        <div class="zk-menu-box zk-hidden" data-view="firebase-error">
+            <div class="zk-menu-title">Configurazione Firebase mancante</div>
+            <p class="zk-menu-desc">Apri questo file HTML e sostituisci <code>INSERISCI_API_KEY</code>, <code>INSERISCI_MESSAGING_SENDER_ID</code> e <code>INSERISCI_APP_ID</code> in <code>firebaseConfig</code> con i valori della Web App del progetto <strong>the-christmas-protocol</strong>.</p>
+        </div>
+
+        <!-- Stato di caricamento -->
+        <div class="zk-menu-box zk-hidden" data-view="status">
+            <div class="zk-menu-status" id="zk-status-text"></div>
+        </div>
+
+        <!-- Menu principale -->
+        <div class="zk-menu-box zk-hidden" data-view="main">
+            <div class="zk-menu-title">🎄 Il Protocollo di Natale — Modalità di gioco</div>
+            <p class="zk-menu-desc">Partite salvate e condivise in tempo reale online, così puoi riprendere da qualsiasi dispositivo o giocare in due.</p>
+            <div class="zk-menu-grid">
+                <button type="button" class="zk-menu-btn primary" id="zk-m-single">
+                    <span>Single Player</span>
+                    <small>Nuova partita in solitaria</small>
+                </button>
+                <button type="button" class="zk-menu-btn" id="zk-m-multi">
+                    <span>Multiplayer (2 Player)</span>
+                    <small>Crea una room o unisciti</small>
+                </button>
+            </div>
+            <div class="zk-menu-divider">
+                <div class="zk-menu-desc" style="margin-bottom:8px;">Hai già un codice partita o room? Riprendi subito:</div>
+                <div class="zk-room-input-row">
+                    <input type="text" class="zk-text-input" id="zk-m-resume-code" placeholder="ES. NATALE-4K7M">
+                    <button type="button" class="zk-btn active" id="zk-m-resume-btn" style="padding:8px 14px;">Entra</button>
+                </div>
+                <div class="zk-menu-error" data-error></div>
+            </div>
+        </div>
+
+        <!-- Menu Multiplayer -->
+        <div class="zk-menu-box zk-hidden" data-view="multi">
+            <div class="zk-menu-title">👥 Multiplayer — 2 Giocatori</div>
+            <p class="zk-menu-desc">Vuoi aprire una nuova partita condivisa oppure entrare in una room esistente?</p>
+            <div class="zk-menu-grid">
+                <button type="button" class="zk-menu-btn primary" id="zk-m-new-multi">
+                    <span>Nuova partita</span>
+                    <small>Scegli il personaggio e ricevi il codice room</small>
+                </button>
+                <button type="button" class="zk-menu-btn" id="zk-m-join-view">
+                    <span>Entra in una room</span>
+                    <small>Prendi automaticamente il personaggio rimasto</small>
+                </button>
+            </div>
+            <div class="zk-menu-actions" style="margin-top:12px;">
+                <button type="button" class="zk-btn" id="zk-m-multi-back">← Indietro</button>
+            </div>
+            <div class="zk-menu-error" data-error></div>
+        </div>
+
+        <!-- Scelta personaggio -->
+        <div class="zk-menu-box zk-hidden" data-view="pick">
+            <div class="zk-menu-title">🎭 Scegli il tuo personaggio</div>
+            <p class="zk-menu-desc">Chi entra nella room con il codice riceverà automaticamente l'altro personaggio.</p>
+            <div class="zk-menu-grid">
+                <button type="button" class="zk-menu-btn" data-pick="chierica">
+                    <span>🛡️ Nana Chierica</span>
+                    <small>Manu · Benedizioni, enigmi e dialoghi</small>
+                </button>
+                <button type="button" class="zk-menu-btn" data-pick="ladro">
+                    <span>🗡️ Umano Ladro</span>
+                    <small>Miky · Esplorazione, oggetti e passaggi</small>
+                </button>
+            </div>
+            <div class="zk-menu-actions" style="margin-top:12px;">
+                <button type="button" class="zk-btn" id="zk-m-pick-back">← Indietro</button>
+            </div>
+            <div class="zk-menu-error" data-error></div>
+        </div>
+
+        <!-- Entra in una room -->
+        <div class="zk-menu-box zk-hidden" data-view="join">
+            <div class="zk-menu-title">🔑 Entra in una room</div>
+            <p class="zk-menu-desc">Inserisci il codice condiviso dal primo giocatore (o un codice partita Single Player): in multiplayer ti verrà assegnato automaticamente il personaggio rimasto.</p>
+            <div class="zk-room-input-row">
+                <input type="text" class="zk-text-input" id="zk-m-room-code" placeholder="ES. NATALE-4K7M">
+                <button type="button" class="zk-btn active" id="zk-m-room-join" style="padding:8px 14px;">Entra</button>
+            </div>
+            <div class="zk-menu-actions" style="margin-top:12px;">
+                <button type="button" class="zk-btn" id="zk-m-join-back">← Indietro</button>
+            </div>
+            <div class="zk-menu-error" data-error></div>
+        </div>
+
+        <!-- Sala d'attesa -->
+        <div class="zk-menu-box zk-hidden" data-view="waiting">
+            <div class="zk-menu-title">📡 Room creata! In attesa del 2° giocatore</div>
+            <p class="zk-menu-desc">Giocherai come <strong id="zk-wait-host-char"></strong>. Condividi questo codice o link: chi entra prenderà automaticamente <strong id="zk-wait-rem-char"></strong>.</p>
+            <div class="zk-room-code-display" id="zk-wait-code"></div>
+            <div class="zk-room-input-row">
+                <button type="button" class="zk-btn active" id="zk-wait-copy-code" style="flex:1;padding:8px;">Copia codice</button>
+                <button type="button" class="zk-btn" id="zk-wait-copy-link" style="flex:1;padding:8px;">Copia link</button>
+            </div>
+            <div class="zk-menu-status">In attesa dell'altro giocatore… appena entra si parte automaticamente. Non ricaricare questa scheda finché non si collega.</div>
+            <div class="zk-menu-actions" style="margin-top:12px;">
+                <button type="button" class="zk-btn" id="zk-wait-enter">Entra subito mentre aspetti</button>
+                <button type="button" class="zk-btn" id="zk-wait-cancel">← Torna al menu</button>
+            </div>
+        </div>
+
+        <!-- Ripresa room al completo -->
+        <div class="zk-menu-box zk-hidden" data-view="resume-role">
+            <div class="zk-menu-title">Room già al completo: <span id="zk-resume-room-id"></span></div>
+            <p class="zk-menu-desc">Entrambi i personaggi sono già stati assegnati. Se hai ricaricato la pagina o cambiato dispositivo, scegli quale personaggio riprendere:</p>
+            <div class="zk-menu-grid">
+                <button type="button" class="zk-menu-btn" data-resume="chierica">
+                    <span>🛡️ Riprendi come Nana Chierica</span>
+                </button>
+                <button type="button" class="zk-menu-btn" data-resume="ladro">
+                    <span>🗡️ Riprendi come Umano Ladro</span>
+                </button>
+            </div>
+            <div class="zk-menu-actions" style="margin-top:12px;">
+                <button type="button" class="zk-btn" id="zk-m-resume-back">← Indietro</button>
+            </div>
         </div>
     </div>
 
-    <!-- Log narrativo -->
-    <div class="zk-log" id="zk-log" aria-live="polite"></div>
+    <!-- Schermata Gioco -->
+    <div id="zk-game-screen" class="zk-hidden">
+        <!-- Barra superiore fissa -->
+        <div class="zk-topbar">
+            <div class="zk-stats">
+                <span class="zk-stat">📍 <strong id="zk-hud-room">-</strong></span>
+                <span class="zk-stat">Atto <strong id="zk-hud-act">1</strong></span>
+                <span class="zk-stat">Punti <strong id="zk-hud-score">0/1000</strong></span>
+                <span class="zk-stat">Turni <strong id="zk-hud-turns">0</strong></span>
+            </div>
+            <div class="zk-toolbar">
+                <button type="button" class="zk-btn" id="zk-btn-map" title="Mappa">Mappa</button>
+                <button type="button" class="zk-btn" id="zk-btn-inv" title="Inventario">Inventario</button>
+                <button type="button" class="zk-btn" id="zk-btn-hint" title="Indizio">Indizio</button>
+                <button type="button" class="zk-btn" id="zk-btn-solution" title="Apri la soluzione completa">Soluzione</button>
+                <button type="button" class="zk-btn" id="zk-btn-room" title="Dettagli room">Room</button>
+                <button type="button" class="zk-btn" id="zk-btn-restart" title="Riavvia partita">Riavvia</button>
+                <button type="button" class="zk-btn" id="zk-btn-menu" title="Torna al menu">Menu</button>
+                <button type="button" class="zk-btn" id="zk-btn-expand" title="Espandi / Schermo intero">Espandi</button>
+            </div>
+        </div>
 
-    <!-- Input classico -->
-    <div class="zk-input-row">
-        <span class="zk-prompt">&gt;</span>
-        <input type="text" id="zk-input" class="zk-input"
-            placeholder="Scrivi un comando (es. guarda, nord, esamina ..., aiuto)..." autocomplete="off"
-            autocapitalize="none" spellcheck="false">
-        <button type="button" class="zk-btn" id="zk-btn-send">Invio</button>
+        <!-- Barra stato online / 2 Player -->
+        <div class="zk-mp-bar" id="zk-mp-bar">
+            <div class="zk-stats">
+                <span class="zk-badge" id="zk-hud-char">-</span>
+                <span class="zk-stat">Room: <strong id="zk-hud-roomcode">-</strong></span>
+                <span class="zk-badge zk-hidden" id="zk-hud-turn">-</span>
+            </div>
+            <div class="zk-toolbar" id="zk-mp-controls">
+                <button type="button" class="zk-btn zk-hidden" id="zk-btn-pass" title="Passa il turno all'altro giocatore">Passa turno</button>
+                <button type="button" class="zk-btn zk-hidden" id="zk-btn-turnmode" title="Alterna tra modalità a turni e libera">Turni: ON</button>
+                <button type="button" class="zk-btn" id="zk-btn-copy-link" title="Copia il link della partita">Copia link</button>
+            </div>
+        </div>
+
+        <!-- Log narrativo -->
+        <div class="zk-log" id="zk-log" aria-live="polite"></div>
+
+        <!-- Input classico -->
+        <div class="zk-input-row">
+            <span class="zk-prompt">&gt;</span>
+            <input type="text" id="zk-input" class="zk-input"
+                placeholder="Scrivi un comando (es. guarda, nord, esamina ..., / messaggio, comandi)..." autocomplete="off"
+                autocapitalize="none" spellcheck="false">
+            <button type="button" class="zk-btn" id="zk-btn-send">Invio</button>
+        </div>
+
+        <!-- Tastierina rapida mobile -->
+        <div class="zk-keypad" id="zk-keypad">
+            <button type="button" class="zk-key" data-dir="nord">N</button>
+            <button type="button" class="zk-key" data-dir="sud">S</button>
+            <button type="button" class="zk-key" data-dir="est">E</button>
+            <button type="button" class="zk-key" data-dir="ovest">O</button>
+            <button type="button" class="zk-key" data-dir="su">SU</button>
+            <button type="button" class="zk-key" data-dir="giu">GIÙ</button>
+            <span class="zk-key-sep"></span>
+            <button type="button" class="zk-key" data-cmd="guarda">Guarda</button>
+            <button type="button" class="zk-key" data-cmd="inventario">Inventario</button>
+            <button type="button" class="zk-key" data-prefill="esamina ">Esamina</button>
+            <button type="button" class="zk-key" data-cmd="indizio">Indizio</button>
+            <button type="button" class="zk-key" data-action="map">Mappa</button>
+        </div>
     </div>
 
-    <!-- Tastierina rapida mobile -->
-    <div class="zk-keypad" id="zk-keypad">
-        <button type="button" class="zk-key" data-dir="nord">N</button>
-        <button type="button" class="zk-key" data-dir="sud">S</button>
-        <button type="button" class="zk-key" data-dir="est">E</button>
-        <button type="button" class="zk-key" data-dir="ovest">O</button>
-        <button type="button" class="zk-key" data-dir="su">SU</button>
-        <button type="button" class="zk-key" data-dir="giu">GIÙ</button>
-        <span class="zk-key-sep"></span>
-        <button type="button" class="zk-key" data-cmd="guarda">Guarda</button>
-        <button type="button" class="zk-key" data-cmd="inventario">Inventario</button>
-        <button type="button" class="zk-key" data-prefill="esamina ">Esamina</button>
-        <button type="button" class="zk-key" data-cmd="indizio">Indizio</button>
-        <button type="button" class="zk-key" data-action="map">Mappa</button>
-    </div>
-
-    <!-- Modale generica (Mappa / Inventario / Indizio) -->
+    <!-- Modale generica (Mappa / Inventario / Room) -->
     <div class="zk-modal-backdrop" id="zk-modal-backdrop">
         <div class="zk-modal" role="dialog" aria-modal="true">
             <div class="zk-modal-header">
@@ -453,1302 +839,2204 @@ project_name: The Christmas Protocol
     </div>
 </div>
 
-<script>
-    (function () {
-        "use strict";
+<!-- Template HTML5 nativi per elementi dinamici (log e modale) -->
+<template id="zk-tpl-room">
+    <div class="zk-room-title" data-slot="title"></div>
+    <img class="zk-room-img zk-hidden" data-slot="img" alt="">
+</template>
 
-        // =====================================================================
-        // AGGANCIO OPZIONALE FIRESTORE (disabilitato di default, nessuna API key)
-        // =====================================================================
-        const ENABLE_FIREBASE = false;
-        async function saveCompletionToFirestore(summary) {
-            if (!ENABLE_FIREBASE) return;
-            // Placeholder pulito per futura integrazione Firestore:
-            // console.log("Firestore payload:", summary);
+<template id="zk-tpl-checkpoint">
+    <div class="zk-checkpoint-card">
+        <div data-slot="heading" style="color:var(--zk-accent);font-weight:bold;"></div>
+        <pre data-slot="ascii" class="zk-hidden"></pre>
+        <p class="giustificato" data-slot="text"></p>
+        <div class="zk-sys">Digita <strong>continua</strong> per procedere.</div>
+    </div>
+</template>
+
+<template id="zk-tpl-victory">
+    <div class="zk-checkpoint-card" id="zk-print-area">
+        <h3 style="color:var(--zk-accent);margin-top:0;">🎄 CERTIFICATO UFFICIALE - PROTOCOLLO COMPLETATO 🎄</h3>
+        <p>Punteggio finale: <strong data-slot="score"></strong> · Turni: <strong data-slot="turns"></strong></p>
+        <div data-slot="letter"></div>
+        <div data-slot="vouchers" class="zk-hidden">
+            <div class="bullet">• • •</div>
+            <h4>Voucher Extra Sbloccati</h4>
+            <ul data-slot="voucher-list"></ul>
+        </div>
+        <p class="zk-sys zk-hidden" data-slot="credits" style="margin-top:12px;"></p>
+        <button type="button" class="zk-btn active" data-slot="print">Stampa certificato</button>
+    </div>
+</template>
+
+<template id="zk-tpl-dialogue-choices">
+    <div style="margin-top:6px;">
+        <div data-slot="list"></div>
+        <div class="zk-sys">Rispondi con 1, 2, 3... (oppure "esci" per terminare)</div>
+    </div>
+</template>
+
+<template id="zk-tpl-room-modal">
+    <div>
+        <div class="zk-room-code-display" data-slot="code"></div>
+        <p><strong>Modalità:</strong> <span data-slot="mode"></span></p>
+        <p><strong>Host:</strong> <span data-slot="host"></span></p>
+        <p data-slot="guest-row" class="zk-hidden"><strong>Secondo giocatore:</strong> <span data-slot="guest"></span></p>
+        <p style="word-break:break-all;"><strong>Link diretto:</strong> <code data-slot="link"></code></p>
+        <p class="zk-sys">Puoi usare <code>/ messaggio</code> nel prompt per scrivere in chat senza passare il turno.</p>
+        <button type="button" class="zk-btn active" data-slot="copy">Copia link room</button>
+    </div>
+</template>
+
+<!-- Firebase SDK Modular (stessa versione di TheQuestForThePearlOfGaeta_2.html) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+    import {
+        getFirestore,
+        doc,
+        updateDoc,
+        collection,
+        onSnapshot,
+        runTransaction,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+    // =====================================================================
+    // CONFIGURAZIONE FIREBASE - PROGETTO: the-christmas-protocol
+    // Incolla i valori dalla Console Firebase:
+    // Impostazioni progetto -> Le tue app -> App Web (</>) -> firebaseConfig
+    // =====================================================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyAqvs5FzLNU89DMdYWX21wS711UEF8OPKo",
+        authDomain: "the-christmas-protocol.firebaseapp.com",
+        projectId: "the-christmas-protocol",
+        storageBucket: "the-christmas-protocol.firebasestorage.app",
+        messagingSenderId: "123167137755",
+        appId: "1:123167137755:web:d7f81bf59dd72638e051fe",
+        measurementId: "G-BQMSWXBHNF"
+    };
+
+    const isFirebaseConfigured = Boolean(
+        firebaseConfig.apiKey &&
+        !firebaseConfig.apiKey.startsWith("INSERISCI_") &&
+        firebaseConfig.messagingSenderId &&
+        !firebaseConfig.messagingSenderId.startsWith("INSERISCI_") &&
+        firebaseConfig.appId &&
+        !firebaseConfig.appId.startsWith("INSERISCI_")
+    );
+
+    let db = null;
+    if (isFirebaseConfigured) {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+    }
+
+    // =====================================================================
+    // INIEZIONE DATI TRAMITE LIQUID (niente fetch esterni)
+    // =====================================================================
+    const GAME_DATA = {{ site.data.TheChristmasProtocol | jsonify }};
+    const SITE_BASEURL = "{{ site.baseurl }}";
+
+    // Personaggi selezionabili
+    const CHARACTERS = {
+        chierica: {
+            id: "chierica",
+            icon: "🛡️",
+            name: "Nana Chierica",
+            role: "Manu · Benedizioni, enigmi e dialoghi"
+        },
+        ladro: {
+            id: "ladro",
+            icon: "🗡️",
+            name: "Umano Ladro",
+            role: "Miky · Esplorazione, oggetti e passaggi"
+        }
+    };
+
+    function otherCharacter(charId) {
+        return charId === "chierica" ? "ladro" : "chierica";
+    }
+
+    function charBadgeText(charId) {
+        const c = CHARACTERS[charId];
+        return c ? (c.icon + " " + c.name) : "Giocatore";
+    }
+
+    // Riferimenti DOM
+    const rootEl = document.getElementById("zork-root");
+    const menuScreenEl = document.getElementById("zk-menu-screen");
+    const gameScreenEl = document.getElementById("zk-game-screen");
+    const logEl = document.getElementById("zk-log");
+    const inputEl = document.getElementById("zk-input");
+
+    // Stato navigazione menu
+    let waitingCtx = null;
+    let resumeRoleCtx = null;
+    let multiPrefillCode = "";
+
+    function showMenuView(name, opts) {
+        const o = opts || {};
+        let activeBox = null;
+        menuScreenEl.querySelectorAll("[data-view]").forEach(box => {
+            const match = box.getAttribute("data-view") === name;
+            box.classList.toggle("zk-hidden", !match);
+            if (match) activeBox = box;
+        });
+        if (!activeBox) return;
+
+        const errEl = activeBox.querySelector("[data-error]");
+        if (errEl) errEl.textContent = o.error || "";
+
+        if (name === "main" && o.prefillCode !== undefined) {
+            document.getElementById("zk-m-resume-code").value = o.prefillCode;
+        } else if (name === "join") {
+            const input = document.getElementById("zk-m-room-code");
+            if (o.prefillCode !== undefined) input.value = o.prefillCode;
+            input.focus();
+        } else if (name === "status") {
+            document.getElementById("zk-status-text").textContent = o.status || "Caricamento...";
+        }
+    }
+
+    // Controllo compilazione Jekyll / Liquid
+    if (!GAME_DATA || typeof GAME_DATA !== "object" || !GAME_DATA.meta || !GAME_DATA.rooms) {
+        showMenuView("jekyll-error");
+        throw new Error("Dati Jekyll non compilati.");
+    }
+
+    document.getElementById("zk-page-title").textContent = GAME_DATA.meta.title || "Il Protocollo di Natale";
+    document.getElementById("zk-page-subtitle").textContent = GAME_DATA.meta.subtitle || "";
+
+    // =====================================================================
+    // PREFERENZE IN MEMORIA (zero salvataggio su disco/browser)
+    // =====================================================================
+    const prefs = { crt: true, instant: false };
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+        if (!audioEnabled) return null;
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => { });
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, endFreq) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        gain.gain.setValueAtTime(volume || 0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    function playSound(name) {
+        if (!audioEnabled || !name) return;
+        if (name === "move") {
+            playTone(320, 0.08, "triangle", 0.05, 420);
+        } else if (name === "take") {
+            playTone(580, 0.05, "square", 0.04, 820);
+        } else if (name === "checkpoint" || name === "victory") {
+            const notes = name === "victory"
+                ? [523, 659, 784, 1047, 784, 1047]
+                : [440, 554, 659, 880];
+            notes.forEach((f, i) => {
+                setTimeout(() => playTone(f, 0.14, "square", 0.05), i * 110);
+            });
+        } else if (name === "grue") {
+            playTone(130, 0.35, "sawtooth", 0.08, 45);
+            setTimeout(() => playTone(90, 0.28, "sawtooth", 0.07, 38), 160);
+        } else if (name === "error") {
+            playTone(180, 0.1, "sawtooth", 0.04, 120);
+        }
+    }
+
+    // =====================================================================
+    // NORMALIZZAZIONE & PARSER ITALIANO
+    // =====================================================================
+    const STOP_WORDS = new Set([
+        "il", "lo", "la", "l", "i", "gli", "le",
+        "un", "uno", "una",
+        "del", "dello", "della", "dei", "degli", "delle",
+        "di", "a", "da", "in", "con", "su", "per", "tra", "fra", "e", "ed", "o", "ma",
+        "al", "allo", "alla", "ai", "agli", "alle",
+        "nel", "nello", "nella", "nei", "negli", "nelle",
+        "sul", "sullo", "sulla", "sui", "sugli", "sulle",
+        "dal", "dallo", "dalla", "dai", "dagli", "dalle"
+    ]);
+
+    const DIR_MAP = {
+        "n": "nord", "nord": "nord",
+        "s": "sud", "sud": "sud",
+        "e": "est", "est": "est",
+        "o": "ovest", "ovest": "ovest", "w": "ovest",
+        "su": "su", "sopra": "su", "alto": "su", "sali": "su",
+        "giu": "giu", "sotto": "giu", "basso": "giu", "scendi": "giu",
+        "entra": "entra", "dentro": "entra",
+        "esci": "esci", "fuori": "esci"
+    };
+
+    const VERB_MAP = {
+        "guarda": "guarda", "osserva": "guarda", "g": "guarda", "l": "guarda",
+        "esamina": "esamina", "es": "esamina", "x": "esamina", "ispeziona": "esamina", "controlla": "esamina", "cerca": "esamina",
+        "prendi": "prendi", "raccogli": "prendi", "afferra": "prendi", "p": "prendi",
+        "lascia": "lascia", "posa": "lascia", "molla": "lascia",
+        "apri": "apri",
+        "chiudi": "chiudi",
+        "leggi": "leggi",
+        "usa": "usa",
+        "combina": "combina", "unisci": "combina", "mescola": "combina",
+        "accendi": "accendi",
+        "spegni": "spegni",
+        "parla": "parla", "chiedi": "parla", "rispondi": "parla",
+        "dai": "dai", "porgi": "dai", "mostra": "dai",
+        "spingi": "spingi", "tira": "spingi", "ruota": "spingi", "muovi": "spingi", "sposta": "spingi",
+        "alza": "spingi", "solleva": "spingi", "abbassa": "spingi", "gira": "spingi", "premi": "spingi", "schiaccia": "spingi", "bussa": "spingi", "tocca": "esamina",
+        "benedici": "benedici", "prega": "benedici", "incanta": "benedici",
+        "mangia": "mangia", "bevi": "mangia",
+        "indossa": "indossa",
+        "taglia": "taglia",
+        "timbra": "timbra",
+        "firma": "firma",
+        "lega": "lega",
+        "inventario": "inventario", "i": "inventario", "inv": "inventario",
+        "mappa": "mappa", "map": "mappa",
+        "indizio": "indizio", "aiuto": "indizio", "hint": "indizio",
+        "stato": "stato", "punti": "stato", "score": "stato",
+        "comandi": "comandi", "help": "comandi",
+        "continua": "continua",
+        "chat": "chat", "dici": "chat", "di": "chat",
+        "passa": "passa"
+    };
+
+    function norm(str) {
+        return String(str || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/['’`]/g, " ")
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function stripStops(normalized) {
+        return normalized
+            .split(" ")
+            .filter(w => w && !STOP_WORDS.has(w))
+            .join(" ");
+    }
+
+    function cloneState(obj) {
+        return JSON.parse(JSON.stringify(obj));
+    }
+
+    function padSeq(n) {
+        return String(n).padStart(6, "0");
+    }
+
+    function randomCode(prefix) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let suffix = "";
+        for (let i = 0; i < 4; i++) {
+            suffix += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return prefix + "-" + suffix;
+    }
+
+    function normalizeRoomCode(raw) {
+        return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    }
+
+    function buildShareUrl(code) {
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
+        if (code) url.searchParams.set("room", code);
+        return url.toString();
+    }
+
+    function syncBrowserUrl(code) {
+        try {
+            const url = new URL(window.location.href);
+            if (code) url.searchParams.set("room", code);
+            else url.searchParams.delete("room");
+            window.history.replaceState({}, "", url.toString());
+        } catch (_) { }
+    }
+
+    async function copyText(text) {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+        } catch (_) { }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) { }
+        ta.remove();
+        return ok;
+    }
+
+    // =====================================================================
+    // STATO SESSIONE & FIRESTORE
+    // =====================================================================
+    let currentRoomId = null;
+    let currentGameMeta = null;
+    let state = null;
+    let myRole = null; // "chierica" | "ladro"
+    let subscribedRunId = null;
+    let unsubGame = null;
+    let unsubLog = null;
+    let renderedLogIds = new Set();
+    let initialLogLoaded = false;
+    let isSubmitting = false;
+
+    let cmdHistory = [];
+    let historyIdx = -1;
+    let typewriterTimer = null;
+    let pendingInstantFlush = null;
+
+    function createInitialState() {
+        const roomItems = {};
+        Object.keys(GAME_DATA.rooms).forEach(rid => {
+            roomItems[rid] = Array.isArray(GAME_DATA.rooms[rid].items)
+                ? GAME_DATA.rooms[rid].items.slice()
+                : [];
+        });
+        const startRoom = GAME_DATA.meta.startRoom || Object.keys(GAME_DATA.rooms)[0];
+        return {
+            currentRoom: startRoom,
+            lastLitRoom: startRoom,
+            visited: {},
+            roomItems: roomItems,
+            inventory: [],
+            flags: {},
+            score: 0,
+            turns: 0,
+            darkTurns: 0,
+            hintLevel: 0,
+            lastHintKey: "",
+            firedTriggers: {},
+            achievements: [],
+            activeDialogue: null,
+            pendingCheckpoint: null,
+            unlockedExits: {},
+            gameOver: false,
+            victory: false
+        };
+    }
+
+    function detachListeners() {
+        if (unsubGame) { unsubGame(); unsubGame = null; }
+        if (unsubLog) { unsubLog(); unsubLog = null; }
+        subscribedRunId = null;
+        renderedLogIds = new Set();
+        initialLogLoaded = false;
+    }
+
+    function gameRefOf(roomId) {
+        return doc(db, "games", roomId);
+    }
+
+    function logColOf(roomId, runId) {
+        return collection(db, "games", roomId, "runs", String(runId), "log");
+    }
+
+    function logDocOf(roomId, runId, seq) {
+        return doc(db, "games", roomId, "runs", String(runId), "log", padSeq(seq));
+    }
+
+    // =====================================================================
+    // MOTORE DI GIOCO PURO (sicuro dentro runTransaction: zero DOM/audio)
+    // =====================================================================
+    function getRoomFromState(s, id) {
+        return GAME_DATA.rooms[id || s.currentRoom];
+    }
+
+    function hasLitLightInState(s) {
+        return s.inventory.some(id => {
+            const it = GAME_DATA.items[id];
+            return it && (it.providesLight || it.isLight) && (!it.litFlag || s.flags[it.litFlag]);
+        }) || !!s.flags["luce_accesa"];
+    }
+
+    function isRoomLitInState(s, room) {
+        return !room.dark || hasLitLightInState(s);
+    }
+
+    function getExitObj(room, dir) {
+        if (!room || !room.exits || !room.exits[dir]) return null;
+        const raw = room.exits[dir];
+        return typeof raw === "string" ? { to: raw } : raw;
+    }
+
+    function getAvailableExitsInState(s, room) {
+        const res = [];
+        if (!room || !room.exits) return res;
+        Object.keys(room.exits).forEach(dir => {
+            const ex = getExitObj(room, dir);
+            if (!ex) return;
+            if (ex.hiddenUnlessFlag && !s.flags[ex.hiddenUnlessFlag]) return;
+            res.push(dir);
+        });
+        return res;
+    }
+
+    function checkConditionsInState(s, cond) {
+        if (!cond || typeof cond !== "object") return true;
+        if (Array.isArray(cond.flags)) {
+            for (const f of cond.flags) if (!s.flags[f]) return false;
+        }
+        if (Array.isArray(cond.notFlags)) {
+            for (const f of cond.notFlags) if (s.flags[f]) return false;
+        }
+        if (Array.isArray(cond.hasItems)) {
+            for (const it of cond.hasItems) if (!s.inventory.includes(it)) return false;
+        }
+        if (Array.isArray(cond.notHasItems)) {
+            for (const it of cond.notHasItems) if (s.inventory.includes(it)) return false;
+        }
+        if (cond.inRoom && s.currentRoom !== cond.inRoom) return false;
+        if (typeof cond.lit === "boolean" && hasLitLightInState(s) !== cond.lit) return false;
+        if (typeof cond.minScore === "number" && s.score < cond.minScore) return false;
+        if (typeof cond.maxScore === "number" && s.score > cond.maxScore) return false;
+        if (cond.visited && !s.visited[cond.visited]) return false;
+        if (typeof cond.darkTurns === "number" && s.darkTurns < cond.darkTurns) return false;
+        return true;
+    }
+
+    function buildRoomEntry(s, roomId, isFirstVisit) {
+        const room = GAME_DATA.rooms[roomId];
+        if (!room) return null;
+        if (!isRoomLitInState(s, room)) {
+            return {
+                t: "room",
+                roomId: roomId,
+                dark: true,
+                title: "Buio assoluto",
+                desc: room.descDark || "È buio pesto. Non riesci a vedere un palmo dal naso. Forse dovresti accendere una luce prima che arrivi il Grue di Natale...",
+                hasImage: false,
+                itemsLine: "",
+                npcsLine: "",
+                exits: []
+            };
+        }
+        let desc = room.desc || "";
+        if (isFirstVisit && room.descFirst) {
+            desc = room.descFirst;
+        }
+        if (Array.isArray(room.descVariants)) {
+            for (const v of room.descVariants) {
+                if (checkConditionsInState(s, v.conditions)) {
+                    desc = v.text || desc;
+                }
+            }
+        }
+        const itemsHere = (s.roomItems[roomId] || []).filter(id => {
+            const it = GAME_DATA.items[id];
+            if (!it) return false;
+            if (it.hiddenUnlessFlag && !s.flags[it.hiddenUnlessFlag]) return false;
+            if (it.hideWhenFlag && s.flags[it.hideWhenFlag]) return false;
+            return true;
+        });
+        const npcsHere = (room.npcs || []).filter(id => {
+            const npc = GAME_DATA.npcs && GAME_DATA.npcs[id];
+            if (!npc) return false;
+            if (npc.hiddenUnlessFlag && !s.flags[npc.hiddenUnlessFlag]) return false;
+            return true;
+        });
+        return {
+            t: "room",
+            roomId: roomId,
+            dark: false,
+            title: room.title || roomId,
+            desc: desc,
+            hasImage: !!room.hasImage,
+            itemsLine: itemsHere.length ? ("Vedi qui: " + itemsHere.map(id => GAME_DATA.items[id].name).join(", ") + ".") : "",
+            npcsLine: npcsHere.length ? ("Presente: " + npcsHere.map(id => GAME_DATA.npcs[id].name).join(", ") + ".") : "",
+            exits: getAvailableExitsInState(s, room)
+        };
+    }
+
+    function matchesEntity(query, name, aliases) {
+        const q = stripStops(norm(query));
+        if (!q) return false;
+        const check = (candidate) => {
+            const nc = stripStops(norm(candidate));
+            if (!nc) return false;
+            if (nc === q) return true;
+            if (q.length < 2) return false;
+            return nc.includes(q);
+        };
+        if (check(name)) return true;
+        if (Array.isArray(aliases)) {
+            return aliases.some(a => check(a));
+        }
+        return false;
+    }
+
+    function findItemInScopeInState(s, query, scope) {
+        const pools = [];
+        if (scope === "inv" || scope === "all") pools.push({ ids: s.inventory, isRoom: false });
+        if (scope === "room" || scope === "all") pools.push({ ids: s.roomItems[s.currentRoom] || [], isRoom: true });
+        const roomLit = isRoomLitInState(s, getRoomFromState(s));
+        for (const pool of pools) {
+            if (pool.isRoom && !roomLit) continue;
+            for (const id of pool.ids) {
+                const it = GAME_DATA.items[id];
+                if (!it) continue;
+                if (pool.isRoom && it.hiddenUnlessFlag && !s.flags[it.hiddenUnlessFlag]) continue;
+                if (pool.isRoom && it.hideWhenFlag && s.flags[it.hideWhenFlag]) continue;
+                if (matchesEntity(query, it.name, it.aliases) || norm(id) === stripStops(norm(query))) {
+                    return id;
+                }
+            }
+        }
+        return null;
+    }
+
+    function findSceneryInRoomInState(s, query) {
+        const room = getRoomFromState(s);
+        if (!room || !isRoomLitInState(s, room) || !Array.isArray(room.scenery)) return null;
+        for (const sc of room.scenery) {
+            if (matchesEntity(query, sc.name || "", sc.aliases || [])) return sc;
+        }
+        return null;
+    }
+
+    function findNpcInRoomInState(s, query) {
+        const room = getRoomFromState(s);
+        if (!room || !isRoomLitInState(s, room) || !Array.isArray(room.npcs)) return null;
+        for (const id of room.npcs) {
+            const npc = GAME_DATA.npcs && GAME_DATA.npcs[id];
+            if (!npc) continue;
+            if (npc.hiddenUnlessFlag && !s.flags[npc.hiddenUnlessFlag]) continue;
+            if (matchesEntity(query, npc.name, npc.aliases) || norm(id) === stripStops(norm(query))) return id;
+        }
+        return null;
+    }
+
+    function createEnterRoomResult(s, roomId, silent) {
+        const entries = [];
+        const sounds = [];
+        const ctx = { s, entries, sounds };
+        moveToRoomPure(ctx, roomId, silent);
+        return { nextState: ctx.s, entries: ctx.entries, sounds: ctx.sounds };
+    }
+
+    function moveToRoomPure(ctx, roomId, silent) {
+        const s = ctx.s;
+        const room = GAME_DATA.rooms[roomId];
+        if (!room) return;
+        const firstVisit = !s.visited[roomId];
+        s.currentRoom = roomId;
+        s.visited[roomId] = true;
+        if (isRoomLitInState(s, room)) {
+            s.lastLitRoom = roomId;
+            s.darkTurns = 0;
+        }
+        if (!silent) ctx.sounds.push("move");
+        const entry = buildRoomEntry(s, roomId, firstVisit);
+        if (entry) ctx.entries.push(entry);
+
+        if (Array.isArray(room.triggers)) {
+            room.triggers.forEach((tr, idx) => {
+                if (tr.event !== "onEnter") return;
+                const key = roomId + ":onEnter:" + idx;
+                if (tr.once && s.firedTriggers[key]) return;
+                if (!checkConditionsInState(s, tr.conditions)) return;
+                if (tr.once) s.firedTriggers[key] = true;
+                if (tr.message) ctx.entries.push({ t: "text", text: tr.message });
+                applyEffectsPure(ctx, tr.effects);
+            });
+        }
+    }
+
+    function pushDialogueNodePure(ctx) {
+        const s = ctx.s;
+        if (!s.activeDialogue) return;
+        const npc = GAME_DATA.npcs[s.activeDialogue.npcId];
+        const node = npc && npc.dialogues && npc.dialogues[s.activeDialogue.nodeId];
+        if (!node) {
+            s.activeDialogue = null;
+            return;
+        }
+        const choices = (node.choices || []).filter(c => checkConditionsInState(s, c.conditions));
+        ctx.entries.push({
+            t: "dialogue",
+            npcName: npc.name,
+            text: node.text,
+            choices: choices.map(c => c.label)
+        });
+        if (!choices.length) {
+            s.activeDialogue = null;
+            if (node.effects) applyEffectsPure(ctx, node.effects);
+        }
+    }
+
+    function startDialoguePure(ctx, npcId, nodeId) {
+        const npc = GAME_DATA.npcs && GAME_DATA.npcs[npcId];
+        if (!npc || !npc.dialogues || !npc.dialogues[nodeId || "start"]) {
+            if (npc && npc.greeting) {
+                ctx.entries.push({ t: "text", text: npc.name + ': "' + npc.greeting + '"' });
+            }
+            return;
+        }
+        ctx.s.activeDialogue = { npcId: npcId, nodeId: nodeId || "start" };
+        pushDialogueNodePure(ctx);
+    }
+
+    function applyEffectsPure(ctx, effects) {
+        if (!effects || typeof effects !== "object") return;
+        const s = ctx.s;
+
+        if (effects.message) ctx.entries.push({ t: "text", text: effects.message });
+        if (effects.playSound) ctx.sounds.push(effects.playSound);
+
+        if (effects.addItem) {
+            const list = Array.isArray(effects.addItem) ? effects.addItem : [effects.addItem];
+            list.forEach(id => {
+                if (!s.inventory.includes(id)) {
+                    s.inventory.push(id);
+                    const it = GAME_DATA.items[id];
+                    if (it) ctx.entries.push({ t: "ok", text: "Hai ottenuto: " + it.name + "." });
+                }
+            });
+        }
+        if (effects.removeItem) {
+            const list = Array.isArray(effects.removeItem) ? effects.removeItem : [effects.removeItem];
+            list.forEach(id => {
+                s.inventory = s.inventory.filter(x => x !== id);
+                Object.keys(s.roomItems).forEach(rid => {
+                    s.roomItems[rid] = s.roomItems[rid].filter(x => x !== id);
+                });
+            });
+        }
+        if (effects.setFlag) {
+            const list = Array.isArray(effects.setFlag) ? effects.setFlag : [effects.setFlag];
+            list.forEach(f => { s.flags[f] = true; });
+        }
+        if (effects.unsetFlag) {
+            const list = Array.isArray(effects.unsetFlag) ? effects.unsetFlag : [effects.unsetFlag];
+            list.forEach(f => { delete s.flags[f]; });
+        }
+        if (typeof effects.addScore === "number" && effects.addScore !== 0) {
+            const max = (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000;
+            s.score = Math.max(0, Math.min(max, s.score + effects.addScore));
+            ctx.entries.push({ t: "ok", text: "+" + effects.addScore + " punti! (Totale: " + s.score + "/" + max + ")" });
+        }
+        if (effects.unlockExit) {
+            const ex = effects.unlockExit;
+            if (ex.room && ex.dir) s.unlockedExits[ex.room + ":" + ex.dir] = true;
+        }
+        if (effects.achievement && !s.achievements.includes(effects.achievement)) {
+            s.achievements.push(effects.achievement);
+            ctx.entries.push({ t: "ok", text: "🏆 Traguardo sbloccato: " + effects.achievement });
+        }
+        if (effects.moveTo && GAME_DATA.rooms[effects.moveTo]) {
+            moveToRoomPure(ctx, effects.moveTo, true);
+        }
+        if (effects.startDialogue) {
+            startDialoguePure(
+                ctx,
+                effects.startDialogue.npcId || effects.startDialogue,
+                effects.startDialogue.nodeId || "start"
+            );
+        }
+        if (effects.checkpoint && GAME_DATA.checkpoints && GAME_DATA.checkpoints[effects.checkpoint]) {
+            const cpId = effects.checkpoint;
+            const cp = GAME_DATA.checkpoints[cpId];
+            s.pendingCheckpoint = cpId;
+            ctx.sounds.push("checkpoint");
+            ctx.entries.push({
+                t: "checkpoint",
+                cpId: cpId,
+                code: cp.code || cpId,
+                title: cp.title || "",
+                ascii: cp.ascii || "",
+                text: cp.text || ""
+            });
+        }
+        if (effects.endGame) {
+            s.victory = true;
+            ctx.sounds.push("victory");
+            ctx.entries.push({
+                t: "victory",
+                score: s.score,
+                maxScore: (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000,
+                turns: s.turns
+            });
+        }
+    }
+
+    function tickDarknessPure(ctx) {
+        const s = ctx.s;
+        const room = getRoomFromState(s);
+        if (!room || isRoomLitInState(s, room)) {
+            s.darkTurns = 0;
+            return;
+        }
+        s.darkTurns += 1;
+        if (s.darkTurns === 1) {
+            ctx.entries.push({ t: "sys", text: "Nell'oscurità senti un fruscio di carta da regalo... Forse è il Grue di Natale." });
+        } else if (s.darkTurns === 2) {
+            ctx.sounds.push("grue");
+            ctx.entries.push({ t: "err", text: "GRRR... Due occhi gialli si accendono nel buio. Un altro turno così e il Grue di Natale ti risputerà fuori!" });
+        } else {
+            ctx.sounds.push("grue");
+            ctx.entries.push({ t: "err", text: "GNAM! Il Grue di Natale ti agguanta con un ringhio sarcastico: «Niente luce? Fuori dai miei pacchetti!» — E ti risputa nella stanza illuminata precedente." });
+            s.darkTurns = 0;
+            moveToRoomPure(ctx, s.lastLitRoom || GAME_DATA.meta.startRoom, true);
+        }
+    }
+
+    function handleMovePure(ctx, dir) {
+        const s = ctx.s;
+        const room = getRoomFromState(s);
+        const ex = getExitObj(room, dir);
+        if (!ex || (ex.hiddenUnlessFlag && !s.flags[ex.hiddenUnlessFlag])) {
+            ctx.sounds.push("error");
+            ctx.entries.push({ t: "err", text: "Non puoi andare in quella direzione." });
+            return false;
+        }
+        const unlockKey = s.currentRoom + ":" + dir;
+        if (ex.lockedFlag && !s.flags[ex.lockedFlag] && !s.unlockedExits[unlockKey]) {
+            ctx.sounds.push("error");
+            ctx.entries.push({ t: "err", text: ex.lockedMsg || "Quel passaggio è chiuso." });
+            return false;
+        }
+        if (ex.requireLitLight && !hasLitLightInState(s)) {
+            ctx.sounds.push("error");
+            ctx.entries.push({ t: "err", text: "È troppo buio per attraversare senza una luce accesa." });
+            return false;
+        }
+        s.turns += 1;
+        moveToRoomPure(ctx, ex.to, false);
+        tickDarknessPure(ctx);
+        return true;
+    }
+
+    function runEngineCommand(baseState, raw) {
+        const s = cloneState(baseState);
+        const entries = [];
+        const sounds = [];
+        const ctx = { s, entries, sounds };
+        const fullNorm = norm(raw);
+        let switchTurn = true;
+
+        // Dialogo attivo (resta sullo stesso giocatore finché non termina)
+        if (s.activeDialogue) {
+            if (fullNorm === "esci" || fullNorm === "basta" || fullNorm === "arrivederci") {
+                s.activeDialogue = null;
+                entries.push({ t: "sys", text: "Conversazione chiusa." });
+                return { nextState: s, entries, sounds, switchTurn: true };
+            }
+            const num = parseInt(fullNorm, 10);
+            const npc = GAME_DATA.npcs[s.activeDialogue.npcId];
+            const node = npc && npc.dialogues && npc.dialogues[s.activeDialogue.nodeId];
+            const choices = node ? (node.choices || []).filter(c => checkConditionsInState(s, c.conditions)) : [];
+            if (isNaN(num) || num < 1 || num > choices.length) {
+                entries.push({ t: "err", text: "Scegli un numero tra 1 e " + choices.length + " (o scrivi 'esci')." });
+                return { nextState: s, entries, sounds, switchTurn: false };
+            }
+            const choice = choices[num - 1];
+            if (choice.reply) entries.push({ t: "text", text: choice.reply });
+            if (choice.effects) applyEffectsPure(ctx, choice.effects);
+            if (choice.next && npc.dialogues[choice.next]) {
+                s.activeDialogue.nodeId = choice.next;
+                pushDialogueNodePure(ctx);
+                switchTurn = false;
+            } else {
+                s.activeDialogue = null;
+                switchTurn = true;
+            }
+            return { nextState: s, entries, sounds, switchTurn };
         }
 
-        // =====================================================================
-        // INIEZIONE DATI TRAMITE LIQUID (niente chiamate HTTP esterne né ES modules)
-        // =====================================================================
-        const GAME_DATA = {{ site.data.ZorkNatale2026 | jsonify }};
-        const SITE_BASEURL = "{{ site.baseurl }}";
-        const STORAGE_KEY = "zork_natale_2026_save_v1";
-        const PREFS_KEY = "zork_natale_2026_prefs_v1";
+        // Checkpoint in attesa di "continua"
+        if (s.pendingCheckpoint) {
+            if (fullNorm === "continua" || fullNorm === "avanti" || fullNorm === "ok") {
+                const cp = GAME_DATA.checkpoints[s.pendingCheckpoint];
+                s.pendingCheckpoint = null;
+                if (cp && cp.effects) applyEffectsPure(ctx, cp.effects);
+                return { nextState: s, entries, sounds, switchTurn: true };
+            }
+            entries.push({ t: "sys", text: "Digita 'continua' per chiudere la scheda del checkpoint." });
+            return { nextState: s, entries, sounds, switchTurn: false };
+        }
 
-        const logEl = document.getElementById("zk-log");
-        const inputEl = document.getElementById("zk-input");
-        const rootEl = document.getElementById("zork-root");
+        // Comandi globali / easter egg
+        if (GAME_DATA.globalCommands && typeof GAME_DATA.globalCommands === "object") {
+            const stripped = stripStops(fullNorm);
+            for (const key of Object.keys(GAME_DATA.globalCommands)) {
+                const nk = norm(key);
+                if (fullNorm === nk || stripped === stripStops(nk)) {
+                    const gc = GAME_DATA.globalCommands[key];
+                    if (typeof gc === "string") {
+                        entries.push({ t: "text", text: gc });
+                    } else if (gc && checkConditionsInState(s, gc.conditions)) {
+                        if (gc.message) entries.push({ t: "text", text: gc.message });
+                        if (gc.effects) applyEffectsPure(ctx, gc.effects);
+                    }
+                    s.turns += 1;
+                    return { nextState: s, entries, sounds, switchTurn: true };
+                }
+            }
+        }
 
-        // Controllo se Liquid non è stato compilato (apertura diretta file HTML)
-        if (!GAME_DATA || typeof GAME_DATA !== "object" || !GAME_DATA.meta || !GAME_DATA.rooms) {
-            logEl.innerHTML = [
-                '<div class="zk-entry zk-err">',
-                '<strong>Dati Jekyll non compilati.</strong><br>',
-                'Sembra che questo file sia stato aperto senza compilare Liquid.<br>',
-                'Avvia il server Jekyll locale (<code>bundle exec jekyll serve</code>) oppure apri la pagina tramite GitHub Pages / lo script di anteprima.',
-                '</div>'
-            ].join("");
-            inputEl.disabled = true;
+        // Direzione diretta
+        const tokens = fullNorm.split(" ");
+        if (tokens.length === 1 && DIR_MAP[tokens[0]]) {
+            const moved = handleMovePure(ctx, DIR_MAP[tokens[0]]);
+            return { nextState: s, entries, sounds, switchTurn: moved };
+        }
+
+        const rawVerb = VERB_MAP[tokens[0]] || tokens[0];
+        const rest = tokens.slice(1).join(" ");
+        const cleanTarget = stripStops(rest);
+        const firstVerb = (rawVerb === "guarda" && cleanTarget) ? "esamina" : rawVerb;
+
+        // 1. Trigger custom stanza
+        const room = getRoomFromState(s);
+        if (room && Array.isArray(room.triggers)) {
+            for (let i = 0; i < room.triggers.length; i++) {
+                const tr = room.triggers[i];
+                if (!tr.verb || tr.event === "onEnter") continue;
+                const trVerb = VERB_MAP[norm(tr.verb)] || norm(tr.verb);
+                if (trVerb !== firstVerb) continue;
+                if (tr.target && !matchesEntity(cleanTarget, tr.target, tr.aliases)) continue;
+                const key = s.currentRoom + ":tr:" + i;
+                if (tr.once && s.firedTriggers[key]) continue;
+                if (!checkConditionsInState(s, tr.conditions)) continue;
+                if (tr.once) s.firedTriggers[key] = true;
+                s.turns += 1;
+                if (tr.message) entries.push({ t: "text", text: tr.message });
+                applyEffectsPure(ctx, tr.effects);
+                return { nextState: s, entries, sounds, switchTurn: !s.activeDialogue };
+            }
+        }
+
+        // 2. Recipes dichiarative
+        if (Array.isArray(GAME_DATA.recipes)) {
+            for (const rec of GAME_DATA.recipes) {
+                if (rec.verb) {
+                    const rv = VERB_MAP[norm(rec.verb)] || norm(rec.verb);
+                    if (rv !== firstVerb) continue;
+                    if (rec.target && !matchesEntity(cleanTarget, rec.target, rec.aliases)) continue;
+                } else if (rec.itemA && rec.itemB) {
+                    if (firstVerb !== "combina" && firstVerb !== "usa") continue;
+                    const itA = GAME_DATA.items[rec.itemA];
+                    const itB = GAME_DATA.items[rec.itemB];
+                    if (!itA || !itB) continue;
+                    const parts = cleanTarget.split(" ");
+                    const matchA = matchesEntity(cleanTarget, itA.name, itA.aliases) || parts.some(p => matchesEntity(p, itA.name, itA.aliases));
+                    const matchB = matchesEntity(cleanTarget, itB.name, itB.aliases) || parts.some(p => matchesEntity(p, itB.name, itB.aliases));
+                    if (!(matchA && matchB)) continue;
+                    if (!s.inventory.includes(rec.itemA) || !s.inventory.includes(rec.itemB)) continue;
+                } else {
+                    continue;
+                }
+                if (!checkConditionsInState(s, rec.conditions)) continue;
+                s.turns += 1;
+                if (rec.message) entries.push({ t: "text", text: rec.message });
+                applyEffectsPure(ctx, rec.effects);
+                return { nextState: s, entries, sounds, switchTurn: !s.activeDialogue };
+            }
+        }
+
+        // 3. Comandi standard
+        switch (firstVerb) {
+            case "esamina": {
+                if (!cleanTarget) {
+                    const entry = buildRoomEntry(s, s.currentRoom, false);
+                    if (entry) entries.push(entry);
+                    switchTurn = false;
+                } else {
+                    const itemId = findItemInScopeInState(s, cleanTarget, "all");
+                    if (itemId) {
+                        entries.push({ t: "text", text: GAME_DATA.items[itemId].desc || "Niente di particolare." });
+                    } else if (!isRoomLitInState(s, room)) {
+                        entries.push({ t: "err", text: 'È troppo buio per distinguere "' + cleanTarget + '". Accendi prima una luce!' });
+                        switchTurn = false;
+                    } else {
+                        const sc = findSceneryInRoomInState(s, cleanTarget);
+                        if (sc) {
+                            entries.push({ t: "text", text: sc.desc || "Niente di speciale." });
+                        } else {
+                            const npcId = findNpcInRoomInState(s, cleanTarget);
+                            if (npcId) entries.push({ t: "text", text: GAME_DATA.npcs[npcId].desc || "Ti osserva con aria natalizia." });
+                            else {
+                                entries.push({ t: "err", text: 'Non vedi nulla chiamato "' + cleanTarget + '" qui.' });
+                                switchTurn = false;
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case "prendi": {
+                if (!cleanTarget) {
+                    entries.push({ t: "err", text: "Cosa vuoi prendere?" });
+                    switchTurn = false;
+                } else if (!isRoomLitInState(s, room)) {
+                    entries.push({ t: "err", text: "È troppo buio per cercare oggetti qui! Accendi prima una luce." });
+                    switchTurn = false;
+                } else {
+                    const itemId = findItemInScopeInState(s, cleanTarget, "room");
+                    if (!itemId) {
+                        entries.push({ t: "err", text: 'Non vedi "' + cleanTarget + '" qui da prendere.' });
+                        switchTurn = false;
+                    } else {
+                        const it = GAME_DATA.items[itemId];
+                        if (it.takeable === false) {
+                            entries.push({ t: "err", text: it.cantTakeMsg || it.fixedMsg || "Non puoi prenderlo." });
+                            switchTurn = false;
+                        } else {
+                            s.roomItems[s.currentRoom] = s.roomItems[s.currentRoom].filter(id => id !== itemId);
+                            s.inventory.push(itemId);
+                            sounds.push("take");
+                            entries.push({ t: "ok", text: "Preso: " + it.name + "." });
+                        }
+                    }
+                }
+                break;
+            }
+            case "lascia": {
+                if (!cleanTarget) {
+                    entries.push({ t: "err", text: "Cosa vuoi lasciare?" });
+                    switchTurn = false;
+                } else {
+                    const itemId = findItemInScopeInState(s, cleanTarget, "inv");
+                    if (!itemId) {
+                        entries.push({ t: "err", text: 'Non hai "' + cleanTarget + '" nell\'inventario.' });
+                        switchTurn = false;
+                    } else {
+                        s.inventory = s.inventory.filter(id => id !== itemId);
+                        s.roomItems[s.currentRoom].push(itemId);
+                        entries.push({ t: "sys", text: "Hai posato: " + GAME_DATA.items[itemId].name + "." });
+                    }
+                }
+                break;
+            }
+            case "leggi": {
+                if (!cleanTarget) {
+                    entries.push({ t: "err", text: "Cosa vuoi leggere?" });
+                    switchTurn = false;
+                } else {
+                    const itemId = findItemInScopeInState(s, cleanTarget, "all");
+                    if (!itemId) {
+                        entries.push({ t: "err", text: 'Non trovi nulla da leggere chiamato "' + cleanTarget + '".' });
+                        switchTurn = false;
+                    } else {
+                        const it = GAME_DATA.items[itemId];
+                        if (!it.readableText) {
+                            entries.push({ t: "err", text: "Non c'è nulla di scritto su " + it.name + "." });
+                            switchTurn = false;
+                        } else {
+                            entries.push({ t: "text", text: it.readableText });
+                        }
+                    }
+                }
+                break;
+            }
+            case "parla": {
+                const npcId = cleanTarget ? findNpcInRoomInState(s, cleanTarget) : (room && room.npcs && room.npcs[0]);
+                if (!npcId) {
+                    entries.push({ t: "err", text: "Non c'è nessuno qui con cui parlare." });
+                    switchTurn = false;
+                } else {
+                    startDialoguePure(ctx, npcId, "start");
+                    switchTurn = false;
+                }
+                break;
+            }
+            case "vai": {
+                if (DIR_MAP[cleanTarget]) {
+                    const moved = handleMovePure(ctx, DIR_MAP[cleanTarget]);
+                    return { nextState: s, entries, sounds, switchTurn: moved };
+                }
+                entries.push({ t: "err", text: "Non capisco in che direzione vuoi andare." });
+                return { nextState: s, entries, sounds, switchTurn: false };
+            }
+            default: {
+                if (DIR_MAP[firstVerb]) {
+                    const moved = handleMovePure(ctx, DIR_MAP[firstVerb]);
+                    return { nextState: s, entries, sounds, switchTurn: moved };
+                }
+                sounds.push("error");
+                entries.push({ t: "err", text: "Non capisco questo comando. Prova con 'comandi' o 'indizio'." });
+                switchTurn = false;
+                break;
+            }
+        }
+
+        if (switchTurn) {
+            s.turns += 1;
+            tickDarknessPure(ctx);
+        }
+        return { nextState: s, entries, sounds, switchTurn };
+    }
+
+    // =====================================================================
+    // RENDERING DEL LOG (API DOM native + <template>, zero innerHTML)
+    // =====================================================================
+    function scrollLog() {
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function flushTypewriter() {
+        if (pendingInstantFlush) {
+            const fn = pendingInstantFlush;
+            pendingInstantFlush = null;
+            fn();
+        }
+    }
+
+    logEl.addEventListener("click", flushTypewriter);
+
+    function setTextWithBreaks(el, text) {
+        el.replaceChildren();
+        const lines = String(text || "").split("\n");
+        lines.forEach((line, i) => {
+            if (i > 0) el.appendChild(document.createElement("br"));
+            el.appendChild(document.createTextNode(line));
+        });
+    }
+
+    function appendNode(node, cls) {
+        flushTypewriter();
+        if (cls) node.classList.add(...cls.split(/\s+/).filter(Boolean));
+        logEl.appendChild(node);
+        scrollLog();
+        return node;
+    }
+
+    function appendCmd(text) {
+        const div = document.createElement("div");
+        div.className = "zk-entry zk-cmd";
+        div.textContent = "> " + text;
+        return appendNode(div);
+    }
+
+    function appendRoomHeader(title, imgSrc) {
+        const frag = document.getElementById("zk-tpl-room").content.cloneNode(true);
+        frag.querySelector('[data-slot="title"]').textContent = title;
+        const img = frag.querySelector('[data-slot="img"]');
+        if (imgSrc) {
+            img.src = imgSrc;
+            img.alt = title;
+            img.classList.remove("zk-hidden");
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "zk-entry";
+        wrap.appendChild(frag);
+        appendNode(wrap);
+    }
+
+    function printText(text, cls, useTypewriter) {
+        const plain = String(text || "");
+        const div = document.createElement("div");
+        div.className = "zk-entry " + (cls ? cls + " " : "") + "giustificato";
+
+        if (!useTypewriter || prefs.instant || plain.length > 500) {
+            setTextWithBreaks(div, plain);
+            return appendNode(div);
+        }
+
+        flushTypewriter();
+        logEl.appendChild(div);
+        let i = 0;
+        const step = Math.max(2, Math.ceil(plain.length / 45));
+        const finish = () => {
+            if (typewriterTimer) {
+                clearInterval(typewriterTimer);
+                typewriterTimer = null;
+            }
+            setTextWithBreaks(div, plain);
+            scrollLog();
+        };
+        pendingInstantFlush = finish;
+        typewriterTimer = setInterval(() => {
+            i += step;
+            if (i >= plain.length) {
+                pendingInstantFlush = null;
+                finish();
+                return;
+            }
+            setTextWithBreaks(div, plain.slice(0, i));
+            scrollLog();
+        }, 16);
+        return div;
+    }
+
+    function printSys(msg) { printText(msg, "zk-sys", false); }
+    function printErr(msg) { printText(msg, "zk-err", false); }
+
+    function renderLogEntry(item, animate) {
+        if (!item || !item.t) return;
+
+        if (item.t === "room") {
+            if (item.dark) {
+                appendRoomHeader("Buio assoluto", null);
+                printText(item.desc, "", animate);
+                return;
+            }
+            const imgSrc = item.hasImage
+                ? SITE_BASEURL + "/public/TheChristmasProtocol/" + encodeURIComponent(item.roomId) + ".jpeg"
+                : null;
+            appendRoomHeader(item.title, imgSrc);
+            printText(item.desc, "", animate);
+            if (item.itemsLine) printText(item.itemsLine, "zk-sys", false);
+            if (item.npcsLine) printText(item.npcsLine, "zk-sys", false);
+            if (Array.isArray(item.exits) && item.exits.length) {
+                const div = document.createElement("div");
+                div.className = "zk-entry zk-exits-line";
+                div.append("Uscite: ");
+                const strong = document.createElement("strong");
+                strong.textContent = item.exits.join(", ").toUpperCase();
+                div.appendChild(strong);
+                appendNode(div);
+            }
             return;
         }
 
-        // =====================================================================
-        // PREFERENZE UI (CRT, testo istantaneo, audio)
-        // =====================================================================
-        let prefs = { crt: true, instant: false };
-        try {
-            const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
-            if (savedPrefs && typeof savedPrefs === "object") {
-                if (typeof savedPrefs.crt === "boolean") prefs.crt = savedPrefs.crt;
-                if (typeof savedPrefs.instant === "boolean") prefs.instant = savedPrefs.instant;
+        if (item.t === "checkpoint") {
+            const frag = document.getElementById("zk-tpl-checkpoint").content.cloneNode(true);
+            frag.querySelector('[data-slot="heading"]').textContent = "[" + (item.code || item.cpId) + "] " + (item.title || "");
+            const pre = frag.querySelector('[data-slot="ascii"]');
+            if (item.ascii) {
+                pre.textContent = item.ascii;
+                pre.classList.remove("zk-hidden");
             }
-        } catch (_) { }
-
-        let audioEnabled = true;
-        let audioCtx = null;
-
-        function savePrefs() {
-            try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) { }
+            setTextWithBreaks(frag.querySelector('[data-slot="text"]'), item.text || "");
+            const wrap = document.createElement("div");
+            wrap.className = "zk-entry";
+            wrap.appendChild(frag);
+            appendNode(wrap);
+            return;
         }
 
-        function applyPrefs() {
-            rootEl.classList.toggle("zk-scanlines", !!prefs.crt);
-        }
-
-        // =====================================================================
-        // AUDIO PROCEDURALE INLINE (Web Audio API, parte spento)
-        // =====================================================================
-        function ensureAudio() {
-            if (!audioEnabled) return null;
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return null;
-                audioCtx = new Ctx();
-            }
-            if (audioCtx.state === "suspended") {
-                audioCtx.resume().catch(() => { });
-            }
-            return audioCtx;
-        }
-
-        function playTone(freq, duration, type, volume, endFreq) {
-            const ctx = ensureAudio();
-            if (!ctx) return;
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type || "sine";
-            osc.frequency.setValueAtTime(freq, now);
-            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-            gain.gain.setValueAtTime(volume || 0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + duration + 0.02);
-        }
-
-        function playSound(name) {
-            if (!audioEnabled || !name) return;
-            if (name === "move") {
-                playTone(320, 0.08, "triangle", 0.05, 420);
-            } else if (name === "take") {
-                playTone(580, 0.05, "square", 0.04, 820);
-            } else if (name === "checkpoint" || name === "victory") {
-                const notes = name === "victory"
-                    ? [523, 659, 784, 1047, 784, 1047]
-                    : [440, 554, 659, 880];
-                notes.forEach((f, i) => {
-                    setTimeout(() => playTone(f, 0.14, "square", 0.05), i * 110);
-                });
-            } else if (name === "grue") {
-                playTone(130, 0.35, "sawtooth", 0.08, 45);
-                setTimeout(() => playTone(90, 0.28, "sawtooth", 0.07, 38), 160);
-            } else if (name === "error") {
-                playTone(180, 0.1, "sawtooth", 0.04, 120);
-            }
-        }
-
-        // =====================================================================
-        // NORMALIZZAZIONE & PARSER ITALIANO
-        // =====================================================================
-        const STOP_WORDS = new Set([
-            "il", "lo", "la", "l", "i", "gli", "le",
-            "un", "uno", "una",
-            "del", "dello", "della", "dei", "degli", "delle",
-            "di", "a", "da", "in", "con", "su", "per", "tra", "fra", "e", "ed", "o", "ma",
-            "al", "allo", "alla", "ai", "agli", "alle",
-            "nel", "nello", "nella", "nei", "negli", "nelle",
-            "sul", "sullo", "sulla", "sui", "sugli", "sulle",
-            "dal", "dallo", "dalla", "dai", "dagli", "dalle"
-        ]);
-
-        const DIR_MAP = {
-            "n": "nord", "nord": "nord",
-            "s": "sud", "sud": "sud",
-            "e": "est", "est": "est",
-            "o": "ovest", "ovest": "ovest", "w": "ovest",
-            "su": "su", "sopra": "su", "alto": "su", "sali": "su",
-            "giu": "giu", "sotto": "giu", "basso": "giu", "scendi": "giu",
-            "entra": "entra", "dentro": "entra",
-            "esci": "esci", "fuori": "esci"
-        };
-
-        const VERB_MAP = {
-            "guarda": "guarda", "osserva": "guarda", "g": "guarda", "l": "guarda",
-            "esamina": "esamina", "es": "esamina", "x": "esamina", "ispeziona": "esamina", "controlla": "esamina", "cerca": "esamina",
-            "prendi": "prendi", "raccogli": "prendi", "afferra": "prendi", "p": "prendi",
-            "lascia": "lascia", "posa": "lascia", "molla": "lascia",
-            "apri": "apri",
-            "chiudi": "chiudi",
-            "leggi": "leggi",
-            "usa": "usa",
-            "combina": "combina", "unisci": "combina", "mescola": "combina",
-            "accendi": "accendi",
-            "spegni": "spegni",
-            "parla": "parla", "chiedi": "parla", "rispondi": "parla",
-            "dai": "dai", "porgi": "dai", "mostra": "dai",
-            "spingi": "spingi", "tira": "spingi", "ruota": "spingi", "muovi": "spingi", "sposta": "spingi",
-            "alza": "spingi", "solleva": "spingi", "abbassa": "spingi", "gira": "spingi", "premi": "spingi", "schiaccia": "spingi", "bussa": "spingi", "tocca": "esamina",
-            "benedici": "benedici", "prega": "benedici", "incanta": "benedici",
-            "mangia": "mangia", "bevi": "mangia",
-            "indossa": "indossa",
-            "taglia": "taglia",
-            "timbra": "timbra",
-            "firma": "firma",
-            "lega": "lega",
-            "inventario": "inventario", "i": "inventario", "inv": "inventario",
-            "mappa": "mappa", "map": "mappa",
-            "indizio": "indizio", "aiuto": "indizio", "hint": "indizio",
-            "stato": "stato", "punti": "stato", "score": "stato",
-            "comandi": "comandi", "help": "comandi",
-            "continua": "continua",
-            "salva": "salva",
-            "carica": "carica"
-        };
-
-        function norm(str) {
-            return String(str || "")
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/['’`]/g, " ")
-                .replace(/[^a-z0-9\s]/g, " ")
-                .replace(/\s+/g, " ")
-                .trim();
-        }
-
-        function stripStops(normalized) {
-            return normalized
-                .split(" ")
-                .filter(w => w && !STOP_WORDS.has(w))
-                .join(" ");
-        }
-
-        function escapeHtml(s) {
-            return String(s || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        // =====================================================================
-        // STATO DI GIOCO
-        // =====================================================================
-        let state = null;
-        let cmdHistory = [];
-        let historyIdx = -1;
-        let typewriterTimer = null;
-        let pendingInstantFlush = null;
-
-        function createInitialState() {
-            const roomItems = {};
-            Object.keys(GAME_DATA.rooms).forEach(rid => {
-                roomItems[rid] = Array.isArray(GAME_DATA.rooms[rid].items)
-                    ? GAME_DATA.rooms[rid].items.slice()
-                    : [];
-            });
-            const startRoom = GAME_DATA.meta.startRoom || Object.keys(GAME_DATA.rooms)[0];
-            return {
-                currentRoom: startRoom,
-                lastLitRoom: startRoom,
-                visited: {},
-                roomItems: roomItems,
-                inventory: [],
-                flags: {},
-                score: 0,
-                turns: 0,
-                darkTurns: 0,
-                hintLevel: 0,
-                lastHintKey: "",
-                firedTriggers: {},
-                achievements: [],
-                activeDialogue: null, // { npcId, nodeId }
-                pendingCheckpoint: null, // checkpointId
-                unlockedExits: {}, // "roomId:dir" -> true
-                gameOver: false,
-                victory: false
-            };
-        }
-
-        function saveGame(silent) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                if (!silent) printSys("Partita salvata nel browser.");
-            } catch (e) {
-                if (!silent) printErr("Impossibile salvare: " + e.message);
-            }
-        }
-
-        function loadGame() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return false;
-                const parsed = JSON.parse(raw);
-                if (!parsed || !parsed.currentRoom || !GAME_DATA.rooms[parsed.currentRoom]) return false;
-                state = parsed;
-                return true;
-            } catch (_) {
-                return false;
-            }
-        }
-
-        // =====================================================================
-        // OUTPUT & TYPEWRITER VELOCE
-        // =====================================================================
-        function scrollLog() {
-            logEl.scrollTop = logEl.scrollHeight;
-        }
-
-        function flushTypewriter() {
-            if (pendingInstantFlush) {
-                const fn = pendingInstantFlush;
-                pendingInstantFlush = null;
-                fn();
-            }
-        }
-
-        logEl.addEventListener("click", flushTypewriter);
-
-        function appendHtml(html, cls) {
-            flushTypewriter();
-            const div = document.createElement("div");
-            div.className = "zk-entry" + (cls ? " " + cls : "");
-            div.innerHTML = html;
-            logEl.appendChild(div);
-            scrollLog();
-            return div;
-        }
-
-        function printText(text, cls, useTypewriter) {
-            const safe = escapeHtml(text).replace(/\n/g, "<br>");
-            const finalCls = (cls ? cls + " " : "") + "giustificato";
-            if (!useTypewriter || prefs.instant || safe.length > 500) {
-                return appendHtml(safe, finalCls);
-            }
-            flushTypewriter();
-            const div = document.createElement("div");
-            div.className = "zk-entry " + finalCls;
-            logEl.appendChild(div);
-            let i = 0;
-            const plain = String(text);
-            const step = Math.max(2, Math.ceil(plain.length / 45));
-            const finish = () => {
-                if (typewriterTimer) {
-                    clearInterval(typewriterTimer);
-                    typewriterTimer = null;
-                }
-                div.innerHTML = safe;
-                scrollLog();
-            };
-            pendingInstantFlush = finish;
-            typewriterTimer = setInterval(() => {
-                i += step;
-                if (i >= plain.length) {
-                    pendingInstantFlush = null;
-                    finish();
-                    return;
-                }
-                div.innerHTML = escapeHtml(plain.slice(0, i)).replace(/\n/g, "<br>");
-                scrollLog();
-            }, 16);
-            return div;
-        }
-
-        function printSys(msg) { printText(msg, "zk-sys", false); }
-        function printErr(msg) { printText(msg, "zk-err", false); }
-        function printOk(msg) { printText(msg, "zk-ok", true); }
-
-        // =====================================================================
-        // CONDIZIONI & EFFETTI DICHIARATIVI
-        // =====================================================================
-        function hasLitLight() {
-            return state.inventory.some(id => {
-                const it = GAME_DATA.items[id];
-                return it && (it.providesLight || it.isLight) && (!it.litFlag || state.flags[it.litFlag]);
-            }) || !!state.flags["luce_accesa"];
-        }
-
-        function checkConditions(cond) {
-            if (!cond || typeof cond !== "object") return true;
-            if (Array.isArray(cond.flags)) {
-                for (const f of cond.flags) if (!state.flags[f]) return false;
-            }
-            if (Array.isArray(cond.notFlags)) {
-                for (const f of cond.notFlags) if (state.flags[f]) return false;
-            }
-            if (Array.isArray(cond.hasItems)) {
-                for (const it of cond.hasItems) if (!state.inventory.includes(it)) return false;
-            }
-            if (Array.isArray(cond.notHasItems)) {
-                for (const it of cond.notHasItems) if (state.inventory.includes(it)) return false;
-            }
-            if (cond.inRoom && state.currentRoom !== cond.inRoom) return false;
-            if (typeof cond.lit === "boolean" && hasLitLight() !== cond.lit) return false;
-            if (typeof cond.minScore === "number" && state.score < cond.minScore) return false;
-            if (typeof cond.maxScore === "number" && state.score > cond.maxScore) return false;
-            if (cond.visited && !state.visited[cond.visited]) return false;
-            if (typeof cond.darkTurns === "number" && state.darkTurns < cond.darkTurns) return false;
-            return true;
-        }
-
-        function applyEffects(effects) {
-            if (!effects || typeof effects !== "object") return;
-
-            if (effects.message) {
-                printText(effects.message, "", true);
-            }
-            if (effects.playSound) {
-                playSound(effects.playSound);
-            }
-            if (effects.addItem) {
-                const list = Array.isArray(effects.addItem) ? effects.addItem : [effects.addItem];
-                list.forEach(id => {
-                    if (!state.inventory.includes(id)) {
-                        state.inventory.push(id);
-                        const it = GAME_DATA.items[id];
-                        if (it) printOk("Hai ottenuto: " + it.name + ".");
-                    }
-                });
-            }
-            if (effects.removeItem) {
-                const list = Array.isArray(effects.removeItem) ? effects.removeItem : [effects.removeItem];
-                list.forEach(id => {
-                    state.inventory = state.inventory.filter(x => x !== id);
-                    Object.keys(state.roomItems).forEach(rid => {
-                        state.roomItems[rid] = state.roomItems[rid].filter(x => x !== id);
-                    });
-                });
-            }
-            if (effects.setFlag) {
-                const list = Array.isArray(effects.setFlag) ? effects.setFlag : [effects.setFlag];
-                list.forEach(f => { state.flags[f] = true; });
-            }
-            if (effects.unsetFlag) {
-                const list = Array.isArray(effects.unsetFlag) ? effects.unsetFlag : [effects.unsetFlag];
-                list.forEach(f => { delete state.flags[f]; });
-            }
-            if (typeof effects.addScore === "number" && effects.addScore !== 0) {
-                const max = (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000;
-                state.score = Math.max(0, Math.min(max, state.score + effects.addScore));
-                printOk("+" + effects.addScore + " punti! (Totale: " + state.score + "/" + max + ")");
-            }
-            if (effects.unlockExit) {
-                const ex = effects.unlockExit;
-                if (ex.room && ex.dir) {
-                    state.unlockedExits[ex.room + ":" + ex.dir] = true;
-                }
-            }
-            if (effects.achievement) {
-                if (!state.achievements.includes(effects.achievement)) {
-                    state.achievements.push(effects.achievement);
-                    printOk("🏆 Traguardo sbloccato: " + effects.achievement);
-                }
-            }
-            if (effects.moveTo && GAME_DATA.rooms[effects.moveTo]) {
-                moveToRoom(effects.moveTo, true);
-            }
-            if (effects.startDialogue) {
-                startDialogue(effects.startDialogue.npcId || effects.startDialogue, effects.startDialogue.nodeId || "start");
-            }
-            if (effects.checkpoint && GAME_DATA.checkpoints && GAME_DATA.checkpoints[effects.checkpoint]) {
-                showCheckpoint(effects.checkpoint);
-            }
-            if (effects.endGame) {
-                state.victory = true;
-                playSound("victory");
-                renderVictoryFinale();
-            }
-        }
-
-        // =====================================================================
-        // RENDER STANZA, CHECKPOINT, FINALE
-        // =====================================================================
-        function getRoom(id) {
-            return GAME_DATA.rooms[id || state.currentRoom];
-        }
-
-        function isRoomLit(room) {
-            return !room.dark || hasLitLight();
-        }
-
-        function getExitObj(room, dir) {
-            if (!room || !room.exits || !room.exits[dir]) return null;
-            const raw = room.exits[dir];
-            return typeof raw === "string" ? { to: raw } : raw;
-        }
-
-        function getAvailableExits(room) {
-            const res = [];
-            if (!room || !room.exits) return res;
-            Object.keys(room.exits).forEach(dir => {
-                const ex = getExitObj(room, dir);
-                if (!ex) return;
-                if (ex.hiddenUnlessFlag && !state.flags[ex.hiddenUnlessFlag]) return;
-                res.push(dir);
-            });
-            return res;
-        }
-
-        function updateHUD() {
-            const room = getRoom();
-            const max = (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000;
-            document.getElementById("zk-hud-room").textContent = room ? (isRoomLit(room) ? room.title : "Buio pesto") : "-";
-            document.getElementById("zk-hud-act").textContent = room && room.act ? room.act : 1;
-            document.getElementById("zk-hud-score").textContent = state.score + "/" + max;
-            document.getElementById("zk-hud-turns").textContent = state.turns;
-
-            // Aggiorna tastierina direzioni
-            const avail = room && isRoomLit(room) ? getAvailableExits(room) : [];
-            document.querySelectorAll("#zk-keypad [data-dir]").forEach(btn => {
-                const d = btn.getAttribute("data-dir");
-                const ok = avail.includes(d);
-                btn.classList.toggle("zk-dir-avail", ok);
-                btn.disabled = !ok;
-            });
-        }
-
-        function renderRoom(isFirstVisit) {
-            const room = getRoom();
-            if (!room) return;
-
-            if (!isRoomLit(room)) {
-                appendHtml('<div class="zk-room-title">Buio assoluto</div>');
-                printText(room.descDark || "È buio pesto. Non riesci a vedere un palmo dal naso. Forse dovresti accendere una luce prima che arrivi il Grue di Natale...", "", true);
-                updateHUD();
-                return;
-            }
-
-            let html = '<div class="zk-room-title">' + escapeHtml(room.title) + '</div>';
-            if (room.hasImage) {
-                html += '<img class="zk-room-img" src="' + SITE_BASEURL + '/public/ZorkNatale2026/' + encodeURIComponent(state.currentRoom) + '.jpeg" alt="' + escapeHtml(room.title) + '">';
-            }
-            appendHtml(html);
-
-            let desc = room.desc || "";
-            if (isFirstVisit && room.descFirst) {
-                desc = room.descFirst;
-            }
-            if (Array.isArray(room.descVariants)) {
-                for (const v of room.descVariants) {
-                    if (checkConditions(v.conditions)) {
-                        desc = v.text || desc;
-                    }
-                }
-            }
-            printText(desc, "", true);
-
-            // Oggetti visibili nella stanza
-            const itemsHere = (state.roomItems[state.currentRoom] || []).filter(id => {
-                const it = GAME_DATA.items[id];
-                if (!it) return false;
-                if (it.hiddenUnlessFlag && !state.flags[it.hiddenUnlessFlag]) return false;
-                if (it.hideWhenFlag && state.flags[it.hideWhenFlag]) return false;
-                return true;
-            });
-            if (itemsHere.length) {
-                const names = itemsHere.map(id => GAME_DATA.items[id].name).join(", ");
-                printText("Vedi qui: " + names + ".", "zk-sys", false);
-            }
-
-            // NPC presenti
-            const npcsHere = (room.npcs || []).filter(id => {
-                const npc = GAME_DATA.npcs && GAME_DATA.npcs[id];
-                if (!npc) return false;
-                if (npc.hiddenUnlessFlag && !state.flags[npc.hiddenUnlessFlag]) return false;
-                return true;
-            });
-            if (npcsHere.length) {
-                const names = npcsHere.map(id => GAME_DATA.npcs[id].name).join(", ");
-                printText("Presente: " + names + ".", "zk-sys", false);
-            }
-
-            // Uscite
-            const exits = getAvailableExits(room);
-            if (exits.length) {
-                appendHtml('<div class="zk-exits-line">Uscite: <strong>' + exits.join(", ").toUpperCase() + '</strong></div>');
-            }
-            updateHUD();
-        }
-
-        function moveToRoom(roomId, silent) {
-            const room = GAME_DATA.rooms[roomId];
-            if (!room) return;
-            const firstVisit = !state.visited[roomId];
-            state.currentRoom = roomId;
-            state.visited[roomId] = true;
-
-            if (isRoomLit(room)) {
-                state.lastLitRoom = roomId;
-                state.darkTurns = 0;
-            }
-            if (!silent) playSound("move");
-            renderRoom(firstVisit);
-
-            // Trigger onEnter
-            if (Array.isArray(room.triggers)) {
-                room.triggers.forEach((tr, idx) => {
-                    if (tr.event !== "onEnter") return;
-                    const key = roomId + ":onEnter:" + idx;
-                    if (tr.once && state.firedTriggers[key]) return;
-                    if (!checkConditions(tr.conditions)) return;
-                    if (tr.once) state.firedTriggers[key] = true;
-                    if (tr.message) printText(tr.message, "", true);
-                    applyEffects(tr.effects);
-                });
-            }
-        }
-
-        function showCheckpoint(cpId) {
-            const cp = GAME_DATA.checkpoints && GAME_DATA.checkpoints[cpId];
-            if (!cp) return;
-            state.pendingCheckpoint = cpId;
-            playSound("checkpoint");
-            let html = '<div class="zk-checkpoint-card">';
-            html += '<div style="color:var(--zk-accent);font-weight:bold;">[' + escapeHtml(cp.code || cpId) + '] ' + escapeHtml(cp.title || "") + '</div>';
-            if (cp.ascii) {
-                html += '<pre>' + escapeHtml(cp.ascii) + '</pre>';
-            }
-            html += '<p class="giustificato">' + escapeHtml(cp.text || "").replace(/\n/g, "<br>") + '</p>';
-            html += '<div class="zk-sys">Digita <strong>continua</strong> per procedere.</div>';
-            html += '</div>';
-            appendHtml(html);
-        }
-
-        function renderVictoryFinale() {
+        if (item.t === "victory") {
             const meta = GAME_DATA.meta || {};
-            const max = meta.maxScore || 1000;
-            let html = '<div class="zk-checkpoint-card" id="zk-print-area">';
-            html += '<h3 style="color:var(--zk-accent);margin-top:0;">🎄 CERTIFICATO UFFICIALE - PROTOCOLLO COMPLETATO 🎄</h3>';
-            html += '<p>Punteggio finale: <strong>' + state.score + '/' + max + '</strong> · Turni: <strong>' + state.turns + '</strong></p>';
+            const max = item.maxScore || meta.maxScore || 1000;
+            const frag = document.getElementById("zk-tpl-victory").content.cloneNode(true);
+            frag.querySelector('[data-slot="score"]').textContent = item.score + "/" + max;
+            frag.querySelector('[data-slot="turns"]').textContent = String(item.turns);
+
+            const letterBox = frag.querySelector('[data-slot="letter"]');
             if (Array.isArray(meta.lettera_finale)) {
                 meta.lettera_finale.forEach(p => {
-                    html += '<p class="giustificato">' + escapeHtml(p) + '</p>';
+                    const pe = document.createElement("p");
+                    pe.className = "giustificato";
+                    pe.textContent = p;
+                    letterBox.appendChild(pe);
                 });
             }
+
             if (Array.isArray(meta.voucher_extra) && meta.voucher_extra.length) {
-                html += '<div class="bullet">• • •</div><h4>Voucher Extra Sbloccati</h4><ul>';
+                frag.querySelector('[data-slot="vouchers"]').classList.remove("zk-hidden");
+                const ul = frag.querySelector('[data-slot="voucher-list"]');
                 meta.voucher_extra.forEach(v => {
-                    html += '<li><strong>' + escapeHtml(v.titolo || "") + '</strong>: ' + escapeHtml(v.descrizione || "") + '</li>';
+                    const li = document.createElement("li");
+                    const strong = document.createElement("strong");
+                    strong.textContent = v.titolo || "";
+                    li.append(strong, ": " + (v.descrizione || ""));
+                    ul.appendChild(li);
                 });
-                html += '</ul>';
             }
+
             if (meta.crediti) {
-                html += '<p class="zk-sys" style="margin-top:12px;">' + escapeHtml(meta.crediti) + '</p>';
+                const cr = frag.querySelector('[data-slot="credits"]');
+                cr.textContent = meta.crediti;
+                cr.classList.remove("zk-hidden");
             }
-            html += '<button type="button" class="zk-btn active" onclick="window.print()">Stampa certificato</button>';
-            html += '</div>';
-            appendHtml(html);
 
-            saveCompletionToFirestore({
-                score: state.score,
-                maxScore: max,
-                turns: state.turns,
-                achievements: state.achievements,
-                flags: Object.keys(state.flags),
-                finishedAt: new Date().toISOString()
+            frag.querySelector('[data-slot="print"]').addEventListener("click", () => window.print());
+
+            const wrap = document.createElement("div");
+            wrap.className = "zk-entry";
+            wrap.appendChild(frag);
+            appendNode(wrap);
+            return;
+        }
+
+        if (item.t === "dialogue") {
+            printText(item.npcName + ': "' + item.text + '"', "", animate);
+            if (Array.isArray(item.choices) && item.choices.length) {
+                const frag = document.getElementById("zk-tpl-dialogue-choices").content.cloneNode(true);
+                const list = frag.querySelector('[data-slot="list"]');
+                item.choices.forEach((lbl, i) => {
+                    const row = document.createElement("div");
+                    const strong = document.createElement("strong");
+                    strong.style.color = "var(--zk-accent)";
+                    strong.textContent = (i + 1) + ")";
+                    row.append(strong, " " + lbl);
+                    list.appendChild(row);
+                });
+                const wrap = document.createElement("div");
+                wrap.className = "zk-entry";
+                wrap.appendChild(frag);
+                appendNode(wrap);
+            }
+            return;
+        }
+
+        if (item.t === "chat") {
+            const div = document.createElement("div");
+            div.className = "zk-entry zk-chat";
+            const strong = document.createElement("strong");
+            strong.textContent = (item.actorName || "Chat") + ":";
+            div.append(strong, " " + (item.text || ""));
+            appendNode(div);
+            return;
+        }
+
+        if (item.t === "sys") { printText(item.text, "zk-sys", false); return; }
+        if (item.t === "err") { printText(item.text, "zk-err", false); return; }
+        if (item.t === "ok") { printText(item.text, "zk-ok", animate); return; }
+        printText(item.text || "", "", animate);
+    }
+
+    function renderLogDoc(docId, data, animate) {
+        if (renderedLogIds.has(docId)) return;
+        renderedLogIds.add(docId);
+
+        if (data.cmd) {
+            const prefix = (currentGameMeta && currentGameMeta.mode === "multi" && data.actorRole)
+                ? ("[" + charBadgeText(data.actorRole) + "] ")
+                : "";
+            appendCmd(prefix + data.cmd);
+        }
+        if (Array.isArray(data.entries)) {
+            data.entries.forEach(item => renderLogEntry(item, animate));
+        }
+        if (animate && Array.isArray(data.sounds)) {
+            data.sounds.forEach((snd, idx) => {
+                setTimeout(() => playSound(snd), idx * 90);
             });
         }
+    }
 
-        // =====================================================================
-        // DIALOGHI NPC A SCELTE NUMERICHE (1/2/3)
-        // =====================================================================
-        function startDialogue(npcId, nodeId) {
-            const npc = GAME_DATA.npcs && GAME_DATA.npcs[npcId];
-            if (!npc || !npc.dialogues || !npc.dialogues[nodeId || "start"]) {
-                if (npc && npc.greeting) printText(npc.name + ": \"" + npc.greeting + "\"", "", true);
-                return;
-            }
-            state.activeDialogue = { npcId: npcId, nodeId: nodeId || "start" };
-            renderDialogueNode();
-        }
+    function updateHUD() {
+        if (!state || !currentGameMeta) return;
+        const room = getRoomFromState(state);
+        const max = (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000;
+        document.getElementById("zk-hud-room").textContent = room ? (isRoomLitInState(state, room) ? room.title : "Buio pesto") : "-";
+        document.getElementById("zk-hud-act").textContent = room && room.act ? room.act : 1;
+        document.getElementById("zk-hud-score").textContent = state.score + "/" + max;
+        document.getElementById("zk-hud-turns").textContent = state.turns;
 
-        function renderDialogueNode() {
-            if (!state.activeDialogue) return;
-            const npc = GAME_DATA.npcs[state.activeDialogue.npcId];
-            const node = npc.dialogues[state.activeDialogue.nodeId];
-            if (!node) {
-                state.activeDialogue = null;
-                return;
-            }
-            printText(npc.name + ": \"" + node.text + "\"", "", true);
-            const choices = (node.choices || []).filter(c => checkConditions(c.conditions));
-            if (!choices.length) {
-                state.activeDialogue = null;
-                if (node.effects) applyEffects(node.effects);
-                return;
-            }
-            let html = '<div style="margin-top:6px;">';
-            choices.forEach((c, i) => {
-                html += '<div><strong style="color:var(--zk-accent);">' + (i + 1) + ')</strong> ' + escapeHtml(c.label) + '</div>';
-            });
-            html += '<div class="zk-sys">Rispondi con 1, 2, 3... (oppure "esci" per terminare)</div></div>';
-            appendHtml(html);
-        }
+        document.getElementById("zk-hud-char").textContent = charBadgeText(myRole);
+        document.getElementById("zk-hud-roomcode").textContent = currentRoomId || "-";
 
-        function handleDialogueInput(rawNorm) {
-            if (rawNorm === "esci" || rawNorm === "basta" || rawNorm === "arrivederci") {
-                state.activeDialogue = null;
-                printSys("Conversazione chiusa.");
-                return true;
-            }
-            const num = parseInt(rawNorm, 10);
-            const npc = GAME_DATA.npcs[state.activeDialogue.npcId];
-            const node = npc.dialogues[state.activeDialogue.nodeId];
-            const choices = (node.choices || []).filter(c => checkConditions(c.conditions));
-            if (isNaN(num) || num < 1 || num > choices.length) {
-                printErr("Scegli un numero tra 1 e " + choices.length + " (o scrivi 'esci').");
-                return true;
-            }
-            const choice = choices[num - 1];
-            if (choice.reply) printText(choice.reply, "", true);
-            if (choice.effects) applyEffects(choice.effects);
-            if (choice.next && npc.dialogues[choice.next]) {
-                state.activeDialogue.nodeId = choice.next;
-                renderDialogueNode();
+        const turnBadge = document.getElementById("zk-hud-turn");
+        const passBtn = document.getElementById("zk-btn-pass");
+        const modeBtn = document.getElementById("zk-btn-turnmode");
+
+        if (currentGameMeta.mode === "multi") {
+            turnBadge.classList.remove("zk-hidden");
+            modeBtn.classList.remove("zk-hidden");
+            const turnMode = currentGameMeta.turnMode || "turns";
+            modeBtn.textContent = turnMode === "turns" ? "Turni: ON" : "Turni: OFF";
+            modeBtn.classList.toggle("active", turnMode === "turns");
+
+            const guestJoined = !!(currentGameMeta.players && currentGameMeta.players.guest);
+            if (!guestJoined) {
+                turnBadge.textContent = "In attesa del 2° giocatore";
+                turnBadge.classList.remove("turn-me");
+                passBtn.classList.add("zk-hidden");
+            } else if (turnMode === "free") {
+                turnBadge.textContent = "Co-op libera";
+                turnBadge.classList.add("turn-me");
+                passBtn.classList.add("zk-hidden");
             } else {
-                state.activeDialogue = null;
+                const isMyTurn = currentGameMeta.turnOwner === myRole;
+                turnBadge.textContent = isMyTurn
+                    ? "È il tuo turno"
+                    : ("Turno: " + charBadgeText(currentGameMeta.turnOwner));
+                turnBadge.classList.toggle("turn-me", isMyTurn);
+                passBtn.classList.toggle("zk-hidden", !isMyTurn);
             }
-            return true;
+        } else {
+            turnBadge.classList.add("zk-hidden");
+            passBtn.classList.add("zk-hidden");
+            modeBtn.classList.add("zk-hidden");
         }
 
-        // =====================================================================
-        // RICERCA ENTITÀ (oggetti, scenery, npc)
-        // =====================================================================
-        function matchesEntity(query, name, aliases) {
-            const q = stripStops(norm(query));
-            if (!q) return false;
-            const check = (candidate) => {
-                const nc = stripStops(norm(candidate));
-                if (!nc) return false;
-                if (nc === q) return true;
-                if (q.length < 2) return false;
-                return nc.includes(q);
-            };
-            if (check(name)) return true;
-            if (Array.isArray(aliases)) {
-                return aliases.some(a => check(a));
-            }
-            return false;
-        }
+        const avail = room && isRoomLitInState(state, room) ? getAvailableExitsInState(state, room) : [];
+        document.querySelectorAll("#zk-keypad [data-dir]").forEach(btn => {
+            const d = btn.getAttribute("data-dir");
+            const ok = avail.includes(d);
+            btn.classList.toggle("zk-dir-avail", ok);
+            btn.disabled = !ok;
+        });
+    }
 
-        function findItemInScope(query, scope) {
-            const pools = [];
-            if (scope === "inv" || scope === "all") pools.push({ ids: state.inventory, isRoom: false });
-            if (scope === "room" || scope === "all") pools.push({ ids: state.roomItems[state.currentRoom] || [], isRoom: true });
-            const roomLit = isRoomLit(getRoom());
-            for (const pool of pools) {
-                if (pool.isRoom && !roomLit) continue;
-                for (const id of pool.ids) {
-                    const it = GAME_DATA.items[id];
-                    if (!it) continue;
-                    if (pool.isRoom && it.hiddenUnlessFlag && !state.flags[it.hiddenUnlessFlag]) continue;
-                    if (pool.isRoom && it.hideWhenFlag && state.flags[it.hideWhenFlag]) continue;
-                    if (matchesEntity(query, it.name, it.aliases) || norm(id) === stripStops(norm(query))) {
-                        return id;
-                    }
+    // =====================================================================
+    // SOTTOSCRIZIONE REAL-TIME FIRESTORE
+    // =====================================================================
+    function subscribeToLog(roomId, runId) {
+        if (unsubLog) { unsubLog(); unsubLog = null; }
+        subscribedRunId = runId;
+        renderedLogIds = new Set();
+        initialLogLoaded = false;
+        logEl.replaceChildren();
+
+        unsubLog = onSnapshot(logColOf(roomId, runId), (snap) => {
+            if (!initialLogLoaded) {
+                const docs = [];
+                snap.forEach(d => docs.push({ id: d.id, data: d.data() }));
+                docs.sort((a, b) => (a.data.seq || 0) - (b.data.seq || 0));
+                docs.forEach(x => renderLogDoc(x.id, x.data, false));
+                initialLogLoaded = true;
+                return;
+            }
+            const added = [];
+            snap.docChanges().forEach(ch => {
+                if (ch.type === "added") {
+                    added.push({ id: ch.doc.id, data: ch.doc.data() });
                 }
-            }
-            return null;
-        }
-
-        function findSceneryInRoom(query) {
-            const room = getRoom();
-            if (!room || !isRoomLit(room) || !Array.isArray(room.scenery)) return null;
-            for (const sc of room.scenery) {
-                if (matchesEntity(query, sc.name || "", sc.aliases || [])) return sc;
-            }
-            return null;
-        }
-
-        function findNpcInRoom(query) {
-            const room = getRoom();
-            if (!room || !isRoomLit(room) || !Array.isArray(room.npcs)) return null;
-            for (const id of room.npcs) {
-                const npc = GAME_DATA.npcs && GAME_DATA.npcs[id];
-                if (!npc) continue;
-                if (npc.hiddenUnlessFlag && !state.flags[npc.hiddenUnlessFlag]) continue;
-                if (matchesEntity(query, npc.name, npc.aliases) || norm(id) === stripStops(norm(query))) return id;
-            }
-            return null;
-        }
-
-        // =====================================================================
-        // MECCANICA DEL BUIO & GRUE DI NATALE
-        // =====================================================================
-        function tickDarkness() {
-            const room = getRoom();
-            if (!room || isRoomLit(room)) {
-                state.darkTurns = 0;
-                return false;
-            }
-            state.darkTurns += 1;
-            if (state.darkTurns === 1) {
-                printSys("Nell'oscurità senti un fruscio di carta da regalo... Forse è il Grue di Natale.");
-            } else if (state.darkTurns === 2) {
-                playSound("grue");
-                printErr("GRRR... Due occhi gialli si accendono nel buio. Un altro turno così e il Grue di Natale ti risputerà fuori!");
-            } else {
-                playSound("grue");
-                printErr("GNAM! Il Grue di Natale ti agguanta con un ringhio sarcastico: «Niente luce? Fuori dai miei pacchetti!» — E ti risputa nella stanza illuminata precedente.");
-                state.darkTurns = 0;
-                moveToRoom(state.lastLitRoom || GAME_DATA.meta.startRoom, true);
-                return true;
-            }
-            return false;
-        }
-
-        // =====================================================================
-        // SISTEMA INDIZI A 3 LIVELLI
-        // =====================================================================
-        function showHint() {
-            const hints = Array.isArray(GAME_DATA.hints) ? GAME_DATA.hints : [];
-            const match = hints.find(h => {
-                if (Array.isArray(h.requireFlags) && !h.requireFlags.every(f => state.flags[f])) return false;
-                if (Array.isArray(h.unlessFlags) && h.unlessFlags.some(f => state.flags[f])) return false;
-                return true;
             });
-            if (!match) {
-                printSys("Nessun indizio specifico disponibile in questo momento. Esplora, esamina ogni dettaglio e parla con i personaggi.");
+            added.sort((a, b) => (a.data.seq || 0) - (b.data.seq || 0));
+            added.forEach(x => renderLogDoc(x.id, x.data, true));
+        }, (err) => {
+            console.error("Errore log Firestore:", err);
+            printErr("Errore di sincronizzazione log: " + err.message);
+        });
+    }
+
+    function enterGameSession(roomId, role, initialMeta) {
+        currentRoomId = roomId;
+        myRole = role;
+        currentGameMeta = initialMeta;
+        state = initialMeta.state;
+        syncBrowserUrl(roomId);
+
+        menuScreenEl.classList.add("zk-hidden");
+        gameScreenEl.classList.remove("zk-hidden");
+        updateHUD();
+        inputEl.focus();
+
+        if (unsubGame) { unsubGame(); unsubGame = null; }
+        subscribeToLog(roomId, initialMeta.runId || 1);
+
+        unsubGame = onSnapshot(gameRefOf(roomId), (snap) => {
+            if (!snap.exists()) {
+                printErr("Questa room non esiste più.");
                 return;
             }
-            const key = match.id || JSON.stringify(match.requireFlags || []);
-            if (state.lastHintKey !== key) {
-                state.lastHintKey = key;
-                state.hintLevel = 0;
+            const data = snap.data();
+            const prevRunId = subscribedRunId;
+            currentGameMeta = data;
+            state = data.state;
+
+            if ((data.runId || 1) !== prevRunId) {
+                subscribeToLog(roomId, data.runId || 1);
             }
-            const levels = Array.isArray(match.levels) ? match.levels : [match.text || ""];
-            const lvl = Math.min(state.hintLevel, levels.length - 1);
-            printOk("💡 Indizio (livello " + (lvl + 1) + "/" + levels.length + "): " + levels[lvl]);
-            if (state.hintLevel < levels.length - 1) state.hintLevel += 1;
-        }
-
-        // =====================================================================
-        // PROCESSO COMANDI
-        // =====================================================================
-        function processCommand(raw) {
-            const trimmed = String(raw || "").trim();
-            if (!trimmed) return;
-
-            cmdHistory.push(trimmed);
-            historyIdx = cmdHistory.length;
-            appendHtml("&gt; " + escapeHtml(trimmed), "zk-cmd");
-
-            const fullNorm = norm(trimmed);
-
-            // Dialogo attivo
-            if (state.activeDialogue) {
-                handleDialogueInput(fullNorm);
-                saveGame(true);
-                return;
-            }
-
-            // Checkpoint in attesa di "continua"
-            if (state.pendingCheckpoint) {
-                if (fullNorm === "continua" || fullNorm === "avanti" || fullNorm === "ok") {
-                    const cp = GAME_DATA.checkpoints[state.pendingCheckpoint];
-                    state.pendingCheckpoint = null;
-                    if (cp && cp.effects) applyEffects(cp.effects);
-                    saveGame(true);
-                    return;
-                }
-                printSys("Digita 'continua' per chiudere la scheda del checkpoint.");
-                return;
-            }
-
-            // Comandi globali comici / easter egg
-            if (GAME_DATA.globalCommands && typeof GAME_DATA.globalCommands === "object") {
-                const stripped = stripStops(fullNorm);
-                for (const key of Object.keys(GAME_DATA.globalCommands)) {
-                    const nk = norm(key);
-                    if (fullNorm === nk || stripped === stripStops(nk)) {
-                        const gc = GAME_DATA.globalCommands[key];
-                        if (typeof gc === "string") {
-                            printText(gc, "", true);
-                        } else if (gc && checkConditions(gc.conditions)) {
-                            if (gc.message) printText(gc.message, "", true);
-                            if (gc.effects) applyEffects(gc.effects);
-                        }
-                        state.turns += 1;
-                        updateHUD();
-                        saveGame(true);
-                        return;
-                    }
-                }
-            }
-
-            // Direzione diretta
-            const tokens = fullNorm.split(" ");
-            if (tokens.length === 1 && DIR_MAP[tokens[0]]) {
-                handleMove(DIR_MAP[tokens[0]]);
-                return;
-            }
-
-            // Verbo + target
-            const rawVerb = VERB_MAP[tokens[0]] || tokens[0];
-            const rest = tokens.slice(1).join(" ");
-            const cleanTarget = stripStops(rest);
-            // "guarda <qualcosa>" equivale a "esamina <qualcosa>" anche per i trigger custom
-            const firstVerb = (rawVerb === "guarda" && cleanTarget) ? "esamina" : rawVerb;
-
-            // 1. Controlla trigger custom della stanza corrente
-            const room = getRoom();
-            if (room && Array.isArray(room.triggers)) {
-                for (let i = 0; i < room.triggers.length; i++) {
-                    const tr = room.triggers[i];
-                    if (!tr.verb || tr.event === "onEnter") continue;
-                    const trVerb = VERB_MAP[norm(tr.verb)] || norm(tr.verb);
-                    if (trVerb !== firstVerb) continue;
-                    if (tr.target && !matchesEntity(cleanTarget, tr.target, tr.aliases)) continue;
-                    const key = state.currentRoom + ":tr:" + i;
-                    if (tr.once && state.firedTriggers[key]) continue;
-                    if (!checkConditions(tr.conditions)) continue;
-                    if (tr.once) state.firedTriggers[key] = true;
-                    state.turns += 1;
-                    if (tr.message) printText(tr.message, "", true);
-                    applyEffects(tr.effects);
-                    updateHUD();
-                    saveGame(true);
-                    return;
-                }
-            }
-
-            // 2. Controlla recipes dichiarative (itemA + itemB o verb + target)
-            if (Array.isArray(GAME_DATA.recipes)) {
-                for (const rec of GAME_DATA.recipes) {
-                    if (rec.verb) {
-                        const rv = VERB_MAP[norm(rec.verb)] || norm(rec.verb);
-                        if (rv !== firstVerb) continue;
-                        if (rec.target && !matchesEntity(cleanTarget, rec.target, rec.aliases)) continue;
-                    } else if (rec.itemA && rec.itemB) {
-                        if (firstVerb !== "combina" && firstVerb !== "usa") continue;
-                        const itA = GAME_DATA.items[rec.itemA];
-                        const itB = GAME_DATA.items[rec.itemB];
-                        if (!itA || !itB) continue;
-                        const parts = cleanTarget.split(" ");
-                        const matchA = matchesEntity(cleanTarget, itA.name, itA.aliases) || parts.some(p => matchesEntity(p, itA.name, itA.aliases));
-                        const matchB = matchesEntity(cleanTarget, itB.name, itB.aliases) || parts.some(p => matchesEntity(p, itB.name, itB.aliases));
-                        if (!(matchA && matchB)) continue;
-                        if (!state.inventory.includes(rec.itemA) || !state.inventory.includes(rec.itemB)) continue;
-                    } else {
-                        continue;
-                    }
-                    if (!checkConditions(rec.conditions)) continue;
-                    state.turns += 1;
-                    if (rec.message) printText(rec.message, "", true);
-                    applyEffects(rec.effects);
-                    updateHUD();
-                    saveGame(true);
-                    return;
-                }
-            }
-
-            // 3. Comandi standard del motore
-            switch (firstVerb) {
-                case "guarda":
-                    if (cleanTarget) handleExamine(cleanTarget);
-                    else renderRoom(false);
-                    break;
-                case "inventario":
-                    showInventoryInLog();
-                    break;
-                case "mappa":
-                    openMapModal();
-                    break;
-                case "indizio":
-                    showHint();
-                    break;
-                case "stato":
-                    printSys("Punteggio: " + state.score + "/" + ((GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000) + " · Turni: " + state.turns + " · Stanze scoperte: " + Object.keys(state.visited).length + "/" + Object.keys(GAME_DATA.rooms).length);
-                    break;
-                case "comandi":
-                    printSys("Comandi principali: guarda (g), esamina <cosa>, prendi <oggetto>, lascia <oggetto>, leggi <oggetto>, usa <oggetto>, combina <A> e <B>, parla <personaggio>, apri/chiudi, accendi/spegni, inventario (i), mappa, indizio, stato, salva, carica. Direzioni: n, s, e, o, su, giù.");
-                    break;
-                case "salva":
-                    saveGame(false);
-                    break;
-                case "carica":
-                    if (loadGame()) {
-                        printOk("Partita caricata.");
-                        renderRoom(false);
-                    } else {
-                        printErr("Nessun salvataggio trovato.");
-                    }
-                    break;
-                case "esamina":
-                    handleExamine(cleanTarget);
-                    break;
-                case "prendi":
-                    handleTake(cleanTarget);
-                    break;
-                case "lascia":
-                    handleDrop(cleanTarget);
-                    break;
-                case "leggi":
-                    handleRead(cleanTarget);
-                    break;
-                case "parla":
-                    handleTalk(cleanTarget);
-                    break;
-                case "vai":
-                    if (DIR_MAP[cleanTarget]) handleMove(DIR_MAP[cleanTarget]);
-                    else printErr("Non capisco in che direzione vuoi andare.");
-                    return;
-                default:
-                    if (DIR_MAP[firstVerb]) {
-                        handleMove(DIR_MAP[firstVerb]);
-                        return;
-                    }
-                    playSound("error");
-                    printErr("Non capisco questo comando. Prova con 'comandi' o 'indizio'.");
-                    break;
-            }
-
-            state.turns += 1;
-            tickDarkness();
             updateHUD();
-            saveGame(true);
+        }, (err) => {
+            console.error("Errore sync room:", err);
+            printErr("Connessione interrotta: " + err.message);
+        });
+    }
+
+    // =====================================================================
+    // MENU INIZIALE (pannelli statici + binding eseguito una sola volta)
+    // =====================================================================
+    function showMenuScreen() {
+        detachListeners();
+        waitingCtx = null;
+        currentRoomId = null;
+        currentGameMeta = null;
+        state = null;
+        myRole = null;
+        gameScreenEl.classList.add("zk-hidden");
+        menuScreenEl.classList.remove("zk-hidden");
+        renderMainMenu();
+    }
+
+    function renderMainMenu(prefillCode, errorMsg) {
+        if (!isFirebaseConfigured) {
+            showMenuView("firebase-error");
+            return;
         }
+        showMenuView("main", { prefillCode: prefillCode ?? "", error: errorMsg });
+    }
 
-        function handleMove(dir) {
-            const room = getRoom();
-            const ex = getExitObj(room, dir);
-            if (!ex || (ex.hiddenUnlessFlag && !state.flags[ex.hiddenUnlessFlag])) {
-                playSound("error");
-                printErr("Non puoi andare in quella direzione.");
-                return;
-            }
-            const unlockKey = state.currentRoom + ":" + dir;
-            if (ex.lockedFlag && !state.flags[ex.lockedFlag] && !state.unlockedExits[unlockKey]) {
-                playSound("error");
-                printErr(ex.lockedMsg || "Quel passaggio è chiuso.");
-                return;
-            }
-            if (ex.requireLitLight && !hasLitLight()) {
-                playSound("error");
-                printErr("È troppo buio per attraversare senza una luce accesa.");
-                return;
-            }
-            state.turns += 1;
-            moveToRoom(ex.to, false);
-            tickDarkness();
-            saveGame(true);
-        }
+    function renderMultiMenu(prefillCode, errorMsg) {
+        if (prefillCode !== undefined) multiPrefillCode = prefillCode;
+        showMenuView("multi", { error: errorMsg });
+    }
 
-        function handleExamine(target) {
-            if (!target) {
-                renderRoom(false);
-                return;
-            }
-            const itemId = findItemInScope(target, "all");
-            if (itemId) {
-                printText(GAME_DATA.items[itemId].desc || "Niente di particolare.", "", true);
-                return;
-            }
-            if (!isRoomLit(getRoom())) {
-                printErr("È troppo buio per distinguere \"" + target + "\". Accendi prima una luce!");
-                return;
-            }
-            const sc = findSceneryInRoom(target);
-            if (sc) {
-                printText(sc.desc || "Niente di speciale.", "", true);
-                return;
-            }
-            const npcId = findNpcInRoom(target);
-            if (npcId) {
-                printText(GAME_DATA.npcs[npcId].desc || "Ti osserva con aria natalizia.", "", true);
-                return;
-            }
-            printErr("Non vedi nulla chiamato \"" + target + "\" qui.");
-        }
+    function renderCharacterPickMenu(errorMsg) {
+        showMenuView("pick", { error: errorMsg });
+    }
 
-        function handleTake(target) {
-            if (!target) {
-                printErr("Cosa vuoi prendere?");
-                return;
-            }
-            if (!isRoomLit(getRoom())) {
-                printErr("È troppo buio per cercare oggetti qui! Accendi prima una luce.");
-                return;
-            }
-            const itemId = findItemInScope(target, "room");
-            if (!itemId) {
-                printErr("Non vedi \"" + target + "\" qui da prendere.");
-                return;
-            }
-            const it = GAME_DATA.items[itemId];
-            if (it.takeable === false) {
-                printErr(it.cantTakeMsg || it.fixedMsg || "Non puoi prenderlo.");
-                return;
-            }
-            state.roomItems[state.currentRoom] = state.roomItems[state.currentRoom].filter(id => id !== itemId);
-            state.inventory.push(itemId);
-            playSound("take");
-            printOk("Preso: " + it.name + ".");
-        }
+    function renderJoinRoomMenu(prefillCode, errorMsg) {
+        showMenuView("join", { prefillCode: prefillCode ?? "", error: errorMsg });
+    }
 
-        function handleDrop(target) {
-            if (!target) {
-                printErr("Cosa vuoi lasciare?");
-                return;
-            }
-            const itemId = findItemInScope(target, "inv");
-            if (!itemId) {
-                printErr("Non hai \"" + target + "\" nell'inventario.");
-                return;
-            }
-            state.inventory = state.inventory.filter(id => id !== itemId);
-            state.roomItems[state.currentRoom].push(itemId);
-            printSys("Hai posato: " + GAME_DATA.items[itemId].name + ".");
-        }
+    function renderWaitingRoom(roomId, hostChar, createdMeta) {
+        const remChar = otherCharacter(hostChar);
+        waitingCtx = { roomId, hostChar, createdMeta, shareUrl: buildShareUrl(roomId) };
+        syncBrowserUrl(roomId);
 
-        function handleRead(target) {
-            if (!target) {
-                printErr("Cosa vuoi leggere?");
-                return;
+        document.getElementById("zk-wait-host-char").textContent = charBadgeText(hostChar);
+        document.getElementById("zk-wait-rem-char").textContent = charBadgeText(remChar);
+        document.getElementById("zk-wait-code").textContent = roomId;
+        showMenuView("waiting");
+
+        detachListeners();
+        unsubGame = onSnapshot(gameRefOf(roomId), (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            if (data.players && data.players.guest) {
+                enterGameSession(roomId, hostChar, data);
             }
-            const itemId = findItemInScope(target, "all");
-            if (!itemId) {
-                printErr("Non trovi nulla da leggere chiamato \"" + target + "\".");
-                return;
-            }
-            const it = GAME_DATA.items[itemId];
-            if (!it.readableText) {
-                printErr("Non c'è nulla di scritto su " + it.name + ".");
-                return;
-            }
-            printText(it.readableText, "", true);
-        }
+        });
+    }
 
-        function handleTalk(target) {
-            const room = getRoom();
-            let npcId = target ? findNpcInRoom(target) : (room.npcs && room.npcs[0]);
-            if (!npcId) {
-                printErr("Non c'è nessuno qui con cui parlare.");
-                return;
-            }
-            startDialogue(npcId, "start");
-        }
+    function renderResumeRolePicker(roomId, data) {
+        resumeRoleCtx = { roomId, data };
+        document.getElementById("zk-resume-room-id").textContent = roomId;
+        showMenuView("resume-role");
+    }
 
-        function showInventoryInLog() {
-            if (!state.inventory.length) {
-                printSys("Il tuo inventario è vuoto.");
-                return;
-            }
-            const names = state.inventory.map(id => GAME_DATA.items[id] ? GAME_DATA.items[id].name : id);
-            printSys("Hai con te: " + names.join(", ") + ".");
-        }
+    function bindMenuEvents() {
+        const resumeInput = document.getElementById("zk-m-resume-code");
+        const joinInput = document.getElementById("zk-m-room-code");
 
-        // =====================================================================
-        // MODALI: MAPPA SVG, INVENTARIO, INDIZIO
-        // =====================================================================
-        const modalBackdrop = document.getElementById("zk-modal-backdrop");
-        const modalTitle = document.getElementById("zk-modal-title");
-        const modalBody = document.getElementById("zk-modal-body");
-
-        function openModal(title, html) {
-            modalTitle.textContent = title;
-            modalBody.innerHTML = html;
-            modalBackdrop.classList.add("open");
-        }
-
-        function closeModal() {
-            modalBackdrop.classList.remove("open");
-        }
-
-        document.getElementById("zk-modal-close").onclick = closeModal;
-        modalBackdrop.addEventListener("click", (e) => {
-            if (e.target === modalBackdrop) closeModal();
+        document.getElementById("zk-m-single").addEventListener("click", startSinglePlayerGame);
+        document.getElementById("zk-m-multi").addEventListener("click", () => renderMultiMenu());
+        document.getElementById("zk-m-resume-btn").addEventListener("click", () => joinRoomByCode(resumeInput.value));
+        resumeInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") joinRoomByCode(resumeInput.value);
         });
 
-        function openMapModal() {
-            const discovered = Object.keys(state.visited).filter(id => GAME_DATA.rooms[id] && GAME_DATA.rooms[id].coords);
-            if (!discovered.length) {
-                openModal("Mappa", "<p>Non hai ancora esplorato stanze con coordinate.</p>");
-                return;
-            }
-            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-            discovered.forEach(id => {
-                const c = GAME_DATA.rooms[id].coords;
-                if (c.x < minX) minX = c.x;
-                if (c.x > maxX) maxX = c.x;
-                if (c.y < minY) minY = c.y;
-                if (c.y > maxY) maxY = c.y;
-            });
-            const pad = 60;
-            const stepX = 110;
-            const stepY = 76;
-            const width = Math.max(420, (maxX - minX) * stepX + pad * 2);
-            const height = Math.max(260, (maxY - minY) * stepY + pad * 2);
-            const px = c => pad + (c.x - minX) * stepX;
-            const py = c => pad + (maxY - c.y) * stepY;
+        document.getElementById("zk-m-new-multi").addEventListener("click", () => renderCharacterPickMenu());
+        document.getElementById("zk-m-join-view").addEventListener("click", () => renderJoinRoomMenu(multiPrefillCode));
+        document.getElementById("zk-m-multi-back").addEventListener("click", () => renderMainMenu());
 
-            let edges = "";
-            discovered.forEach(id => {
-                const r = GAME_DATA.rooms[id];
-                if (!r.exits) return;
-                Object.keys(r.exits).forEach(dir => {
-                    const ex = getExitObj(r, dir);
-                    if (!ex || !state.visited[ex.to] || !GAME_DATA.rooms[ex.to] || !GAME_DATA.rooms[ex.to].coords) return;
-                    const c1 = r.coords;
-                    const c2 = GAME_DATA.rooms[ex.to].coords;
-                    edges += '<line x1="' + px(c1) + '" y1="' + py(c1) + '" x2="' + px(c2) + '" y2="' + py(c2) + '" stroke="var(--zk-border)" stroke-width="2" />';
+        menuScreenEl.querySelectorAll("[data-pick]").forEach(btn => {
+            btn.addEventListener("click", () => createMultiplayerRoom(btn.getAttribute("data-pick")));
+        });
+        document.getElementById("zk-m-pick-back").addEventListener("click", () => renderMultiMenu());
+
+        document.getElementById("zk-m-room-join").addEventListener("click", () => joinRoomByCode(joinInput.value));
+        joinInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") joinRoomByCode(joinInput.value);
+        });
+        document.getElementById("zk-m-join-back").addEventListener("click", () => renderMultiMenu());
+
+        document.getElementById("zk-wait-copy-code").addEventListener("click", async (e) => {
+            if (!waitingCtx) return;
+            await copyText(waitingCtx.roomId);
+            const btn = e.currentTarget;
+            btn.textContent = "Codice copiato!";
+            setTimeout(() => { btn.textContent = "Copia codice"; }, 1800);
+        });
+        document.getElementById("zk-wait-copy-link").addEventListener("click", async (e) => {
+            if (!waitingCtx) return;
+            await copyText(waitingCtx.shareUrl);
+            const btn = e.currentTarget;
+            btn.textContent = "Link copiato!";
+            setTimeout(() => { btn.textContent = "Copia link"; }, 1800);
+        });
+        document.getElementById("zk-wait-enter").addEventListener("click", () => {
+            if (!waitingCtx) return;
+            enterGameSession(waitingCtx.roomId, waitingCtx.hostChar, waitingCtx.createdMeta);
+        });
+        document.getElementById("zk-wait-cancel").addEventListener("click", () => {
+            syncBrowserUrl(null);
+            showMenuScreen();
+        });
+
+        menuScreenEl.querySelectorAll("[data-resume]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (!resumeRoleCtx) return;
+                enterGameSession(resumeRoleCtx.roomId, btn.getAttribute("data-resume"), resumeRoleCtx.data);
+            });
+        });
+        document.getElementById("zk-m-resume-back").addEventListener("click", () => {
+            renderJoinRoomMenu(resumeRoleCtx ? resumeRoleCtx.roomId : "");
+        });
+    }
+
+    // =====================================================================
+    // OPERAZIONI FIRESTORE: CREA / ENTRA / INVIA / PASSA / RIAVVIA
+    // =====================================================================
+    async function createRoomDoc(mode, hostChar) {
+        const prefix = mode === "multi" ? "NATALE" : "SOLO";
+        for (let attempt = 0; attempt < 5; attempt++) {
+            const code = randomCode(prefix);
+            const gRef = gameRefOf(code);
+            const init = createEnterRoomResult(createInitialState(), GAME_DATA.meta.startRoom || Object.keys(GAME_DATA.rooms)[0], true);
+
+            const roomDoc = {
+                mode: mode,
+                status: mode === "multi" ? "waiting" : "playing",
+                runId: 1,
+                logSeq: 1,
+                turnOwner: hostChar,
+                turnMode: "turns",
+                players: {
+                    host: { character: hostChar, joinedAt: serverTimestamp() },
+                    guest: null
+                },
+                state: init.nextState,
+                completed: false,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            };
+
+            const firstLog = {
+                seq: 1,
+                actorRole: null,
+                actorName: "Sistema",
+                cmd: "",
+                entries: mode === "multi"
+                    ? [{ t: "sys", text: "Room " + code + " aperta da " + charBadgeText(hostChar) + "." }].concat(init.entries)
+                    : [{ t: "sys", text: "Partita avviata (codice: " + code + ")." }].concat(init.entries),
+                sounds: [],
+                createdAt: serverTimestamp()
+            };
+
+            const created = await runTransaction(db, async (tx) => {
+                const existing = await tx.get(gRef);
+                if (existing.exists()) return false;
+                tx.set(gRef, roomDoc);
+                tx.set(logDocOf(code, 1, 1), firstLog);
+                return true;
+            });
+
+            if (created) return { code, roomDoc };
+        }
+        throw new Error("Impossibile generare un codice room univoco. Riprova.");
+    }
+
+    async function startSinglePlayerGame() {
+        try {
+            showMenuView("status", { status: "Creazione partita in corso..." });
+            const { code, roomDoc } = await createRoomDoc("single", "chierica");
+            enterGameSession(code, "chierica", roomDoc);
+        } catch (err) {
+            console.error(err);
+            renderMainMenu("", "Impossibile creare la partita: " + err.message);
+        }
+    }
+
+    async function createMultiplayerRoom(hostChar) {
+        try {
+            showMenuView("status", { status: "Creazione room multiplayer in corso..." });
+            const { code, roomDoc } = await createRoomDoc("multi", hostChar);
+            renderWaitingRoom(code, hostChar, roomDoc);
+        } catch (err) {
+            console.error(err);
+            renderCharacterPickMenu("Impossibile creare la room: " + err.message);
+        }
+    }
+
+    async function joinRoomByCode(rawCode) {
+        const code = normalizeRoomCode(rawCode);
+        if (!code) {
+            renderJoinRoomMenu("", "Inserisci un codice room valido.");
+            return;
+        }
+        try {
+            const gRef = gameRefOf(code);
+            const result = await runTransaction(db, async (tx) => {
+                const snap = await tx.get(gRef);
+                if (!snap.exists()) return { kind: "not_found" };
+                const data = snap.data();
+
+                if (data.mode === "single") {
+                    const role = (data.players && data.players.host && data.players.host.character) || "chierica";
+                    return { kind: "enter", role, data };
+                }
+
+                const hostChar = (data.players && data.players.host && data.players.host.character) || "chierica";
+                if (!data.players || !data.players.guest) {
+                    const assigned = otherCharacter(hostChar);
+                    const nextSeq = (data.logSeq || 0) + 1;
+                    const runId = data.runId || 1;
+                    const updatedPlayers = {
+                        host: data.players ? data.players.host : { character: hostChar },
+                        guest: { character: assigned, joinedAt: serverTimestamp() }
+                    };
+                    tx.update(gRef, {
+                        players: updatedPlayers,
+                        status: "playing",
+                        logSeq: nextSeq,
+                        updatedAt: serverTimestamp()
+                    });
+                    tx.set(logDocOf(code, runId, nextSeq), {
+                        seq: nextSeq,
+                        actorRole: assigned,
+                        actorName: charBadgeText(assigned),
+                        cmd: "",
+                        entries: [{
+                            t: "ok",
+                            text: charBadgeText(assigned) + " è entrato nella room! Partita al completo — turno di " + charBadgeText(data.turnOwner || hostChar) + "."
+                        }],
+                        sounds: ["take"],
+                        createdAt: serverTimestamp()
+                    });
+                    return {
+                        kind: "enter",
+                        role: assigned,
+                        data: Object.assign({}, data, { players: updatedPlayers, status: "playing", logSeq: nextSeq })
+                    };
+                }
+
+                return { kind: "full", data };
+            });
+
+            if (result.kind === "not_found") {
+                renderJoinRoomMenu(code, 'Room "' + code + '" non trovata.');
+            } else if (result.kind === "enter") {
+                enterGameSession(code, result.role, result.data);
+            } else if (result.kind === "full") {
+                renderResumeRolePicker(code, result.data);
+            }
+        } catch (err) {
+            console.error(err);
+            renderJoinRoomMenu(code, "Errore durante l'accesso: " + err.message);
+        }
+    }
+
+    // Comandi locali (non consumano turno né scritture online)
+    function showLocalHint() {
+        if (!state) return;
+        const hints = Array.isArray(GAME_DATA.hints) ? GAME_DATA.hints : [];
+        const match = hints.find(h => {
+            if (Array.isArray(h.requireFlags) && !h.requireFlags.every(f => state.flags[f])) return false;
+            if (Array.isArray(h.unlessFlags) && h.unlessFlags.some(f => state.flags[f])) return false;
+            return true;
+        });
+        if (!match) {
+            printSys("Nessun indizio specifico disponibile in questo momento. Esplora, esamina ogni dettaglio e parla con i personaggi.");
+            return;
+        }
+        const key = match.id || JSON.stringify(match.requireFlags || []);
+        if (state.lastHintKey !== key) {
+            state.lastHintKey = key;
+            state.hintLevel = 0;
+        }
+        const levels = Array.isArray(match.levels) ? match.levels : [match.text || ""];
+        const lvl = Math.min(state.hintLevel, levels.length - 1);
+        printText("💡 Indizio (livello " + (lvl + 1) + "/" + levels.length + "): " + levels[lvl], "zk-ok", true);
+        if (state.hintLevel < levels.length - 1) state.hintLevel += 1;
+    }
+
+    function showLocalInventoryInLog() {
+        if (!state) return;
+        if (!state.inventory.length) {
+            printSys("Il tuo inventario è vuoto.");
+            return;
+        }
+        const names = state.inventory.map(id => GAME_DATA.items[id] ? GAME_DATA.items[id].name : id);
+        printSys("Inventario condiviso: " + names.join(", ") + ".");
+    }
+
+    async function sendChatMessage(text) {
+        const msg = String(text || "").trim();
+        if (!msg || !currentRoomId || !db) return;
+        const gRef = gameRefOf(currentRoomId);
+        try {
+            await runTransaction(db, async (tx) => {
+                const snap = await tx.get(gRef);
+                if (!snap.exists()) return;
+                const data = snap.data();
+                const nextSeq = (data.logSeq || 0) + 1;
+                const runId = data.runId || 1;
+                tx.update(gRef, { logSeq: nextSeq, updatedAt: serverTimestamp() });
+                tx.set(logDocOf(currentRoomId, runId, nextSeq), {
+                    seq: nextSeq,
+                    actorRole: myRole,
+                    actorName: charBadgeText(myRole),
+                    cmd: "",
+                    entries: [{ t: "chat", actorName: charBadgeText(myRole), text: msg }],
+                    sounds: [],
+                    createdAt: serverTimestamp()
                 });
             });
+        } catch (err) {
+            printErr("Errore invio chat: " + err.message);
+        }
+    }
 
-            let nodes = "";
-            discovered.forEach(id => {
-                const r = GAME_DATA.rooms[id];
-                const x = px(r.coords);
-                const y = py(r.coords);
-                const isCur = id === state.currentRoom;
-                const fill = isCur ? "var(--zk-accent)" : "var(--zk-surface-2)";
-                const stroke = isCur ? "var(--zk-accent)" : "var(--zk-border)";
-                const tFill = isCur ? "var(--zk-accent-ink)" : "var(--zk-text)";
-                const label = r.title.length > 14 ? r.title.slice(0, 13) + "…" : r.title;
-                nodes += '<g>';
-                nodes += '<rect x="' + (x - 46) + '" y="' + (y - 16) + '" width="92" height="32" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" />';
-                nodes += '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10" font-family="Roboto Mono, monospace" fill="' + tFill + '">' + escapeHtml(label) + '</text>';
-                nodes += '</g>';
+    async function passTurn() {
+        if (!currentRoomId || !currentGameMeta || currentGameMeta.mode !== "multi") return;
+        const gRef = gameRefOf(currentRoomId);
+        try {
+            await runTransaction(db, async (tx) => {
+                const snap = await tx.get(gRef);
+                if (!snap.exists()) return;
+                const data = snap.data();
+                if (data.mode !== "multi" || (data.turnMode || "turns") !== "turns") return;
+                const nextOwner = otherCharacter(data.turnOwner || myRole);
+                const nextSeq = (data.logSeq || 0) + 1;
+                const runId = data.runId || 1;
+                tx.update(gRef, { turnOwner: nextOwner, logSeq: nextSeq, updatedAt: serverTimestamp() });
+                tx.set(logDocOf(currentRoomId, runId, nextSeq), {
+                    seq: nextSeq,
+                    actorRole: myRole,
+                    actorName: charBadgeText(myRole),
+                    cmd: "",
+                    entries: [{ t: "sys", text: charBadgeText(myRole) + " ha passato il turno a " + charBadgeText(nextOwner) + "." }],
+                    sounds: [],
+                    createdAt: serverTimestamp()
+                });
             });
+        } catch (err) {
+            printErr("Impossibile passare il turno: " + err.message);
+        }
+    }
 
-            openModal(
-                "Mappa delle stanze scoperte (" + discovered.length + "/" + Object.keys(GAME_DATA.rooms).length + ")",
-                '<svg class="zk-map-svg" viewBox="0 0 ' + width + ' ' + height + '">' + edges + nodes + '</svg>'
-            );
+    async function toggleTurnMode() {
+        if (!currentRoomId || !currentGameMeta || currentGameMeta.mode !== "multi") return;
+        const nextMode = (currentGameMeta.turnMode || "turns") === "turns" ? "free" : "turns";
+        try {
+            await updateDoc(gameRefOf(currentRoomId), {
+                turnMode: nextMode,
+                updatedAt: serverTimestamp()
+            });
+        } catch (err) {
+            printErr("Errore cambio modalità turni: " + err.message);
+        }
+    }
+
+    async function restartRoom() {
+        if (!currentRoomId || !db) return;
+        if (!confirm("Vuoi davvero riavviare la partita da capo per tutti i giocatori in questa room?")) return;
+        const gRef = gameRefOf(currentRoomId);
+        try {
+            await runTransaction(db, async (tx) => {
+                const snap = await tx.get(gRef);
+                if (!snap.exists()) return;
+                const data = snap.data();
+                const nextRunId = (data.runId || 1) + 1;
+                const init = createEnterRoomResult(createInitialState(), GAME_DATA.meta.startRoom || Object.keys(GAME_DATA.rooms)[0], true);
+                const firstOwner = (data.players && data.players.host && data.players.host.character) || "chierica";
+                tx.update(gRef, {
+                    runId: nextRunId,
+                    logSeq: 1,
+                    turnOwner: firstOwner,
+                    state: init.nextState,
+                    completed: false,
+                    updatedAt: serverTimestamp()
+                });
+                tx.set(logDocOf(currentRoomId, nextRunId, 1), {
+                    seq: 1,
+                    actorRole: myRole,
+                    actorName: charBadgeText(myRole),
+                    cmd: "",
+                    entries: [{ t: "sys", text: "Partita riavviata da " + charBadgeText(myRole) + "." }].concat(init.entries),
+                    sounds: [],
+                    createdAt: serverTimestamp()
+                });
+            });
+        } catch (err) {
+            printErr("Errore riavvio: " + err.message);
+        }
+    }
+
+    async function processCommand(raw) {
+        const trimmed = String(raw || "").trim();
+        if (!trimmed || !state || !currentRoomId || isSubmitting) return;
+
+        cmdHistory.push(trimmed);
+        historyIdx = cmdHistory.length;
+
+        // Chat rapida con prefisso "/" o "chat ..." o "dici ..."
+        if (trimmed.startsWith("/")) {
+            await sendChatMessage(trimmed.slice(1));
+            return;
+        }
+        const fullNorm = norm(trimmed);
+        const tokens = fullNorm.split(" ");
+        const firstRawVerb = VERB_MAP[tokens[0]] || tokens[0];
+
+        if (firstRawVerb === "chat") {
+            const msg = trimmed.slice(tokens[0].length).trim();
+            if (msg) await sendChatMessage(msg);
+            else printSys("Uso: / messaggio oppure chat messaggio");
+            return;
+        }
+        if (firstRawVerb === "passa") {
+            await passTurn();
+            return;
         }
 
-        function openInvModal() {
-            if (!state.inventory.length) {
-                openModal("Inventario", "<p>Il tuo inventario è vuoto.</p>");
+        // Comandi di sola lettura gestiti istantaneamente in locale (senza consumare turno né scritture)
+        if (!state.activeDialogue && !state.pendingCheckpoint) {
+            if (firstRawVerb === "guarda" && tokens.length === 1) {
+                appendCmd(trimmed);
+                renderLogEntry(buildRoomEntry(state, state.currentRoom, false), true);
                 return;
             }
-            let html = "<ul>";
-            state.inventory.forEach(id => {
-                const it = GAME_DATA.items[id];
-                html += "<li><strong>" + escapeHtml(it ? it.name : id) + "</strong> — " + escapeHtml(it && it.desc ? it.desc : "") + "</li>";
-            });
-            html += "</ul>";
-            openModal("Inventario (" + state.inventory.length + ")", html);
-        }
-
-        // =====================================================================
-        // EVENTI UI, CRONOLOGIA, AUTOCOMPLETE TAB
-        // =====================================================================
-        function submitInput() {
-            const val = inputEl.value;
-            inputEl.value = "";
-            processCommand(val);
-            inputEl.focus();
-        }
-
-        document.getElementById("zk-btn-send").onclick = submitInput;
-        inputEl.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                submitInput();
-            } else if (e.key === "ArrowUp") {
-                e.preventDefault();
-                if (cmdHistory.length && historyIdx > 0) {
-                    historyIdx -= 1;
-                    inputEl.value = cmdHistory[historyIdx];
-                }
-            } else if (e.key === "ArrowDown") {
-                e.preventDefault();
-                if (historyIdx < cmdHistory.length - 1) {
-                    historyIdx += 1;
-                    inputEl.value = cmdHistory[historyIdx];
-                } else {
-                    historyIdx = cmdHistory.length;
-                    inputEl.value = "";
-                }
-            } else if (e.key === "Tab") {
-                e.preventDefault();
-                const val = inputEl.value;
-                const lastWord = norm(val.split(" ").pop() || "");
-                if (!lastWord) return;
-                const candidates = []
-                    .concat(Object.keys(VERB_MAP))
-                    .concat(state.inventory.map(id => GAME_DATA.items[id].name))
-                    .concat((state.roomItems[state.currentRoom] || []).map(id => GAME_DATA.items[id].name));
-                const found = candidates.find(c => norm(c).startsWith(lastWord));
-                if (found) {
-                    const parts = val.split(" ");
-                    parts[parts.length - 1] = found.toLowerCase();
-                    inputEl.value = parts.join(" ");
-                }
+            if (firstRawVerb === "inventario") {
+                appendCmd(trimmed);
+                showLocalInventoryInLog();
+                return;
             }
+            if (firstRawVerb === "mappa") {
+                openMapModal();
+                return;
+            }
+            if (firstRawVerb === "indizio") {
+                appendCmd(trimmed);
+                showLocalHint();
+                return;
+            }
+            if (firstRawVerb === "stato") {
+                appendCmd(trimmed);
+                const max = (GAME_DATA.meta && GAME_DATA.meta.maxScore) || 1000;
+                printSys("Punteggio: " + state.score + "/" + max + " · Turni: " + state.turns + " · Stanze scoperte: " + Object.keys(state.visited).length + "/" + Object.keys(GAME_DATA.rooms).length);
+                return;
+            }
+            if (firstRawVerb === "comandi") {
+                appendCmd(trimmed);
+                printSys("Comandi principali: guarda (g), esamina <cosa>, prendi <oggetto>, lascia <oggetto>, leggi <oggetto>, usa <oggetto>, combina <A> e <B>, parla <personaggio>, apri/chiudi, accendi/spegni, inventario (i), mappa, indizio, stato. Multiplayer: / <messaggio> (chat), passa (passa turno). Direzioni: n, s, e, o, su, giù.");
+                return;
+            }
+        }
+
+        // Esecuzione atomica su Firestore tramite runTransaction
+        isSubmitting = true;
+        const gRef = gameRefOf(currentRoomId);
+        try {
+            const txOutcome = await runTransaction(db, async (tx) => {
+                const snap = await tx.get(gRef);
+                if (!snap.exists()) return { error: "Room non trovata." };
+                const data = snap.data();
+
+                if (data.mode === "multi" && (data.turnMode || "turns") === "turns") {
+                    const guestJoined = !!(data.players && data.players.guest);
+                    if (guestJoined && data.turnOwner && data.turnOwner !== myRole) {
+                        return { error: "Aspetta! È il turno di " + charBadgeText(data.turnOwner) + ". Usa / messaggio se vuoi scrivere in chat." };
+                    }
+                }
+
+                const res = runEngineCommand(data.state, trimmed);
+                const nextSeq = (data.logSeq || 0) + 1;
+                const runId = data.runId || 1;
+
+                let nextTurnOwner = data.turnOwner || myRole;
+                if (data.mode === "multi" && (data.turnMode || "turns") === "turns" && res.switchTurn) {
+                    const guestJoined = !!(data.players && data.players.guest);
+                    if (guestJoined) nextTurnOwner = otherCharacter(data.turnOwner || myRole);
+                }
+
+                const updatePayload = {
+                    state: res.nextState,
+                    logSeq: nextSeq,
+                    turnOwner: nextTurnOwner,
+                    updatedAt: serverTimestamp()
+                };
+                if (res.nextState.victory && !data.completed) {
+                    updatePayload.completed = true;
+                    updatePayload.completedAt = serverTimestamp();
+                    updatePayload.finalScore = res.nextState.score;
+                    updatePayload.finalTurns = res.nextState.turns;
+                }
+
+                tx.update(gRef, updatePayload);
+                tx.set(logDocOf(currentRoomId, runId, nextSeq), {
+                    seq: nextSeq,
+                    actorRole: myRole,
+                    actorName: charBadgeText(myRole),
+                    cmd: trimmed,
+                    entries: res.entries,
+                    sounds: res.sounds,
+                    createdAt: serverTimestamp()
+                });
+                return { ok: true };
+            });
+
+            if (txOutcome && txOutcome.error) {
+                playSound("error");
+                printErr(txOutcome.error);
+            }
+        } catch (err) {
+            console.error("Errore comando Firestore:", err);
+            playSound("error");
+            printErr("Errore durante l'invio: " + err.message);
+        } finally {
+            isSubmitting = false;
+        }
+    }
+
+    // =====================================================================
+    // MODALI: MAPPA SVG NATIVA, INVENTARIO, ROOM INFO
+    // =====================================================================
+    const modalBackdrop = document.getElementById("zk-modal-backdrop");
+    const modalTitle = document.getElementById("zk-modal-title");
+    const modalBody = document.getElementById("zk-modal-body");
+
+    function openModal(title, contentNode) {
+        modalTitle.textContent = title;
+        modalBody.replaceChildren(contentNode);
+        modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+        modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("zk-modal-close").onclick = closeModal;
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+    });
+
+    function openMapModal() {
+        if (!state) return;
+        const discovered = Object.keys(state.visited).filter(id => GAME_DATA.rooms[id] && GAME_DATA.rooms[id].coords);
+        if (!discovered.length) {
+            const p = document.createElement("p");
+            p.textContent = "Non hai ancora esplorato stanze con coordinate.";
+            openModal("Mappa", p);
+            return;
+        }
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        discovered.forEach(id => {
+            const c = GAME_DATA.rooms[id].coords;
+            if (c.x < minX) minX = c.x;
+            if (c.x > maxX) maxX = c.x;
+            if (c.y < minY) minY = c.y;
+            if (c.y > maxY) maxY = c.y;
+        });
+        const pad = 60, stepX = 110, stepY = 76;
+        const width = Math.max(420, (maxX - minX) * stepX + pad * 2);
+        const height = Math.max(260, (maxY - minY) * stepY + pad * 2);
+        const px = c => pad + (c.x - minX) * stepX;
+        const py = c => pad + (maxY - c.y) * stepY;
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const svgEl = (tag, attrs) => {
+            const node = document.createElementNS(SVG_NS, tag);
+            Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+            return node;
+        };
+
+        const svg = svgEl("svg", {
+            class: "zk-map-svg",
+            viewBox: "0 0 " + width + " " + height
         });
 
-        document.querySelectorAll("#zk-keypad .zk-key").forEach(btn => {
-            btn.addEventListener("click", () => {
-                if (btn.dataset.dir) processCommand(btn.dataset.dir);
-                else if (btn.dataset.cmd) processCommand(btn.dataset.cmd);
-                else if (btn.dataset.prefill) {
-                    inputEl.value = btn.dataset.prefill;
-                    inputEl.focus();
-                } else if (btn.dataset.action === "map") openMapModal();
+        discovered.forEach(id => {
+            const r = GAME_DATA.rooms[id];
+            if (!r.exits) return;
+            Object.keys(r.exits).forEach(dir => {
+                const ex = getExitObj(r, dir);
+                if (!ex || !state.visited[ex.to] || !GAME_DATA.rooms[ex.to] || !GAME_DATA.rooms[ex.to].coords) return;
+                const c1 = r.coords, c2 = GAME_DATA.rooms[ex.to].coords;
+                svg.appendChild(svgEl("line", {
+                    x1: px(c1), y1: py(c1), x2: px(c2), y2: py(c2),
+                    stroke: "var(--zk-border)", "stroke-width": 2
+                }));
             });
         });
 
-        document.getElementById("zk-btn-map").onclick = openMapModal;
-        document.getElementById("zk-btn-inv").onclick = openInvModal;
-        document.getElementById("zk-btn-hint").onclick = showHint;
-        document.getElementById("zk-btn-solution").onclick = () => {
-            window.open(SITE_BASEURL + "/public/ZorkNatale2026/Grafo.png", "_blank", "noopener");
-        };
-        document.getElementById("zk-btn-save").onclick = () => saveGame(false);
-        document.getElementById("zk-btn-restart").onclick = () => {
-            if (confirm("Vuoi davvero riavviare la partita da capo? Il salvataggio locale verrà sovrascritto.")) {
-                logEl.innerHTML = "";
-                state = createInitialState();
-                saveGame(true);
-                moveToRoom(state.currentRoom, true);
-            }
-        };
-        document.getElementById("zk-btn-expand").onclick = () => {
-            const expanded = rootEl.classList.toggle("zk-expanded");
-            document.getElementById("zk-btn-expand").textContent = expanded ? "Riduci" : "Espandi";
-            inputEl.focus();
-        };
+        discovered.forEach(id => {
+            const r = GAME_DATA.rooms[id];
+            const x = px(r.coords), y = py(r.coords);
+            const isCur = id === state.currentRoom;
+            const g = svgEl("g", {});
+            g.appendChild(svgEl("rect", {
+                x: x - 46, y: y - 16, width: 92, height: 32, rx: 6,
+                fill: isCur ? "var(--zk-accent)" : "var(--zk-surface-2)",
+                stroke: isCur ? "var(--zk-accent)" : "var(--zk-border)",
+                "stroke-width": 2
+            }));
+            const label = svgEl("text", {
+                x: x, y: y + 4,
+                "text-anchor": "middle",
+                "font-size": 10,
+                "font-family": "Roboto Mono, monospace",
+                fill: isCur ? "var(--zk-accent-ink)" : "var(--zk-text)"
+            });
+            label.textContent = r.title.length > 14 ? r.title.slice(0, 13) + "…" : r.title;
+            g.appendChild(label);
+            svg.appendChild(g);
+        });
 
-        // =====================================================================
-        // AVVIO
-        // =====================================================================
-        document.getElementById("zk-page-title").textContent = GAME_DATA.meta.title || "Zork - Il Protocollo di Natale";
-        document.getElementById("zk-page-subtitle").textContent = GAME_DATA.meta.subtitle || "";
-        applyPrefs();
+        openModal(
+            "Mappa delle stanze scoperte (" + discovered.length + "/" + Object.keys(GAME_DATA.rooms).length + ")",
+            svg
+        );
+    }
 
-        const restored = loadGame();
-        if (restored) {
-            printSys("Bentornata! Ho ripristinato automaticamente la tua partita salvata.");
-            renderRoom(false);
-        } else {
-            state = createInitialState();
-            saveGame(true);
-            moveToRoom(state.currentRoom, true);
+    function openInvModal() {
+        if (!state) return;
+        if (!state.inventory.length) {
+            const p = document.createElement("p");
+            p.textContent = "Il tuo inventario è vuoto.";
+            openModal("Inventario condiviso", p);
+            return;
         }
+        const ul = document.createElement("ul");
+        state.inventory.forEach(id => {
+            const it = GAME_DATA.items[id];
+            const li = document.createElement("li");
+            const strong = document.createElement("strong");
+            strong.textContent = it ? it.name : id;
+            li.append(strong, " — " + (it && it.desc ? it.desc : ""));
+            ul.appendChild(li);
+        });
+        openModal("Inventario condiviso (" + state.inventory.length + ")", ul);
+    }
+
+    function openRoomModal() {
+        if (!currentRoomId || !currentGameMeta) return;
+        const link = buildShareUrl(currentRoomId);
+        const hostChar = (currentGameMeta.players && currentGameMeta.players.host && currentGameMeta.players.host.character) || "-";
+        const guestChar = currentGameMeta.players && currentGameMeta.players.guest ? currentGameMeta.players.guest.character : null;
+
+        const frag = document.getElementById("zk-tpl-room-modal").content.cloneNode(true);
+        frag.querySelector('[data-slot="code"]').textContent = currentRoomId;
+        frag.querySelector('[data-slot="mode"]').textContent = currentGameMeta.mode === "multi" ? "Multiplayer (2 Giocatori)" : "Single Player";
+        frag.querySelector('[data-slot="host"]').textContent = charBadgeText(hostChar);
+
+        if (currentGameMeta.mode === "multi") {
+            frag.querySelector('[data-slot="guest-row"]').classList.remove("zk-hidden");
+            const guestEl = frag.querySelector('[data-slot="guest"]');
+            if (guestChar) {
+                guestEl.textContent = charBadgeText(guestChar);
+            } else {
+                const em = document.createElement("em");
+                em.textContent = "In attesa...";
+                guestEl.replaceChildren(em);
+            }
+        }
+
+        frag.querySelector('[data-slot="link"]').textContent = link;
+        frag.querySelector('[data-slot="copy"]').addEventListener("click", async (e) => {
+            await copyText(link);
+            e.currentTarget.textContent = "Link copiato!";
+        });
+
+        openModal("Dettagli Room", frag);
+    }
+
+    // =====================================================================
+    // EVENTI UI, CRONOLOGIA, AUTOCOMPLETE TAB
+    // =====================================================================
+    function submitInput() {
+        const val = inputEl.value;
+        inputEl.value = "";
+        processCommand(val);
         inputEl.focus();
-    }) ();
+    }
+
+    document.getElementById("zk-btn-send").onclick = submitInput;
+    inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            submitInput();
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (cmdHistory.length && historyIdx > 0) {
+                historyIdx -= 1;
+                inputEl.value = cmdHistory[historyIdx];
+            }
+        } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (historyIdx < cmdHistory.length - 1) {
+                historyIdx += 1;
+                inputEl.value = cmdHistory[historyIdx];
+            } else {
+                historyIdx = cmdHistory.length;
+                inputEl.value = "";
+            }
+        } else if (e.key === "Tab") {
+            e.preventDefault();
+            if (!state) return;
+            const val = inputEl.value;
+            const lastWord = norm(val.split(" ").pop() || "");
+            if (!lastWord) return;
+            const candidates = []
+                .concat(Object.keys(VERB_MAP))
+                .concat(state.inventory.map(id => GAME_DATA.items[id].name))
+                .concat((state.roomItems[state.currentRoom] || []).map(id => GAME_DATA.items[id].name));
+            const found = candidates.find(c => norm(c).startsWith(lastWord));
+            if (found) {
+                const parts = val.split(" ");
+                parts[parts.length - 1] = found.toLowerCase();
+                inputEl.value = parts.join(" ");
+            }
+        }
+    });
+
+    document.querySelectorAll("#zk-keypad .zk-key").forEach(btn => {
+        btn.addEventListener("click", () => {
+            if (btn.dataset.dir) processCommand(btn.dataset.dir);
+            else if (btn.dataset.cmd) processCommand(btn.dataset.cmd);
+            else if (btn.dataset.prefill) {
+                inputEl.value = btn.dataset.prefill;
+                inputEl.focus();
+            } else if (btn.dataset.action === "map") openMapModal();
+        });
+    });
+
+    document.getElementById("zk-btn-map").onclick = openMapModal;
+    document.getElementById("zk-btn-inv").onclick = openInvModal;
+    document.getElementById("zk-btn-hint").onclick = () => showLocalHint();
+    document.getElementById("zk-btn-solution").onclick = () => {
+        window.open(SITE_BASEURL + "/public/TheChristmasProtocol/Grafo.png", "_blank", "noopener");
+    };
+    document.getElementById("zk-btn-room").onclick = openRoomModal;
+    document.getElementById("zk-btn-restart").onclick = restartRoom;
+    document.getElementById("zk-btn-menu").onclick = () => {
+        syncBrowserUrl(null);
+        showMenuScreen();
+    };
+    document.getElementById("zk-btn-expand").onclick = () => {
+        const expanded = rootEl.classList.toggle("zk-expanded");
+        document.getElementById("zk-btn-expand").textContent = expanded ? "Riduci" : "Espandi";
+        inputEl.focus();
+    };
+    document.getElementById("zk-btn-pass").onclick = passTurn;
+    document.getElementById("zk-btn-turnmode").onclick = toggleTurnMode;
+    document.getElementById("zk-btn-copy-link").onclick = async (e) => {
+        if (!currentRoomId) return;
+        await copyText(buildShareUrl(currentRoomId));
+        e.target.textContent = "Copiato!";
+        setTimeout(() => { e.target.textContent = "Copia link"; }, 1800);
+    };
+
+    // =====================================================================
+    // AVVIO: bind menu, controlla ?room=CODICE nell'URL, altrimenti menu
+    // =====================================================================
+    bindMenuEvents();
+    rootEl.classList.toggle("zk-scanlines", !!prefs.crt);
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialRoomParam = normalizeRoomCode(urlParams.get("room") || "");
+
+    if (initialRoomParam && isFirebaseConfigured) {
+        renderJoinRoomMenu(initialRoomParam);
+    } else {
+        renderMainMenu(initialRoomParam);
+    }
 </script>

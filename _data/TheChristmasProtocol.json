@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Zork - Il Protocollo di Natale",
-    "subtitle": "Un'avventura testuale interattiva in stile Zork per Natale 2026. Vesti i panni di Manu, Chierica Nana di Livello 2, e conquista i due Mandati di Apertura.",
+    "title": "Il Protocollo di Natale - Rune, Buste e il Destino dei Due Sigilli",
+    "subtitle": "Avventura testuale interattiva in stile Zork per Natale 2026: gioca in solitaria o in co-op a 2 con Chierica Nana e Ladro Umano per conquistare i due Mandati di Apertura.",
     "maxScore": 1000,
     "startRoom": "salotto_somma",
     "lettera_finale": [
