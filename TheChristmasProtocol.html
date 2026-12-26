@@ -962,6 +962,15 @@ project_name: The Christmas Protocol
         return c ? (c.icon + " " + c.name) : "Giocatore";
     }
 
+    function formatText(str, role) {
+        const r = role || myRole || "chierica";
+        const isFemale = r === "chierica";
+        const pgName = CHARACTERS[r] ? CHARACTERS[r].name : "Avventurier" + (isFemale ? "a" : "e");
+        return String(str || "")
+            .replace(/\{\{PG\}\}/g, pgName)
+            .replace(/\{\{([^,}]+),([^}]+)\}\}/g, (_, f, m) => (isFemale ? f : m));
+    }
+
     // Riferimenti DOM
     const rootEl = document.getElementById("zork-root");
     const menuScreenEl = document.getElementById("zk-menu-screen");
@@ -1993,22 +2002,23 @@ project_name: The Christmas Protocol
     function printSys(msg) { printText(msg, "zk-sys", false); }
     function printErr(msg) { printText(msg, "zk-err", false); }
 
-    function renderLogEntry(item, animate) {
+    function renderLogEntry(item, animate, role) {
         if (!item || !item.t) return;
+        const r = role || myRole;
 
         if (item.t === "room") {
             if (item.dark) {
                 appendRoomHeader("Buio assoluto", null);
-                printText(item.desc, "", animate);
+                printText(formatText(item.desc, r), "", animate);
                 return;
             }
             const imgSrc = item.hasImage
                 ? SITE_BASEURL + "/public/TheChristmasProtocol/" + encodeURIComponent(item.roomId) + ".jpeg"
                 : null;
             appendRoomHeader(item.title, imgSrc);
-            printText(item.desc, "", animate);
-            if (item.itemsLine) printText(item.itemsLine, "zk-sys", false);
-            if (item.npcsLine) printText(item.npcsLine, "zk-sys", false);
+            printText(formatText(item.desc, r), "", animate);
+            if (item.itemsLine) printText(formatText(item.itemsLine, r), "zk-sys", false);
+            if (item.npcsLine) printText(formatText(item.npcsLine, r), "zk-sys", false);
             if (Array.isArray(item.exits) && item.exits.length) {
                 const div = document.createElement("div");
                 div.className = "zk-entry zk-exits-line";
@@ -2023,13 +2033,13 @@ project_name: The Christmas Protocol
 
         if (item.t === "checkpoint") {
             const frag = document.getElementById("zk-tpl-checkpoint").content.cloneNode(true);
-            frag.querySelector('[data-slot="heading"]').textContent = "[" + (item.code || item.cpId) + "] " + (item.title || "");
+            frag.querySelector('[data-slot="heading"]').textContent = "[" + (item.code || item.cpId) + "] " + formatText(item.title || "", r);
             const pre = frag.querySelector('[data-slot="ascii"]');
             if (item.ascii) {
                 pre.textContent = item.ascii;
                 pre.classList.remove("zk-hidden");
             }
-            setTextWithBreaks(frag.querySelector('[data-slot="text"]'), item.text || "");
+            setTextWithBreaks(frag.querySelector('[data-slot="text"]'), formatText(item.text || "", r));
             const wrap = document.createElement("div");
             wrap.className = "zk-entry";
             wrap.appendChild(frag);
@@ -2049,7 +2059,7 @@ project_name: The Christmas Protocol
                 meta.lettera_finale.forEach(p => {
                     const pe = document.createElement("p");
                     pe.className = "giustificato";
-                    pe.textContent = p;
+                    pe.textContent = formatText(p, r);
                     letterBox.appendChild(pe);
                 });
             }
@@ -2060,15 +2070,15 @@ project_name: The Christmas Protocol
                 meta.voucher_extra.forEach(v => {
                     const li = document.createElement("li");
                     const strong = document.createElement("strong");
-                    strong.textContent = v.titolo || "";
-                    li.append(strong, ": " + (v.descrizione || ""));
+                    strong.textContent = formatText(v.titolo || "", r);
+                    li.append(strong, ": " + formatText(v.descrizione || "", r));
                     ul.appendChild(li);
                 });
             }
 
             if (meta.crediti) {
                 const cr = frag.querySelector('[data-slot="credits"]');
-                cr.textContent = meta.crediti;
+                cr.textContent = formatText(meta.crediti, r);
                 cr.classList.remove("zk-hidden");
             }
 
@@ -2082,7 +2092,7 @@ project_name: The Christmas Protocol
         }
 
         if (item.t === "dialogue") {
-            printText(item.npcName + ': "' + item.text + '"', "", animate);
+            printText(item.npcName + ': "' + formatText(item.text, r) + '"', "", animate);
             if (Array.isArray(item.choices) && item.choices.length) {
                 const frag = document.getElementById("zk-tpl-dialogue-choices").content.cloneNode(true);
                 const list = frag.querySelector('[data-slot="list"]');
@@ -2091,7 +2101,7 @@ project_name: The Christmas Protocol
                     const strong = document.createElement("strong");
                     strong.style.color = "var(--zk-accent)";
                     strong.textContent = (i + 1) + ")";
-                    row.append(strong, " " + lbl);
+                    row.append(strong, " " + formatText(lbl, r));
                     list.appendChild(row);
                 });
                 const wrap = document.createElement("div");
@@ -2112,10 +2122,10 @@ project_name: The Christmas Protocol
             return;
         }
 
-        if (item.t === "sys") { printText(item.text, "zk-sys", false); return; }
-        if (item.t === "err") { printText(item.text, "zk-err", false); return; }
-        if (item.t === "ok") { printText(item.text, "zk-ok", animate); return; }
-        printText(item.text || "", "", animate);
+        if (item.t === "sys") { printText(formatText(item.text, r), "zk-sys", false); return; }
+        if (item.t === "err") { printText(formatText(item.text, r), "zk-err", false); return; }
+        if (item.t === "ok") { printText(formatText(item.text, r), "zk-ok", animate); return; }
+        printText(formatText(item.text || "", r), "", animate);
     }
 
     function renderLogDoc(docId, data, animate) {
@@ -2129,7 +2139,8 @@ project_name: The Christmas Protocol
             appendCmd(prefix + data.cmd);
         }
         if (Array.isArray(data.entries)) {
-            data.entries.forEach(item => renderLogEntry(item, animate));
+            const role = data.actorRole || myRole;
+            data.entries.forEach(item => renderLogEntry(item, animate, role));
         }
         if (animate && Array.isArray(data.sounds)) {
             data.sounds.forEach((snd, idx) => {
