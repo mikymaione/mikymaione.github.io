@@ -4,7 +4,7 @@ title: Michele Maione
 ---
 	<h2>Welcome!</h2>
 
-	<div>
+	<div aria-hidden="true">
 		<i class="bi bi-person-vcard"></i>
 		<i class="bi bi-journal-text"></i>
 		<i class="bi bi-code-slash"></i>
@@ -13,26 +13,26 @@ title: Michele Maione
 	</div>
 
 	<p class="giustificato">
-		I am a <strong>computer scientist</strong> dedicated to technical excellence, algorithmic research, and collective progress, focusing on complex architectures and intelligent systems. 
-		This website serves as a public repository of my professional journey, academic research, and open-source contributions, and it is itself <strong>open-source</strong> and hosted on 
-		<a target="_blank" href="https://github.com/mikymaione/mikymaione.github.io">GitHub</a>, 
-		where you can consult the repository for contributions.
+		I am a <strong>computer scientist</strong> dedicated to technical excellence, algorithmic research, and collective progress, focusing on complex architectures and intelligent systems.
+		This website serves as a public archive of my academic research, open-source contributions, and readings, and it is itself <strong>open-source</strong> and hosted on
+		<a rel="noopener" target="_blank" href="https://github.com/mikymaione/mikymaione.github.io">GitHub</a>,
+		where you can inspect the source code and contribute.
 	</p>
 
 	<section>
-		<h3>Professional assets</h3>
+		<h3>Documents</h3>
 		<p>
-			You can download my latest professional documentation here:
+			If you are looking for my formal documentation:
 		</p>
 
 		<ul>
 			<li>
 				<i class="bi bi-file-pdf"></i>
-				<a target="_blank" href="coverletter.pdf">Cover letter</a>
+				<a rel="noopener" target="_blank" href="coverletter.pdf">Cover letter</a>
 			</li>
 			<li>
 				<i class="bi bi-file-pdf"></i> 
-				<a target="_blank" href="curriculum.pdf">Curriculum vitae</a>
+				<a rel="noopener" target="_blank" href="curriculum.pdf">Curriculum vitae</a>
 			</li>
 		</ul>
 	</section>
@@ -47,20 +47,18 @@ title: Michele Maione
 		<script>
 			const players = [
 				{% for p in site.data.personaggi %}
-					{ id: "{{ p.id }}", copyright: "{{ p.copyright }}" }
-				{% unless forloop.last %},{% endunless %}
+					{ id: {{ p.id | jsonify }}, copyright: {{ p.copyright | jsonify }} }{% unless forloop.last %},{% endunless %}
 				{% endfor %}
 			];
 
-			const i = Math.floor(Math.random() * players.length);
-			const selectedPlayer = players[i]; // Questa variabile serviva!
+			if (players.length > 0) {
+				const selectedPlayer = players[Math.floor(Math.random() * players.length)];
+				const thePlayer = document.getElementById("thePlayer");
+				const playerDesc = document.getElementById("playerDescription");
 
-			let thePlayer = document.getElementById("thePlayer");       
-			let playerDesc = document.getElementById("playerDescription");
-
-			// Aggiorniamo tutto
-			thePlayer.src = `images/players/${selectedPlayer.id}.png`;
-			thePlayer.alt = `Pixel art of ${selectedPlayer.copyright}`;
-			playerDesc.innerText = selectedPlayer.copyright;
+				thePlayer.src = `images/players/${selectedPlayer.id}.png`;
+				thePlayer.alt = `Pixel art of ${selectedPlayer.copyright}`;
+				playerDesc.textContent = selectedPlayer.copyright;
+			}
 		</script>
 	</section>
