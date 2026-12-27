@@ -11,7 +11,7 @@ title: Blog - Michele Maione
 		{% for post in site.data.mastodon_posts %}				
 		<section id="{{ post.id }}">
 			<h3>
-				<a href="{{ post.url }}" rel="external" target="_blank" title="View post on Mastodon"><i class="bi bi-mastodon"></i></a>
+				<a href="{{ post.url }}" rel="external" target="_blank" title="View post on Mastodon"><i class="ph-fill ph-mastodon-logo" aria-hidden="true"></i></a>
 				<span class="m-date" data-utc="{{ post.created_at }}"></span>
 			</h3>
 
@@ -39,22 +39,22 @@ title: Blog - Michele Maione
 
 			<div class="mastodon_share">
 				<span class="cur_help" title="{{ post.replies_count }} replies">
-					<i class="bi bi-reply{% if post.replies_count > 0 %}-fill{% endif %}"></i> 
+					<i class="ph{% if post.replies_count > 0 %}-fill{% endif %} ph-arrow-bend-up-left" aria-hidden="true"></i>
 					{{ post.replies_count }}
 				</span>
 
 				<span class="cur_help" title="{{ post.reblogs_count }} reblogs">
-					<i class="bi bi-share{% if post.reblogs_count > 0 %}-fill{% endif %}"></i> 
+					<i class="ph{% if post.reblogs_count > 0 %}-fill{% endif %} ph-repeat" aria-hidden="true"></i>
 					{{ post.reblogs_count }}
 				</span>
 
 				<span class="cur_help" title="{{ post.quotes_count }} quotes">
-					<i class="bi bi-chat-quote{% if post.quotes_count > 0 %}-fill{% endif %}"></i> 
+					<i class="ph{% if post.quotes_count > 0 %}-fill{% endif %} ph-quotes" aria-hidden="true"></i>
 					{{ post.quotes_count }}
 				</span>
 
 				<span class="cur_help" title="{{ post.favourites_count }} favourites">
-					<i class="bi bi-star{% if post.favourites_count > 0 %}-fill{% endif %}"></i> 
+					<i class="ph{% if post.favourites_count > 0 %}-fill{% endif %} ph-star" aria-hidden="true"></i>
 					{{ post.favourites_count }}
 				</span>
 			</div>
