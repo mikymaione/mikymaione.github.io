@@ -9,7 +9,7 @@ title: Bookshelf - Michele Maione
 	{% assign libri_ordinati = site.data.Bookshelf | sort: 'Title' | sort: 'LastName' %}
 	{% assign gruppi_lettere = libri_ordinati | group_by_exp: "libro", "libro.LastName | slice: 0 | upcase" %}
 
-	<p>
+	<p class="letter-index" aria-label="Alphabetical index">
 		{% for gruppo in gruppi_lettere %}
 		<a href="#letter-{{ gruppo.name }}">{{ gruppo.name }}</a>{% unless forloop.last %} | {% endunless %}
 		{% endfor %}
@@ -18,15 +18,15 @@ title: Bookshelf - Michele Maione
 	<table>
 		<thead>
             <tr>
-				<th><strong>Author</strong></th>
-				<th><strong>Title</strong></th>
+				<th scope="col">Author</th>
+				<th scope="col">Title</th>
 			</tr>
 		</thead>
 		<tbody>
 			{% for gruppo in gruppi_lettere %}
 			<!-- Riga separatrice con la sola iniziale -->
 			<tr id="letter-{{ gruppo.name }}" class="letter-header">
-				<td colspan="2">
+				<td colspan="2" scope="colgroup">
 					<em>
 						<b>
 							{{ gruppo.name }}
@@ -39,7 +39,7 @@ title: Bookshelf - Michele Maione
 			{% for libro in gruppo.items %}
 			<tr>
 				<td>{{ libro.Authors }}</td>
-				<td class="giustificato">{{ libro.Title }}</td>
+				<td>{{ libro.Title }}</td>
 			</tr>
 			{% endfor %}
 			{% endfor %}

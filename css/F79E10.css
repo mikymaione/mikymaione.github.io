@@ -134,8 +134,23 @@ a:hover {
     }
 }
 
+.letter-header {
+    background-color: transparent !important;
+    color: #F79E10;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.letter-header td,
+.letter-header th {
+    padding: 16px 8px 6px;
+    border-bottom: 2px solid #F79E10;
+    text-align: left;
+}
+
 table {
     width: 100%;
+    border-collapse: collapse;
 }
 
 thead tr {
@@ -156,6 +171,11 @@ tfoot tr {
 
 td {
     vertical-align: top;
+}
+
+th,
+td {
+    padding: 8px;
 }
 
 @media (prefers-color-scheme: light) {
