@@ -1,5 +1,221 @@
 [
     {
+        "id": "117857545109374831",
+        "created_at": "2026-12-27T09:23:40.256Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117857545109374831",
+        "url": "https://mastodon.social/@mikymaione/117857545109374831",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p>The Everything Project sta ricreando da zero alternative open source (licenza MIT) ai software proprietari più famosi: suite Office, editor foto/video/3D, CAD, gestionali, email, chat e giochi.</p><p>È tutto raccolto in un unico repository su GitHub, ma se vuoi usarle subito nel browser senza installare nulla, sono già pronte su Puter (con un piano gratuito o abbonamenti per più spazio e AI).</p><p>Vale la pena darci un&#39;occhiata!</p><p><a href=\"https://github.com/HeyPuter/everything\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/HeyPuter/everything</span><span class=\"invisible\"></span></a></p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 155,
+            "following_count": 603,
+            "statuses_count": 862,
+            "last_status_at": "2026-12-27",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [],
+        "mentions": [],
+        "tags": [],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": null,
+        "card": {
+            "url": "https://github.com/HeyPuter/everything",
+            "title": "GitHub - HeyPuter/everything: We're rebuilding and open-sourcing the world’s software from scratch.",
+            "description": "We're rebuilding and open-sourcing the world’s software from scratch. - HeyPuter/everything",
+            "language": "en",
+            "type": "link",
+            "author_name": "",
+            "author_url": "",
+            "provider_name": "GitHub",
+            "provider_url": "",
+            "html": "",
+            "width": 672,
+            "height": 343,
+            "image": "https://files.mastodon.social/cache/preview_cards/images/210/687/132/original/1b645f2a5b4aa1b9.png",
+            "image_description": "We're rebuilding and open-sourcing the world’s software from scratch. - HeyPuter/everything",
+            "embed_url": "",
+            "blurhash": "UKP7919F$xxv-;M|IV-;~p?bx^IU_3j[RjM{",
+            "published_at": null,
+            "authors": []
+        },
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
+        "id": "117857524675051829",
+        "created_at": "2026-12-27T09:18:28.454Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117857524675051829",
+        "url": "https://mastodon.social/@mikymaione/117857524675051829",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p>Davide Eynard (Mozilla.ai) esplora se il reverse engineering con AI possa favorire l&#39;apprendimento più che la semplice clonazione di software. Dopo i dubbi su &quot;vibe reversing&quot; e lock-in commerciale, testa modelli open-weight locali (es. Qwen) e tool open-source su API, binari e web app, separando analisi e tutorial interattivi. Conclusione: il valore dell&#39;open source resta la comprensione condivisa e la comunità, non la copia isolata di codice.</p><p><a href=\"https://blog.mozilla.ai/on-ai-reverse-engineering/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.mozilla.ai/on-ai-reverse-</span><span class=\"invisible\">engineering/</span></a></p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/533728cdefbccd8f.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 155,
+            "following_count": 603,
+            "statuses_count": 862,
+            "last_status_at": "2026-12-27",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [],
+        "mentions": [],
+        "tags": [],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": null,
+        "card": {
+            "url": "https://blog.mozilla.ai/on-ai-reverse-engineering/",
+            "title": "On AI Reverse Engineering",
+            "description": "Can AI-assisted reverse engineering help us learn rather than simply replicate software? Through experiments with local models and open-source tools, we explored how it can deepen our understanding of software and foster collaboration in the open-source community.",
+            "language": "en",
+            "type": "link",
+            "author_name": "",
+            "author_url": "",
+            "provider_name": "Mozilla.ai",
+            "provider_url": "",
+            "html": "",
+            "width": 662,
+            "height": 348,
+            "image": "https://files.mastodon.social/cache/preview_cards/images/219/761/762/original/ac551b75f80814fc.png",
+            "image_description": "",
+            "embed_url": "",
+            "blurhash": "UpKp2A0had%1f+WBjsoLo~kDj]WBkXa}oLjs",
+            "published_at": "2026-12-23T12:02:47.000Z",
+            "authors": []
+        },
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
         "id": "117836136136317128",
         "created_at": "2026-12-23T14:39:05.300Z",
         "in_reply_to_id": null,
