@@ -1,6 +1,33 @@
+:root {
+    color-scheme: light dark;
+
+    --accent: #F79E10;
+    --accent-text: var(--accent);
+
+    --bg: #FFFFFF;
+    --fg: #000000;
+    --fg-heading: #464453;
+    --fg-muted: #464453;
+    --not-active: #464453;
+    --surface: #F2F2F2;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #000000;
+        --fg: #FFFFFF;
+        --fg-heading: #F2F2F2;
+        --fg-muted: #C0C0C0;
+        --not-active: #FFFFFF;
+        --surface: #111111;
+    }
+}
+
 html {
     scroll-behavior: smooth;
-    scrollbar-color: #F79E10 Canvas;
+    scrollbar-color: var(--accent) var(--bg);
+    background-color: var(--bg);
+    color: var(--fg);
     overflow-x: hidden;
 }
 
@@ -10,14 +37,23 @@ body {
     max-width: 745px;
     margin: auto;
 
-    padding-top: 0px;
-    padding-bottom: 1em;
-    padding-right: 1em;
-    padding-left: 1em;
+    padding: 0 1em 1em 1em;
 
     font-family: 'Roboto Mono';
 
-    accent-color: #F79E10;
+    background-color: var(--bg);
+    color: var(--fg);
+    accent-color: var(--accent);
+}
+
+::selection {
+    background-color: var(--accent);
+    color: #000000;
+}
+
+h2,
+h3 {
+    color: var(--fg-heading);
 }
 
 footer {
@@ -33,6 +69,12 @@ footer {
 figcaption {
     font-size: small;
     font-style: italic;
+}
+
+.disab figcaption,
+footer,
+ruby {
+    color: var(--fg-muted);
 }
 
 iframe {
@@ -60,13 +102,14 @@ iframe {
 em,
 a:link,
 a:visited {
-    color: #F79E10;
+    color: var(--accent-text);
 }
 
 a:active,
-a:hover {
-    color: black;
-    background-color: #F79E10;
+a:hover,
+a:focus-visible {
+    color: #000000;
+    background-color: var(--accent);
 }
 
 .not-active {
@@ -74,6 +117,7 @@ a:hover {
     cursor: default;
     text-decoration: none;
     font-weight: bold;
+    color: var(--not-active) !important;
 }
 
 .img-max-size {
@@ -90,47 +134,9 @@ a:hover {
     margin-top: 1em;
 }
 
-@media (prefers-color-scheme: light) {
-    body {
-        background: white;
-        color: black;
-    }
-
-    .disab figcaption,
-    h2,
-    h3,
-    footer,
-    ruby {
-        color: #464453;
-    }
-
-    .not-active {
-        color: #464453 !important;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #333;
-        color: #FFF;
-    }
-
-    .disab figcaption,
-    h2,
-    h3,
-    footer,
-    ruby {
-        color: #F2F2F2;
-    }
-
-    .not-active {
-        color: #FFF !important;
-    }
-}
-
 .letter-header {
     background-color: transparent !important;
-    color: #F79E10;
+    color: var(--accent-text);
     font-weight: bold;
     font-size: 1.2em;
 }
@@ -138,7 +144,7 @@ a:hover {
 .letter-header td,
 .letter-header th {
     padding: 16px 8px 6px;
-    border-bottom: 2px solid #F79E10;
+    border-bottom: 2px solid var(--accent);
     text-align: left;
 }
 
@@ -148,8 +154,8 @@ table {
 }
 
 thead tr {
-    background-color: #F79E10;
-    color: black;
+    background-color: var(--accent);
+    color: #000000;
 }
 
 thead {
@@ -159,8 +165,9 @@ thead {
 }
 
 tfoot tr {
-    color: #F79E10;
-    background-color: black;
+    color: var(--accent);
+    background-color: #000000;
+    border-top: 2px solid var(--accent);
 }
 
 td {
@@ -172,33 +179,14 @@ td {
     padding: 8px;
 }
 
-@media (prefers-color-scheme: light) {
-    tr:nth-child(even) {
-        background-color: #f2f2f2;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    tr:nth-child(even) {
-        background-color: #3d3d3d;
-    }
+tr:nth-child(even) {
+    background-color: var(--surface);
 }
 
 .bullet {
     text-align: center;
     margin: 32px 0;
-}
-
-@media (prefers-color-scheme: light) {
-    .bullet {
-        color: #464453;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    .bullet {
-        color: #F2F2F2;
-    }
+    color: var(--fg-muted);
 }
 
 .mastodon_share {
