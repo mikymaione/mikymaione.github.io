@@ -2,13 +2,18 @@ name: Fetch Mastodon Posts
 
 on:
   schedule:
-    # Gira al minuto zero, ogni 2 ore, dalle 06:00 alle 22:00 UTC (08:00-24:00 italiane)
-    # Scatterà alle: 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00 UTC
-    - cron: '0 6-22/2 * * *'
+    # Gira al minuto 17 (evita il picco del minuto 0), ogni 2 ore, dalle 06:00 alle 22:00 UTC
+    # Inverno (CET, UTC+1): 07:17, 09:17, 11:17, 13:17, 15:17, 17:17, 19:17, 21:17, 23:17
+    # Estate (CEST, UTC+2): 08:17, 10:17, 12:17, 14:17, 16:17, 18:17, 20:17, 22:17, 00:17
+    - cron: '17 6-22/2 * * *'
   workflow_dispatch: # Ti permette di avviare lo script anche a mano dalla scheda "Actions" su GitHub
 
 permissions:
   contents: write # Permesso fondamentale per consentire all'Action di fare il push del JSON aggiornato
+
+concurrency:
+  group: fetch-mastodon
+  cancel-in-progress: false # Evita sovrapposizioni senza interrompere un push già avviato
 
 jobs:
   build:
@@ -16,17 +21,17 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
-        python-version: '3.10'
+        python-version: '3.13'
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install requests; fi
 
     - name: Run Python Script
       run: python fetch_mastodon.py
@@ -39,7 +44,10 @@ jobs:
         # Verifica se ci sono modifiche nel file JSON per evitare commit vuoti che fallirebbero
         if [ -n "$(git status --porcelain _data/mastodon_posts.json)" ]; then
           git add _data/mastodon_posts.json
-          git commit -m "chore: auto-update mastodon posts [skip ci]"
+          # Senza [skip ci], così GitHub Pages (se configurato su push) può ricostruire il sito
+          git commit -m "chore: auto-update mastodon posts"
+          # Riallinea eventuali commit manuali arrivati nel frattempo prima del push
+          git pull --rebase origin "${{ github.ref_name }}"
           git push
         else
           echo "No new posts found. Skipping commit."
