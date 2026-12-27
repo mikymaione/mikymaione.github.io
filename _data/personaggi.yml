@@ -1,88 +1,127 @@
 - id: "ape_escape"
   copyright: "Ape Escape © 1999 Sony Interactive Entertainment"
+  jingle: ApeEscape:d=4,o=5,b=140:8e6,8d6,8c6,8a,8g,8e,8g,8a,8c6,8a,8g,8e,4d,4p,8e6,8d6,8c6,8a,8g,8e,8g,8a,8c6,8d6,8e6,8g6,4e6,4p
 - id: "assasin_creed"
   copyright: "Assassin's Creed © 2007 Ubisoft"
+  jingle: EziosFamily:d=4,o=5,b=110:8a4,8e,8a4,8e,8a4,8e,8a4,8e,8c,8e,8c,8e,8c,8e,8c,8e,8d,8f,8d,8f,8d,8f,8d,8f,8e,8g#,8e,8g#,8e,8g#,8e,8g#,2a,4g,4f,2e,4d,4c,2b4,2e
 - id: "batman"
   copyright: "Batman © 1939 DC Comics"
+  jingle: batman:d=8,o=5,b=180:b,b,a#,a#,a,a,a#,a#,b,b,a#,a#,a,a,a#,a#,4b,p,4b
 - id: "bomberman"
   copyright: "Bomberman © 1983 Konami"
+  jingle: bomberman:d=4,o=5,b=125:16b4,16b4,16b,16b4,16d,16p,16f#,16g#,16a,16p,16a,16p,8g#,8p,16a4,16a4,16a,16a4,16c#,16p,16e,16f#,16g,16p,16f#,16g,16a4,16g#4,8a4,16f#4,16f#4,16f#,16f#4,16e,16p,16d#,16e,16f#4,16p,16f#,16p,8f#.4,16p,16f#4,16f#4,16f#,16f#4,16e,16p,16d#,16e,16f#4,16p,16f#,16p,16f#4,16f#4,16g#4,16a#4
 - id: "crash"
   copyright: "Crash Bandicoot © 1996 Activision"
+  jingle: CrashBan:d=32,o=5,b=56:p,16e.,a#.,b.,a.,16g#.,d#.,16e.,a#.,b.,a#.,16a.,d#.,16e.,a#.,b.,a.,g#.,e.,d.,e.,16g.,16g.,g.,16a.,16e.,a#.,b.,a.,16g#.,d#.,16e.,a#.,b.,a#.,16a.,d#.,16e.,a#.,b.,a.,g#.,e.,d.,e.,16g.,16g.,g.,16a.
 - id: "devil_may_cry"
   copyright: "Devil May Cry © 2001 Capcom"
+  jingle: DevilsNeverCry:d=8,o=5,b=140:e,e,g,e,a,g,f#,e,d,d,f#,d,g,f#,e,d,c,c,e,c,f#,e,d,c,b4,b4,d#,b4,e,4p
 - id: "donkey_kong"
   copyright: "Donkey Kong © 1981 Nintendo"
+  jingle: DonkeyKo:d=4,o=5,b=140:32p,8a#,8p,8d6,16p,16f.6,16g.6,16f.6,8a#,8p,8d6,16p,16f.6,16g.6,16f.6,8a#,8p,8d6,16p,16f.6,16g.6,16f.6,8a#,8p,8d6,16p,16f.6,16g.6,16f.6
 - id: "doom"
   copyright: "DOOM © 1993 id Software"
+  jingle: doom:d=4,o=5,b=112:16e4,16e4,16e,16e4,16e4,16d,16e4,16e4,16c,16e4,16e4,16a#4,16e4,16e4,16b4,16c,16e4,16e4,16e,16e4,16e4,16d,16e4,16e4,16c,16e4,16e4,a#4,16p,16e4,16e4,16e,16e4,16e4,16d,16e4,16e4,16c,16e4,16e4,16a#4,16e4,16e4,16b4,16c,16e4,16e4,16e,16e4,16e4,16d,16e4,16e4,16c,16e4,16e4,a#4,16p,16a4,16a4,16a,16a4,16a4,16g,16a4,16a4,16f,16a4,16a4,16d#,16a4,16a4,16e,16f,16a4,16a4,16a,16a4,16a4,16g,16a4,16a4,16f,16a4,16a4,d#
 - id: "dragons_lair"
   copyright: "Dragon's Lair © 1983 Digital Leisure"
 - id: "duke_nukem"
-  copyright: "Duke Nukem © 1991 Gearbox Software"
+  copyright: "Duke Nukem © 1991 Gearbox Software"  
+  jingle: duke3d:d=4,o=5,b=90:16f#4,16a4,16p,16b4,8p,16f#4,16b4,16p,16c#,8p,16f#4,16c#,16p,16d,16p,16f#4,16p,8c#,16b4,16a4,16f#4,16e4,16f4,16f#4,16g4,16b4,16a4,16g4,16f#4,16a4,16p,16f#4,16a4,16p,16b4,8p,16f#4,16b4,16p,16c#,8p,16f#4,16c#,16p,16d,16p,16f#4,16p,8c#,16b4,16a4,16f#4,16e4,16f4,16f#4,16g4,16b4,16a4,16g4,16f#4,16a4
 - id: "fallout"
   copyright: "Fallout © 1997 Bethesda Softworks"
+  jingle: Fallout4:d=4,o=5,b=100:2a4,2e,2f,2d,2a4,2e,2g,2f,2a4,2e,2f,2d,2c,2b4,1a4
 - id: "final_fantasy_7"
   copyright: "Final Fantasy VII © 1997 Square Enix"
+  jingle: FinalFantasy7Theme:d=4,o=5,b=160:2c,2d,2e,1b,1a,2c,2d,2e,2g,2f,2c,2d,2c,32p,2d,2e,1b,1a,2c,2c,2d,2e,2g,2f,2d,1c
 - id: "god_of_war"
   copyright: "God of War © 2005 Sony Interactive Entertainment"
+  jingle: GodOfWarClassic:d=8,o=4,b=120:4d,d,d,4f,4e,4d,d,d,4g,4f,4e,4d,c,d,2a3
 - id: "grand_theft_auto"
   copyright: "Grand Theft Auto © 1997 Rockstar Games"
+  jingle: GrandThe:d=16,o=5,b=100:8b,8b,32b,p,32p,a,b,d6,b,p,a,8b.,p,g,p,8g,32g,32p,8f#,8f#,32f#,32p,8a,8a#
 - id: "indiana_jones"
   copyright: "Indiana Jones © 1981 Lucasfilm"
+  jingle: IndianaJ:d=4,o=5,b=250:e,8p,8f,8g,8p,2c.6,8p.,d,8p,8e,1f,p.,g,8p,8a,8b,8p,2f.6,p,a,8p,8b,2c6,2d6,2e6,e,8p,8f,8g,8p,1c6,p,d6,8p,8e6,1f6,g,8p,8g,e.6,8p,d6,8p,8g,e.6,8p,d6,8p,8g,f.6,8p,e6,8p,8d6,1c6
 - id: "katamari"
   copyright: "Katamari Damacy © 2004 Bandai Namco"
+  jingle: Katamari:d=8,o=5,b=140:c6,a,c6,a,c6,a,c6,a,4d6,4c6,4a,4p,g,a,c6,d6,4e6,4d6,4c6,2a
 - id: "kingdom_hearts"
   copyright: "Kingdom Hearts © 2002 Disney/Square Enix"
+  jingle: DearlyBeloved:d=4,o=5,b=100:e6,d6,g,2c6,8b,8c6,d6,2e6,e6,d6,g,2f6,8e6,8d6,c6,2b,e6,d6,g,2c6,8b,8c6,d6,2e6,g6,f6,e6,d6,2c6
 - id: "lemmings"
   copyright: "Lemmings © 1991 Rockstar North"
+  jingle: lemmings:d=4,o=5,b=140:f#6,8f#.6,16f#6,8f#.6,16e6,d6,f#6,8f#.6,16f#6,16f#.6,16g6,16f#.6,e6,f#6,8f#.6,16f#6,8f#.6,16g6,a6,1c#6,b,8b.,16b,8b.,16c#6,d6,c#6,8c#.6,16c#6,8c#.6,16d6,e6,a6,f#6,d6,a,1e6
 - id: "mario_bros"
   copyright: "Mario Bros. © 1983 Nintendo"
+  jingle: Theme:d=4,o=6,b=100:16e,16e,32p,8e,16c,8e,8g,8p,8g5,8p,8c,16p,8g5,16p,8e5,16p,8a5,8b5,16a_5,8a5,16g.5,16e,16g,8a,16f,8g,8e,16c,16d,8b5,16p,8c,16p,8g5,16p,8e5,16p,8a5,8b5,16a_5,8a5,16g.5,16e,16g,8a,16f,8g,8e,16c,16d,8b5,8p,16g,16f_,16f
 - id: "max_payne"
   copyright: "Max Payne © 2001 Remedy Entertainment"
+  jingle: MaxPayne:d=4,o=5,b=112:8g,8c6,8d#6,2d.6,8c6,8b,2c.6,8g,8c6,8d#6,2d.6,8d#6,8f6,2d.6,8g,8c6,8d#6,2d.6,8c6,8b,2c.6,8g6,8f6,8d#6,8d6,8c6,8d6,8b,1c6
 - id: "meat_boy"
   copyright: "Super Meat Boy © 2010 Team Meat"
+  jingle: MeatBoyMain:d=8,o=5,b=160:e,g,a,a#,b,4a,4g,e,g,a,a#,b,4d6,4b,e,g,a,a#,b,4a,4g,4e,4d,2e
 - id: "medi_evil"
   copyright: "MediEvil © 1998 Sony Interactive Entertainment"
+  jingle: MediEvil:d=4,o=5,b=140:8d,8f,8a,d6,8c#6,8d6,8e6,8d6,8c#6,a,8g,8a,8b,8a,8g,f,8e,8f,8g,8f,8e,d
 - id: "megaman"
-  copyright: "Mega Man © 1987 Capcom"
+  copyright: "Mega Man © 1987 Capcom"  
 - id: "metal_gear_solid"
   copyright: "Metal Gear Solid © 1998 Konami"
+  jingle: MGS:d=4,o=5,b=140:8e,8d,2c,8d,8e,8a4,4e,2d,8c,8d,2e,8a,8g,8e,4c,2d,8f,8a,8c6,8b,8c6,8d6,4c6,2a,8g,8a,4.b,8c6,4b,8a,8g,1a
 - id: "metroid"
   copyright: "Metroid © 1986 Nintendo"
+  jingle: kraidbase:d=4,o=5,b=160:e,32p,8b4,32p,a,32p,8c,32p,f#,32p,8d,32p,b4,32p,8a#4,32p,e,32p,8b4,32p,a,32p,8c,32p,f#,32p,8d,32p,b4,32p,8a#4,32p,e,32p,8b4,32p,a,32p,8c,32p,f#,32p,8d,32p,b4,32p,8a#4,32p,e,32p,8b4,32p,a,32p,8c,32p,f#,32p,8d,32p,b4,32p,8a#4,32p
 - id: "monkey_island"
   copyright: "The Secret of Monkey Island © 1990 Lucasfilm Games"
+  jingle: SecretOf:d=4,o=5,b=200:g,8p,8g,8a#,8p,8d6,8p,8c#6,8p,8c#6,8p,a,p,8d#,8p,8d#,8p,d#,p,8d,8p,8d,8p,d,p,g,8p,8g,8a#,8p,8d6,8p,8e6,8p,8e6,8p,c#6,p,8c,8p,8c,8p,8c,8p,8c,8p,2d
 - id: "mortal_kombat"
   copyright: "Mortal Kombat © 1992 Warner Bros."
+  jingle: MortalKo:d=4,o=6,b=35:32a#5,32a#5,32c#6,32a#5,32d#6,32a#5,32f6,32d#6,32c#6,32c#6,32f6,32c#6,32g#6,32c#6,32f6,32c#6,32g#5,32g#5,32c6,32g#5,32c#6,32g#5,32d#6,32c#6,32f#5,32f#5,32a#5,32f#5,32c#6,32f#5,32c#6,32c6,32a#5,32a#5,32c#6,32a#5,32d#6,32a#5,32f6,32d#6,32c#6,32c#6,32f6,32c#6,32g#6,32c#6,32f6,32c#6,32g#5,32g#5,32c6,32g#5,32c#6,32g#5,32d#6,32c#6,32f#5,32f#5,32a#5,32f#5,32c#6,32f#5,32c#6,32c6
 - id: "ninja_turtles"
   copyright: "Teenage Mutant Ninja Turtles © 1984 Viacom"
+  jingle: TeenageM:d=4,o=5,b=100:8e,8f#,8e,8f#,8e,16f#,8e.,8f#,8g,8a,8g,8a,8g,16a,8g.,8a,8c6,8d6,8c6,8d6,8c6,16d6,8c.6,8d6,16a,16a,16a,16a,8g,8a,8p,16a,16a,16a,16a
 - id: "odd_world"
   copyright: "Oddworld © 1997 Oddworld Inhabitants"
+  jingle: AbeChant:d=8,o=4,b=120:c,e,g,e,c,p,c,e,g,e,c
 - id: "pokemon"
   copyright: "Pokémon © 1996 Nintendo/Creatures Inc./GAME FREAK"
+  jingle: Pokemon:d=16,o=5,b=112:32p,f,a#,c6,c#6,c6,c#6,d#6,2f6,a#,c6,8c#6,8f6,8d#6,32c#.6,32d#.6,32c#.6,8c6,8g#.,f,a#,c6,c#6,c6,c#6,d#6,2f6,8a#,c#6,8f6,a,d#6,4g#6
 - id: "prince_of_persia"
   copyright: "Prince of Persia © 1989 Ubisoft"
+  jingle: PrinceOfPersia:d=4,o=5,b=125:8e,8f,8g#,8a,8b,8c6,8b,8a,8g#,8a,8g#,8f,2e,8e,8f,8g#,8a,8b,8c6,8d6,8c6,8b,8a,8g#,8f,2e,8a,8b,8c6,8d6,8e6,8f6,8e6,8d6,8c6,8b,8a,8g#,2a
 - id: "punch_out"
   copyright: "Punch-Out!! © 1983 Nintendo"
+  jingle: PunchOut:d=4,o=5,b=160:8c,8e,8g,c6,8p,8a,8g,8e,8c,8d,8e,8f,8g,8a,8b,c6,8p,8g,8e,c
 - id: "rayman"
-  copyright: "Rayman © 1995 Ubisoft"
+  copyright: "Rayman © 1995 Ubisoft"  
 - id: "resident_evil"
   copyright: "Resident Evil © 1996 Capcom"
+  jingle: re2_ada:d=4,o=5,b=80:16c#,32p,16g#,32p,16c#6,32p,16g#,32p,16d#6,32p,16g#,32p,16e6,32p,16g#,32p,16f#6,32p,16g#,32p,16c#6,32p,16g#,32p,16d#6,32p,16g#,32p,16e6,32p,16g#,32p,16c#,32p,16g#,32p,16c#6,32p,16g#,32p,16d#6,32p,16g#,32p,16e6,32p,16g#,32p,16f#6,32p,16g#,32p,16c#6,32p,16g#,32p,16d#6,32p,16g#,32p,16e6,32p,16g#
 - id: "silent_hill"
   copyright: "Silent Hill © 1999 Konami"
+  jingle: silenthill:d=4,o=5,b=112:16e,16e,16e,16e,16e,16e,8e,16d#,16d#,16d#,16d#,16d#,16d#,8d#,16d,16d,16d,16d,16d,16d,8d,16d#,16d#,16d#,16d#,8d#,8b4,16e,16e,16e,16e,16e,16e,8e,16d#,16d#,16d#,16d#,16d#,16d#,8d#,16d,16d,16d,16d,16d,16d,8d,16d#,16d#,16d#,16d#,8d#,8b4
 - id: "simpson"
   copyright: "The Simpsons © 1989 20th Television"
+  jingle: The Simpsons:d=4,o=5,b=160:c.6,e6,f#6,8a6,g.6,e6,c6,8a,8f#,8f#,8f#,2g,8p,8p,8f#,8f#,8f#,8g,a#.,8c6,8c6,8c6,c6
 - id: "sonic"
   copyright: "Sonic the Hedgehog © 1991 SEGA"
+  jingle: SonicThe:d=4,o=5,b=125:16c7,32p,8a6,32p,16c7,32p,8b6,32p,16c7,32p,8b6,32p,g6,p,16a6,32p,16e7,32p,8d7,32p,16c7,32p,8b6,32p,16c7,32p,8b6,32p,g6,p,16c7,32p,8a6,32p,16c7,32p,8b6,32p,16c7,32p,8b6,32p,g6,p,16a6,32p,8f6,32p,16a6,32p,8g6,32p,16a6,32p,8g6,32p,c6
 - id: "spyro"
   copyright: "Spyro the Dragon © 1998 Activision"
 - id: "star_wars"
   copyright: "Star Wars © 1977 Lucasfilm"
+  jingle: StarWars:d=4,o=5,b=45:32p,32f#,32f#,32f#,8b.,8f#.6,32e6,32d#6,32c#6,8b.6,16f#.6,32e6,32d#6,32c#6,8b.6,16f#.6,32e6,32d#6,32e6,8c#.6,32f#,32f#,32f#,8b.,8f#.6,32e6,32d#6,32c#6,8b.6,16f#.6,32e6,32d#6,32c#6,8b.6,16f#.6,32e6,32d#6,32e6,8c#6
 - id: "tomb_raider"
   copyright: "Tomb Raider © 1996 Crystal Dynamics"
+  jingle: tombraider:d=4,o=5,b=100:1g6,8p,a6,f6,1g6,8p,a#6,2a.6,1g6,8p,a6,f6,1g6,8p
 - id: "viewtiful_joe"
-  copyright: "Viewtiful Joe © 2003 Capcom"
+  copyright: "Viewtiful Joe © 2003 Capcom"  
 - id: "wolfnstein"
   copyright: "Wolfenstein © 1981 id Software"
+  jingle: around_the_corner:d=4,o=5,b=125:b6,e6,f6,c7,b6,e6,f6,c7,b6,e6,f6,c7,b6,e6,f6
 - id: "worms"
   copyright: "Worms © 1995 Team17"
+  jingle: wormsong:d=4,o=5,b=112:g,a,b.,8d6,d6,8c6,8b,8a.,16g,8a,8b,2a,32p,8a.,16g,8a,8b,2e,32p,8a.,16g,8a,8b,a,8g,8a,b.,8d6,d6,8c6,8b,8a.,16g,8a,8b,2a,32p,8a.,16g,8a,8b,2e,32p,8a.,16g,8a,8b,a
 - id: "zelda"
   copyright: "The Legend of Zelda © 1986 Nintendo"
+  jingle: Zelda64:d=4,o=6,b=200:2a_5,2f5,2p,8a_5,8c,8d,8d_,2f,2p,f,f,8f_,8g_,2a_,2p,a_,8a_,8p,8g_,8f_,g_,8f_,2f,2p,2f,d_,8d_,8f,2f_,2p,f,d_,c_,8c_,8d_,2f,2p,d_,c_,c,8c,8d,2e,2p,2g,1f.

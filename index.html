@@ -43,25 +43,8 @@ title: Michele Maione
 	<section>
 		<strong>Enjoy your stay.</strong>
 		<figure>
-			<img alt="A game character" id="thePlayer" class="img-max-size" src="images/pixel.png">
+			<img alt="A game character" id="thePlayer" class="img-max-size" src="images/pixel.png" style="cursor: pointer;" tabindex="0" role="button">
 			<figcaption id="playerDescription"></figcaption>
 		</figure>
-	
-		<script>
-			const players = [
-				{% for p in site.data.personaggi %}
-					{ id: {{ p.id | jsonify }}, copyright: {{ p.copyright | jsonify }} }{% unless forloop.last %},{% endunless %}
-				{% endfor %}
-			];
-
-			if (players.length > 0) {
-				const selectedPlayer = players[Math.floor(Math.random() * players.length)];
-				const thePlayer = document.getElementById("thePlayer");
-				const playerDesc = document.getElementById("playerDescription");
-
-				thePlayer.src = `images/players/${selectedPlayer.id}.png`;
-				thePlayer.alt = `Pixel art of ${selectedPlayer.copyright}`;
-				playerDesc.textContent = selectedPlayer.copyright;
-			}
-		</script>
+		<script type="application/json" id="playersData">{{ site.data.personaggi | jsonify }}</script>
 	</section>
