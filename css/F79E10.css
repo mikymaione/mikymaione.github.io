@@ -49,12 +49,6 @@ iframe {
     hyphens: auto;
 }
 
-.giustificato a {
-    text-align: initial;
-    text-justify: initial;
-    hyphens: none;
-}
-
 .giustificato li {
     margin-bottom: 0.5em;
 }
@@ -241,8 +235,7 @@ td {
 
 .site-nav li:not(:last-child)::after,
 .letter-index li:not(:last-child)::after {
-    content: "·";
-    opacity: 0.4;
+    content: "⬩";
 }
 
 .letter-index {
