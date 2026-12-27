@@ -49,7 +49,7 @@ const parseRtttl = (rtttl) => {
     return toMelody(unparsedMelody, toDefaults(unparsedDefaults));
 };
 
-const VOLUME = 0.06;
+const VOLUME = 0.4;
 let currentAudio = null;
 
 function stopRtttl() {
@@ -99,41 +99,3 @@ function playRtttl(rtttl) {
 
     currentAudio = audio;
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    const img = document.getElementById("thePlayer");
-    const caption = document.getElementById("playerDescription");
-    const dataEl = document.getElementById("playersData");
-    if (!img) return;
-
-    if (dataEl) {
-        const players = JSON.parse(dataEl.textContent || "[]");
-        if (players.length) {
-            const p = players[Math.floor(Math.random() * players.length)];
-            img.src = `images/players/${p.id}.png`;
-            img.alt = p.copyright || p.id;
-            if (caption) caption.textContent = p.copyright || "";
-            if (p.jingle) {
-                img.dataset.jingle = p.jingle;
-            } else {
-                delete img.dataset.jingle;
-            }
-        }
-    }
-
-    const trigger = () => {
-        if (currentAudio) {
-            stopRtttl();
-            return;
-        }
-        playRtttl(img.dataset.jingle);
-    };
-
-    img.addEventListener("click", trigger);
-    img.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            trigger();
-        }
-    });
-});
