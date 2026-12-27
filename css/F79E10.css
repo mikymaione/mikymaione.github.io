@@ -220,3 +220,31 @@ td {
 .ph-fill {
     font-size: 1.3em;
 }
+
+.site-nav ul,
+.letter-index ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.35em;
+    column-gap: 0.5em;
+}
+
+.site-nav li,
+.letter-index li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.site-nav li:not(:last-child)::after,
+.letter-index li:not(:last-child)::after {
+    content: "·";
+    opacity: 0.4;
+}
+
+.letter-index {
+    margin-bottom: 1em;
+}
