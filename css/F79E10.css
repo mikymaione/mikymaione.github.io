@@ -28,7 +28,6 @@ html {
     scrollbar-color: var(--accent) var(--bg);
     background-color: var(--bg);
     color: var(--fg);
-    overflow-x: hidden;
 }
 
 body {
@@ -42,8 +41,14 @@ body {
     font-family: 'Roboto Mono';
 
     background-color: var(--bg);
-    color: var(--fg);
     accent-color: var(--accent);
+    color: var(--fg);
+}
+
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 ::selection {
