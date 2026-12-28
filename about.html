@@ -4,10 +4,40 @@ title: About - Michele Maione
 ---
 	<h2>About</h2>
 
-	<figure>
-		<img alt="Michele Maione making the shadow clone hand sign" class="img-max-size" src="assets/img/kage.jpg">
+	<figure class="kage-easter-egg">
+		<video
+			id="kage-video"
+			class="img-max-size"
+			poster="assets/img/kage0.jpg"
+			preload="auto"
+			playsinline
+			aria-label="Michele Maione making the shadow clone hand sign (click to play)"
+			style="cursor: pointer;">
+			<source src="assets/img/kage.mp4" type="video/mp4">
+		</video>
 		<figcaption>Me, performing the shadow clone technique</figcaption>
 	</figure>
+
+	<script>
+		(() => {
+			const video = document.getElementById("kage-video");
+			if (!video) return;
+
+			video.addEventListener("click", () => {
+				if (video.paused) {
+					video.controls = true;
+					video.play().catch(() => {});
+				} else {
+					video.pause();
+				}
+			});
+
+			video.addEventListener("ended", () => {
+				video.controls = false;
+				video.load(); // ripristina il poster iniziale
+			});
+		})();
+	</script>
 
 	<p class="giustificato">
 		I am a computer scientist based in Naples, Italy, with a B.Sc. in Computer Science (scientific computing) from the University of Naples Federico II and an M.Sc. in Computer Science (video game design) from the University of Milan. Since childhood I have been passionate about science — especially physics and mathematics — and I also enjoy classic and modern literature (mostly 19th–20th century European and Italian fiction, alongside sci-fi, popular science, and graphic novels — all tracked in my <a href="bookshelf.html">bookshelf</a>), as well as <a href="opensource.html">open-source software</a> and Linux communities.
