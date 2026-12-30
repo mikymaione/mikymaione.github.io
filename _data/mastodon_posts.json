@@ -1,5 +1,119 @@
 [
     {
+        "id": "117875694096781193",
+        "created_at": "2026-12-30T14:19:11.831Z",
+        "in_reply_to_id": null,
+        "in_reply_to_account_id": null,
+        "sensitive": false,
+        "spoiler_text": "",
+        "visibility": "public",
+        "language": "it",
+        "uri": "https://mastodon.social/users/mikymaione/statuses/117875694096781193",
+        "url": "https://mastodon.social/@mikymaione/117875694096781193",
+        "replies_count": 0,
+        "reblogs_count": 0,
+        "favourites_count": 0,
+        "quotes_count": 0,
+        "edited_at": null,
+        "content": "<p>Il 24-25 dicembre hacker hanno sfruttato una falla su una credenziale di un dipendente per rubare codice di Gemini 4 Hydrogen e Carbon (usciti a novembre) da un ambiente di test cloud isolato di Google. Alphabet lo ha segnalato alla SEC (Form 8-K) e indaga l&#39;FBI. Nessun segno di manomissioni, insider o accessi a dati utenti, addestramento o modelli non rilasciati. Resta il dubbio sui pesi (terabyte di dati): è lì il vero rischio per rimuovere i blocchi di sicurezza.</p><p><a href=\"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">blog.google/innovation-and-ai/</span><span class=\"invisible\">technology/safety-security/unauthorized-exfiltration-testing-environment/</span></a></p>",
+        "reblog": null,
+        "application": {
+            "name": "Web",
+            "website": null
+        },
+        "account": {
+            "id": "111868368356423372",
+            "username": "mikymaione",
+            "acct": "mikymaione",
+            "display_name": "[Ψ]",
+            "locked": false,
+            "bot": false,
+            "discoverable": true,
+            "indexable": true,
+            "group": false,
+            "created_at": "2024-02-03T00:00:00.000Z",
+            "note": "<p>a young computer scientist not so young.</p>",
+            "url": "https://mastodon.social/@mikymaione",
+            "uri": "https://mastodon.social/users/mikymaione",
+            "avatar": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/4488fd7baa8c3c2b.jpg",
+            "avatar_static": "https://files.mastodon.social/accounts/avatars/111/868/368/356/423/372/original/4488fd7baa8c3c2b.jpg",
+            "avatar_description": "",
+            "header": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_static": "https://files.mastodon.social/accounts/headers/111/868/368/356/423/372/original/d723ac7ebeab3d8c.png",
+            "header_description": "",
+            "followers_count": 154,
+            "following_count": 605,
+            "statuses_count": 864,
+            "last_status_at": "2026-12-30",
+            "hide_collections": false,
+            "show_media": true,
+            "show_media_replies": true,
+            "show_featured": true,
+            "noindex": false,
+            "feature_approval": {
+                "automatic": [
+                    "public"
+                ],
+                "manual": [],
+                "current_user": "denied"
+            },
+            "emojis": [],
+            "roles": [],
+            "fields": [
+                {
+                    "name": "Personal website",
+                    "value": "<a href=\"https://mikymaione.github.io\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">mikymaione.github.io</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:54:30.667+00:00"
+                },
+                {
+                    "name": "GitHub",
+                    "value": "<a href=\"https://github.com/mikymaione\" target=\"_blank\" rel=\"nofollow noopener me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">github.com/mikymaione</span><span class=\"invisible\"></span></a>",
+                    "verified_at": "2026-02-15T14:26:28.319+00:00"
+                }
+            ]
+        },
+        "media_attachments": [],
+        "mentions": [],
+        "tags": [],
+        "emojis": [],
+        "tagged_collections": [],
+        "quote": null,
+        "card": {
+            "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "title": "Unauthorized exfiltration from a testing environment",
+            "description": "",
+            "language": "en",
+            "type": "link",
+            "author_name": "Heather Adkins",
+            "author_url": "",
+            "provider_name": "Google",
+            "provider_url": "",
+            "html": "",
+            "width": 678,
+            "height": 339,
+            "image": "https://files.mastodon.social/cache/preview_cards/images/220/401/991/original/cc108bb7de34b866.jpg",
+            "image_description": "",
+            "embed_url": "",
+            "blurhash": "U6SPb5-;?b-;_3fQj[oM_3ay9Foe~qofWBWB",
+            "published_at": "2026-12-29T14:00:00.000Z",
+            "authors": [
+                {
+                    "name": "Heather Adkins",
+                    "url": "",
+                    "account": null
+                }
+            ]
+        },
+        "poll": null,
+        "quote_approval": {
+            "automatic": [
+                "public"
+            ],
+            "manual": [],
+            "current_user": "denied"
+        }
+    },
+    {
         "id": "117858183017173851",
         "created_at": "2026-12-27T12:05:53.947Z",
         "in_reply_to_id": null,
